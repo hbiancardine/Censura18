@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="Catálogo" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:24px clamp(16px,4vw,48px) 64px">
+  <x-import component-from-global-scope="C18.Breadcrumb" items="{{ crumbs }}" hint-size="100%,20px"></x-import>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:16px 0 24px">
+    <div style="min-width:0">
+      <h1 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(36px,5vw,56px);line-height:.95">{{ title }}</h1>
+      <p style="margin:8px 0 0;font:var(--text-body);color:var(--text-secondary);max-width:60ch">{{ desc }}</p>
+    </div>
+    <p style="margin:0;font:var(--text-label);color:var(--text-secondary)" aria-live="polite">{{ countText }}</p>
+  </div>
+
+  <sc-if value="{{ showBrands }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:12px;margin-bottom:32px"><sc-for list="{{ brandCards }}" as="b"><a href="#" class="{{ b.cls }}" onClick="{{ b.click }}"><span class="c18-brandcard__img"><img src="{{ b.img }}" alt=""></span><span class="c18-brandcard__name">{{ b.name }}</span><span class="c18-brandcard__meta">{{ b.meta }}</span></a></sc-for></div></sc-if>
+
+  <sc-if value="{{ hasSearchExtras }}"><div style="display:flex;flex-direction:column;gap:16px;margin-bottom:32px;padding:16px;background:var(--bg-subtle)">
+    <sc-if value="{{ hasQuickLinks }}"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font:var(--text-label)">Também encontramos:</span><sc-for list="{{ quickLinks }}" as="q"><x-import component-from-global-scope="C18.Chip" on-toggle="{{ q.click }}" hint-size="100px,36px">{{ q.label }}</x-import></sc-for></div></sc-if>
+    <sc-if value="{{ hasLookHits }}"><div><p class="c18-mega__title">Looks com “{{ q }}”</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px"><sc-for list="{{ lookHits }}" as="l" hint-placeholder-count="0"><dc-import name="LookTile" l="{{ l }}" hint-size="100%,520px"></dc-import></sc-for></div></div></sc-if>
+  </div></sc-if>
+
+  <div style="display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <sc-if value="{{ mobile }}"><x-import component-from-global-scope="C18.Button" variant="secondary" size="sm" icon-start="filter" on-click="{{ openSheet }}" hint-size="120px,36px">{{ filterBtn }}</x-import></sc-if>
+      <sc-for list="{{ applied }}" as="a"><x-import component-from-global-scope="C18.Chip" removable="{{ true }}" on-remove="{{ a.remove }}" hint-size="100px,36px">{{ a.label }}</x-import></sc-for>
+      <sc-if value="{{ hasApplied }}"><button type="button" class="c18-link c18-link--subtle" onClick="{{ clearAll }}">Limpar tudo</button></sc-if>
+    </div>
+    <div style="width:220px"><x-import component-from-global-scope="C18.Select" label="Ordenar por" value="{{ sort }}" options="{{ sortOptions }}" on-change="{{ setSort }}" hint-size="220px,72px"></x-import></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:{{ cols }};gap:clamp(16px,3vw,40px);align-items:start">
+    <sc-if value="{{ desktop }}"><aside aria-label="Filtros" style="position:sticky;top:140px;max-height:calc(100vh - 160px);overflow:auto;padding-right:8px"><dc-import name="FilterPanel" groups="{{ groups }}" hint-size="100%,800px"></dc-import></aside></sc-if>
+    <div style="min-width:0">
+      <sc-if value="{{ loading }}"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:clamp(12px,2vw,24px)"><sc-for list="{{ skel }}" as="s"><x-import component-from-global-scope="C18.Skeleton" variant="product-card" hint-size="100%,380px"></x-import></sc-for></div></sc-if>
+      <sc-if value="{{ showGrid }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:clamp(12px,2vw,24px)">
+          <sc-for list="{{ items }}" as="p" hint-placeholder-count="8"><dc-import name="ProductTile" p="{{ p }}" hint-size="100%,480px"></dc-import></sc-for>
+        </div>
+        <sc-if value="{{ hasMore }}"><div style="margin-top:40px"><x-import component-from-global-scope="C18.Pagination" mode="load-more" page="{{ page }}" total="{{ pages }}" shown="{{ shown }}" total-items="{{ total }}" on-change="{{ more }}" hint-size="100%,100px"></x-import></div></sc-if>
+      </sc-if>
+      <sc-if value="{{ empty }}">
+        <x-import component-from-global-scope="C18.EmptyState" icon="search" title="{{ emptyTitle }}" primary="{{ emptyPrimary }}" secondary="{{ emptySecondary }}" hint-size="100%,260px">Tente outra palavra, remova filtros ou veja as buscas populares abaixo.</x-import>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 40px"><sc-for list="{{ popular }}" as="q"><x-import component-from-global-scope="C18.Chip" on-toggle="{{ q.click }}" hint-size="100px,36px">{{ q.label }}</x-import></sc-for></div>
+        <h2 style="margin:0 0 16px;font-family:var(--font-editorial);font-weight:700;font-size:28px">Você pode gostar</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:clamp(12px,2vw,24px)"><sc-for list="{{ alts }}" as="p" hint-placeholder-count="0"><dc-import name="ProductTile" p="{{ p }}" hint-size="100%,480px"></dc-import></sc-for></div>
+      </sc-if>
+    </div>
+  </div>
+
+  <x-import component-from-global-scope="C18.BottomSheet" open="{{ sheetOpen }}" on-close="{{ closeSheet }}" title="Filtrar" hint-size="0px,0px">
+    <dc-import name="FilterPanel" groups="{{ groups }}" hint-size="100%,600px"></dc-import>
+    <div style="position:sticky;bottom:0;background:var(--bg-canvas);padding:12px 0;display:flex;gap:8px;border-top:1px solid var(--border-subtle)"><x-import component-from-global-scope="C18.Button" variant="tertiary" on-click="{{ clearAll }}" hint-size="100px,44px">Limpar</x-import><x-import component-from-global-scope="C18.Button" full-width="{{ true }}" on-click="{{ closeSheet }}" hint-size="100%,44px">{{ sheetCta }}</x-import></div>
+  </x-import>
+
+  <x-import component-from-global-scope="C18.Modal" open="{{ quickOpen }}" on-close="{{ closeQuick }}" title="Adicionar à sacola" size="sm" hint-size="0px,0px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;gap:12px"><div style="width:72px;aspect-ratio:3/4;background:var(--bg-muted);overflow:hidden;flex:none"><sc-if value="{{ qp.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ qp.image }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if></div><div><p class="c18-pcard__brand">{{ qp.brand }}</p><p style="margin:2px 0;font:var(--text-label)">{{ qp.name }}</p><p style="margin:0;font:var(--text-price)">{{ qp.priceText }}</p></div></div>
+      <x-import component-from-global-scope="C18.SizeSelector" key="{{ qp.id }}" sizes="{{ qp.sizes }}" value="{{ quickSize }}" on-change="{{ setQuickSize }}" error="{{ quickErr }}" hint-size="100%,100px"></x-import>
+      <div style="display:flex;gap:8px"><x-import component-from-global-scope="C18.Button" variant="tertiary" on-click="{{ quickDetails }}" hint-size="120px,44px">Ver detalhes</x-import><x-import component-from-global-scope="C18.Button" full-width="{{ true }}" icon-start="bag" on-click="{{ addQuick }}" hint-size="100%,44px">Adicionar à sacola</x-import></div>
+    </div>
+  </x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { key: null, sel: {}, sort: 'relevance', shown: 12, sheet: false, quick: null, qsize: null, qerr: null, loading: true };
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); this.sync(); }
+  componentDidUpdate() { if (!window.C18S) return; this.sync(); }
+  componentWillUnmount() { this.unsub && this.unsub(); clearTimeout(this.lt); }
+  sync() {
+    const p = C18S.S.route.params; const key = JSON.stringify(p);
+    if (key === this.state.key) return;
+    const f = p.f || {}; const sel = {};
+    ['gender', 'category', 'brand', 'collection', 'style', 'size', 'color'].forEach(k => sel[k] = (f[k] || []).slice());
+    sel.price = f.maxPrice || null; sel.promo = !!f.promo; sel.launch = !!f.launch; sel.inStore = false; sel.pickupStore = null;
+    this.setState({ key, sel, sort: p.sort || 'relevance', shown: 12, loading: true, quick: null });
+    clearTimeout(this.lt); this.lt = setTimeout(() => this.setState({ loading: false }), 350);
+  }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, ui = X.ui, p = S.route.params, st = this.state, sel = st.sel || {};
+    const pd = e => e && e.preventDefault && e.preventDefault();
+    const base = { q: (p.f || {}).q, dept: (p.f || {}).dept };
+    const toF = s => ({ ...base, gender: s.gender, category: s.category, brand: s.brand, collection: s.collection, style: s.style, size: s.size, color: s.color, maxPrice: s.price, promo: s.promo, launch: s.launch, inStore: s.inStore, pickupStore: s.pickupStore });
+    const list = X.filterProducts({ ...toF(sel), sort: st.sort });
+    const upd = patch => this.setState({ sel: { ...sel, ...patch }, shown: 12 });
+    const tog = (k, v) => () => { const a = sel[k] || []; upd({ [k]: a.includes(v) ? a.filter(x => x !== v) : [...a, v] }); };
+    const universe = X.filterProducts(base);
+    const cnt = patch => X.filterProducts({ ...toF({ ...sel, ...patch }) }).length;
+    const multi = (k, label, values, hexes) => ({ label, opts: values.map(v => { const on = (sel[k] || []).includes(v); const c = cnt({ [k]: on ? sel[k] : [...(sel[k] || []), v] }); return { label: v, selected: on, toggle: tog(k, v), count: c, disabled: !on && c === 0, cls: 'c18-chip' + (on ? ' is-selected' : ''), hasHex: !!hexes, hex: hexes ? hexes[v] : '' }; }) });
+    const single = (k, label, opts) => ({ label, opts: opts.map(([v, l]) => { const on = sel[k] === v; const c = cnt({ [k]: v }); return { label: l, selected: on, toggle: () => upd({ [k]: on ? (typeof v === 'boolean' ? false : null) : v }), count: c, disabled: !on && c === 0, cls: 'c18-chip' + (on ? ' is-selected' : ''), hasHex: false }; }) });
+    const uniq = a => [...new Set(a)];
+    const hex = {}; universe.forEach(pr => pr.colors.forEach(c => hex[c.label] = c.hex));
+    const sizeOrder = ['PP', 'P', 'M', 'G', 'GG', 'XGG', '35/36', '37/38', '39/40', '41/42', '43/44', '37', '38', '39', '40', '41', '42', '43', '44', '46', 'Único'];
+    const groups = [
+      multi('category', 'Categoria', uniq(universe.map(x => x.category))),
+      multi('brand', 'Marca', uniq(universe.map(x => x.brand))),
+      multi('gender', 'Gênero', ['Masculino', 'Feminino']),
+      multi('size', 'Tamanho', sizeOrder.filter(s => universe.some(x => x.sizes.some(z => z.label === s)))),
+      multi('color', 'Cor', uniq(universe.flatMap(x => x.colors.map(c => c.label))), hex),
+      single('price', 'Faixa de preço', [[49.9, 'Até R$ 49,90'], [99.9, 'Até R$ 99,90'], [149.9, 'Até R$ 149,90'], [299.9, 'Até R$ 299,90']]),
+      single('promo', 'Promoções', [[true, 'Em oferta']]),
+      { label: 'Coleção', opts: multi('collection', '', D.collections.map(c => c.id)).opts.map((o, i) => ({ ...o, label: D.collections[i].title })) },
+      multi('style', 'Estilo', ['Streetwear', 'Surfwear', 'Skatewear', 'Casual']),
+      single('inStore', 'Disponibilidade em loja', [[true, 'Em estoque em alguma loja']]),
+      single('pickupStore', 'Retirar na loja', D.stores.map(s => [s.id, s.name])),
+    ];
+    const lbl = { price: v => 'Até ' + X.brl(v), promo: () => 'Em oferta', launch: () => 'Lançamentos', inStore: () => 'Em estoque na loja', pickupStore: v => 'Retirar: ' + X.storeById(v).name, collection: v => D.collections.find(c => c.id === v).title };
+    const applied = [];
+    ['gender', 'category', 'brand', 'size', 'color', 'collection', 'style'].forEach(k => (sel[k] || []).forEach(v => applied.push({ label: lbl[k] ? lbl[k](v) : v, remove: tog(k, v) })));
+    ['price', 'promo', 'launch', 'inStore', 'pickupStore'].forEach(k => { if (sel[k]) applied.push({ label: lbl[k](sel[k]), remove: () => upd({ [k]: typeof sel[k] === 'boolean' ? false : null }) }); });
+    const items = list.slice(0, st.shown).map(pr => Object.assign({}, X.card(pr), { showQuick: pr.stock !== 'out' && pr.stock !== 'store-only', quickLabel: 'Adicionar', quick: e => { e && e.stopPropagation && e.stopPropagation(); this.setState({ quick: pr.id, qsize: pr.sizes.length === 1 ? pr.sizes[0].label : null, qerr: null }); } }));
+    const qprod = st.quick ? X.P(st.quick) : null;
+    const addQuick = () => { if (!st.qsize) return this.setState({ qerr: 'Escolha um tamanho para adicionar' }); X.addToCart(qprod.id, st.qsize, qprod.colors[0].label, 1); this.setState({ quick: null }); };
+    const s = search => X.search(search);
+    const sr = p.search ? s(p.search) : null;
+    const quickLinks = sr ? [...sr.cats.map(c => ({ label: 'Categoria: ' + c, click: () => X.go('catalog', { title: c, f: { category: [c] } }) })), ...sr.brands.map(b => ({ label: 'Marca: ' + b.name, click: () => X.go('catalog', { title: b.name, f: { brand: [b.name] } }) })), ...sr.collections.map(c => ({ label: 'Coleção: ' + c.title, click: () => X.go('catalog', { title: c.title, f: { collection: [c.id] } }) }))] : [];
+    const lookHits = sr ? sr.looks.slice(0, 4).map(X.lookCard) : [];
+    const empty = !st.loading && list.length === 0;
+    const desc = p.sub || (p.search ? 'Resultados da busca no catálogo demonstrativo.' : p.brands ? 'Marca própria e marcas parceiras vendidas nas lojas Censura 18.' : 'Produtos, preços e estoques demonstrativos.');
+    return {
+      crumbs: [{ label: 'Início', href: '#' }, { label: p.title || 'Produtos' }], title: p.title || 'Produtos', desc,
+      countText: list.length + (list.length === 1 ? ' produto' : ' produtos'), q: p.search,
+      showBrands: !!p.brands, brandCards: D.brands.map(b => ({ ...b, cls: 'c18-brandcard' + (b.own ? ' is-own' : ''), meta: (b.own ? 'Marca própria · ' : 'Marca parceira · ') + X.filterProducts({ brand: [b.name] }).length + ' produtos', click: e => { pd(e); X.go('catalog', { title: b.name, f: { brand: [b.name] } }); } })),
+      hasSearchExtras: quickLinks.length > 0 || lookHits.length > 0, hasQuickLinks: quickLinks.length > 0, quickLinks, hasLookHits: lookHits.length > 0, lookHits,
+      mobile: ui.mobile, desktop: !ui.mobile, cols: ui.mobile ? 'minmax(0,1fr)' : '260px minmax(0,1fr)', groups,
+      filterBtn: 'Filtrar' + (applied.length ? ' (' + applied.length + ')' : ''), openSheet: () => this.setState({ sheet: true }), sheetOpen: st.sheet, closeSheet: () => this.setState({ sheet: false }),
+      sheetCta: 'Ver ' + list.length + ' produtos',
+      applied, hasApplied: applied.length > 0, clearAll: () => this.setState({ sel: { gender: [], category: [], brand: [], collection: [], style: [], size: [], color: [] } }),
+      sort: st.sort, sortOptions: [{ value: 'relevance', label: 'Mais relevantes' }, { value: 'new', label: 'Lançamentos' }, { value: 'best', label: 'Mais vendidos' }, { value: 'price-asc', label: 'Menor preço' }, { value: 'price-desc', label: 'Maior preço' }, { value: 'discount', label: 'Maior desconto' }, { value: 'rating', label: 'Melhor avaliados' }],
+      setSort: v => this.setState({ sort: v }),
+      loading: st.loading, skel: [1, 2, 3, 4, 5, 6], showGrid: !st.loading && list.length > 0, items,
+      hasMore: list.length > st.shown, page: Math.ceil(st.shown / 12), pages: Math.ceil(list.length / 12), shown: Math.min(st.shown, list.length), total: list.length, more: () => this.setState({ shown: st.shown + 12 }),
+      empty, emptyTitle: p.search ? 'Nada encontrado para “' + p.search + '”' : 'Nenhum produto com esses filtros',
+      emptyPrimary: { label: applied.length ? 'Limpar filtros' : 'Ver lançamentos', onClick: () => applied.length ? this.setState({ sel: { gender: [], category: [], brand: [], collection: [], style: [], size: [], color: [] } }) : X.go('catalog', { title: 'Lançamentos', f: { launch: true } }) },
+      emptySecondary: { label: 'Ver Shop the Look', onClick: () => X.go('looks') },
+      popular: ['camiseta', 'bermuda', 'vans', 'tênis', 'boné', 'all black'].map(t => ({ label: t, click: () => X.go('catalog', { title: 'Resultados para “' + t + '”', f: { q: t }, search: t }) })),
+      alts: X.filterProducts({ sort: 'best', available: true }).slice(0, 4).map(X.card),
+      quickOpen: !!qprod, closeQuick: () => this.setState({ quick: null }), qp: qprod ? X.card(qprod) : {}, quickSize: st.qsize || undefined, setQuickSize: v => this.setState({ qsize: v, qerr: null }), quickErr: st.qerr || undefined,
+      addQuick, quickDetails: () => qprod && X.go('product', { id: qprod.id }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="Clube C18" style="display:flex;flex-direction:column">
+  <section style="background:var(--bg-inverse);color:var(--text-inverse)"><div style="max-width:var(--content-max);margin:0 auto;padding:clamp(40px,6vw,80px) clamp(16px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p style="margin:0;font:var(--text-overline);letter-spacing:.08em;color:var(--promo-on-inverse);text-transform:uppercase">Clube C18 · proposta conceitual</p>
+      <h1 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(44px,7vw,88px);line-height:.92;text-transform:uppercase">Quem é da casa leva mais.</h1>
+      <p style="margin:0;font:var(--text-body-lg);color:var(--text-inverse-secondary);max-width:52ch">Pontos em compras online e nas lojas, acesso antecipado e cupons exclusivos. Tudo aqui é demonstrativo e configurável: a política de pontos, níveis e benefícios ainda será definida.</p>
+      <sc-if value="{{ guest }}"><div style="display:flex;gap:12px;flex-wrap:wrap"><x-import component-from-global-scope="C18.Button" variant="inverse" on-click="{{ login }}" hint-size="200px,44px">Entrar e ver meus pontos</x-import><x-import component-from-global-scope="C18.Button" variant="promo" on-click="{{ join }}" hint-size="180px,44px">Quero participar</x-import></div></sc-if>
+    </div>
+    <sc-if value="{{ logged }}"><x-import component-from-global-scope="C18.LoyaltyCard" name="{{ name }}" points="{{ points }}" tier="{{ tier }}" member-since="{{ since }}" hint-size="100%,240px"></x-import></sc-if>
+  </div></section>
+  <div style="width:100%;max-width:var(--content-max);margin:0 auto;padding:40px clamp(16px,4vw,48px) 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,48px);align-items:start">
+    <section style="display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px)">Benefícios</h2>
+      <figure style="margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg-muted)"><img src="fotos-c18/clube/beneficios.jpg" alt="{{ benefitsAlt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover"><figcaption style="position:absolute;left:12px;bottom:12px;background:var(--bg-canvas);color:var(--text-primary);font:var(--text-caption);padding:4px 8px;border-radius:var(--radius-sm)">Imagem conceitual gerada por IA · benefícios e retirada na loja</figcaption></figure>
+<x-import component-from-global-scope="C18.LoyaltyBenefits" tier="{{ tier }}" benefits="{{ benefits }}" hint-size="100%,320px"></x-import>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div style="background:var(--bg-subtle);padding:16px"><strong style="font:var(--text-label)">Online</strong><p style="margin:4px 0 0;font:var(--text-body-sm);color:var(--text-secondary)">Pontos por compra, cupons e acesso antecipado no site.</p></div><div style="background:var(--bg-subtle);padding:16px"><strong style="font:var(--text-label)">Nas lojas</strong><p style="margin:4px 0 0;font:var(--text-body-sm);color:var(--text-secondary)">Informe o CPF no caixa para pontuar; reserva estendida para membros.</p></div></div>
+      <p style="margin:0;font:var(--text-caption);color:var(--text-tertiary)">Regra demonstrativa: {{ ruleText }}. Níveis: C18 (0), C18 Plus (1.000), C18 Pro (3.000 pontos).</p>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px)">Acesso antecipado</h2>
+      <div style="cursor:pointer" onClick="{{ goLaunch }}"><x-import component-from-global-scope="C18.EarlyAccess" title="Vans Wayvee 2 · novas cores" date="Lançamento demonstrativo · 05/12/2026" image="fotos-c18/clube/acesso-antecipado.jpg" locked="{{ locked }}" hint-size="100%,200px"></x-import></div>
+      <h3 style="margin:8px 0 0;font:var(--text-h4)">Cupons e ofertas exclusivas</h3>
+      <sc-for list="{{ coupons }}" as="c"><x-import component-from-global-scope="C18.Coupon" code="{{ c.code }}" title="{{ c.title }}" rule="{{ c.rule }}" state="{{ c.state }}" expires="{{ c.expires }}" hint-size="100%,88px"></x-import></sc-for>
+    </section>
+    <sc-if value="{{ logged }}"><section style="display:flex;flex-direction:column;gap:16px;grid-column:1/-1"><h2 style="margin:0;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px)">Histórico de pontos</h2><x-import component-from-global-scope="C18.PointsHistory" entries="{{ history }}" hint-size="100%,260px"></x-import></section></sc-if>
+    <section style="grid-column:1/-1;display:flex;flex-direction:column;gap:16px"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px)">Escolhidos para você</h2><a href="#" class="c18-link c18-link--cta" onClick="{{ goLaunchLink }}">Ver lançamentos</a></div>
+      <p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Com base nas suas compras e favoritos (personalização demonstrativa).</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:16px"><sc-for list="{{ picks }}" as="p" hint-placeholder-count="0"><dc-import name="ProductTile" p="{{ p }}" hint-size="100%,460px"></dc-import></sc-for></div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, u = S.user;
+    const tier = !u ? 'base' : S.points >= 3000 ? 'pro' : S.points >= 1000 ? 'plus' : 'base';
+    const bought = new Set(S.orders.flatMap(o => o.items.map(i => X.P(i.pid).category)));
+    const picks = D.products.filter(p => p.stock !== 'out' && !S.orders.some(o => o.items.some(i => i.pid === p.id)) && (bought.has(p.category) || S.favs.includes(p.id) || X.isLaunch(p))).sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0)).slice(0, 8);
+    const hist = [...S.orders.filter(o => o.created).map(o => ({ date: o.date, label: 'Compra ' + o.id, points: o.points || 0, status: o.status >= 4 ? 'ok' : 'pending' })), ...(S.newUser ? [{ date: new Date().toLocaleDateString('pt-BR'), label: 'Bônus de boas-vindas', points: 100 }] : D.pointsHistory)];
+    return {
+      guest: !u, logged: !!u, login: () => X.login(), join: () => X.go('account'), name: u ? u.name : '', points: S.points, tier, since: u ? u.since : '',
+      benefits: D.clubBenefits, benefitsAlt: D.clubImages.benefits.alt, ruleText: X.RULES.pointsPerReal + ' ponto por R$ 1 em compras, liberado após entrega ou retirada', locked: !u || tier === 'base',
+      coupons: D.coupons.filter(c => !c.expired).map(c => ({ ...c, state: S.coupon === c.code ? 'applied' : c.club && (!u || tier === 'base') ? 'locked' : 'available' })),
+      history: hist, picks: picks.map(X.card),
+      goLaunch: () => X.go('product', { id: 'p7' }), goLaunchLink: e => { e.preventDefault(); X.go('catalog', { title: 'Lançamentos', f: { launch: true } }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

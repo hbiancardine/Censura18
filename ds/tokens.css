@@ -1,0 +1,273 @@
+/* C18 Design System — Foundation — generated from tokens.json */
+:root, [data-theme="light"] {
+  --black: #111111; /* C18 Black — preto da marca (proposta, observado na comunicação). Base de texto, ações primárias e superfícies invertidas. */
+  --white: #ffffff; /* Pure White — branco da marca. Fundo predominante e texto sobre preto. */
+  --yellow-500: #ffc400; /* Campaign Yellow — amarelo de campanha/promoção (proposta; medido ≈#FFC700 no JPG). Somente fundo de selos promocionais, faixas de campanha e destaques sobre preto. Nunca texto sobre branco. */
+  --yellow-100: #fff3c4; /* Tinta clara do amarelo de campanha. Fundo de avisos promocionais com texto `black`. */
+  --copper-700: #5a341d; /* Cobre observado no CTA da peça 21 (‘Acesse já o nosso link’). Uso pendente de aprovação; não aplicado na UI permanente. */
+  --gray-0: #ffffff; /* Branco da escala neutra. */
+  --gray-50: #f5f5f3; /* Fundo sutil (proposta surface.muted). */
+  --gray-100: #ededea; /* Fundo de controles desabilitados, skeleton, áreas de imagem vazias. */
+  --gray-200: #e0e0dc; /* Divisores e bordas sutis. */
+  --gray-300: #d5d5d5; /* Borda padrão (proposta border.default) — decorativa, não delimita controles sozinha. */
+  --gray-400: #a3a3a0; /* Texto desabilitado e ícones inativos (isento de contraste por WCAG). */
+  --gray-500: #6e6e6b; /* Borda de inputs (≥3:1) e texto terciário sobre `gray-0` e `gray-50`. */
+  --gray-600: #595959; /* Texto secundário (proposta text.secondary). */
+  --gray-700: #404040; /* Texto secundário sobre fundos `gray-100`; bordas em superfícies invertidas. */
+  --gray-800: #2b2b2b; /* Hover de ação primária; superfícies elevadas no modo invertido. */
+  --gray-900: #1c1c1c; /* Superfícies de cartões sobre `black`. */
+  --gray-950: #111111; /* Igual a C18 Black — ponta escura da escala. */
+  --gray-1000: #000000; /* Preto absoluto — estado pressionado da ação primária. */
+  --green-700: #166534; /* Success (proposta). */
+  --green-50: #ecf6ee; /* Fundo de sucesso. */
+  --red-700: #b91c1c; /* Error (proposta). */
+  --red-50: #fdeeee; /* Fundo de erro. */
+  --amber-800: #92400e; /* Warning (proposta). */
+  --amber-50: #fdf3e7; /* Fundo de alerta. */
+  --blue-700: #1d4ed8; /* Info (proposta). */
+  --blue-50: #eef3fd; /* Fundo informativo. */
+  --bg-canvas: var(--gray-0); /* Fundo padrão de páginas e cartões. */
+  --bg-subtle: var(--gray-50); /* Fundo de seções alternadas, filtros, resumo de pedido. */
+  --bg-muted: var(--gray-100); /* Fundo de imagem em carregamento, skeleton, controles desabilitados. */
+  --bg-inverse: var(--black); /* Superfícies escuras: barra de benefícios, footer, cartão de fidelidade, faixas editoriais. */
+  --bg-inverse-raised: var(--gray-900); /* Cartões sobre `bg-inverse`. */
+  --text-primary: var(--black); /* Texto principal sobre `bg-canvas`, `bg-subtle`, `bg-muted` e `promo-bg` (≥14:1). */
+  --text-secondary: var(--gray-600); /* Texto de apoio sobre `bg-canvas` (7:1), `bg-subtle` (6.4:1) e `bg-muted` (6.0:1). */
+  --text-tertiary: var(--gray-500); /* Metadados (SKU, datas) sobre `bg-canvas` (5.1:1) e `bg-subtle` (4.7:1). Não usar sobre `bg-muted`. */
+  --text-disabled: var(--gray-400); /* Texto de controles desabilitados (isento). Sempre com outro sinal além da cor. */
+  --text-inverse: var(--white); /* Texto sobre `bg-inverse` e `bg-inverse-raised`. */
+  --text-inverse-secondary: var(--gray-300); /* Texto de apoio sobre `bg-inverse` (12.9:1). */
+  --text-link: var(--black); /* Links: preto sublinhado sobre `bg-canvas`/`bg-subtle`. */
+  --border-subtle: var(--gray-200); /* Divisores entre linhas de lista e seções (decorativo). */
+  --border-default: var(--gray-300); /* Contorno de cartões e imagens (decorativo; o cartão também se separa por espaço). */
+  --border-strong: var(--gray-500); /* Contorno de inputs, checkbox, radio e botão secundário desabilitado — ≥3:1 sobre `bg-canvas` e `bg-subtle`. */
+  --border-inverse: var(--gray-700); /* Divisores sobre `bg-inverse`. */
+  --border-selected: var(--black); /* Seleção ativa (tamanho, cor, método de entrega) — 2px. */
+  --focus-ring: var(--black); /* Anel de foco: 2px sólido `focus-ring` com halo 2px `focus-halo`; ≥3:1 em fundos claros, o halo garante leitura sobre preto. */
+  --focus-halo: var(--white); /* Halo do anel de foco (separa o anel de superfícies escuras e fotos). */
+  --action-primary: var(--black); /* Fundo do botão primário. */
+  --action-primary-hover: var(--gray-800); /* Hover do botão primário. */
+  --action-primary-active: var(--gray-1000); /* Pressionado do botão primário. */
+  --on-action-primary: var(--white); /* Texto/ícone sobre `action-primary*` (≥14:1). */
+  --action-secondary-hover: var(--gray-50); /* Hover do botão secundário/terciário. */
+  --action-disabled: var(--gray-100); /* Fundo de ação desabilitada. */
+  --promo-bg: var(--yellow-500); /* Selos de desconto, faixa de campanha e contagem regressiva. Texto sempre `on-promo`. */
+  --on-promo: var(--black); /* Texto sobre `promo-bg` e `promo-soft` (≥11.8:1). */
+  --promo-soft: var(--yellow-100); /* Fundo de cupom aplicado e avisos promocionais. */
+  --promo-on-inverse: var(--yellow-500); /* Preço/valor promocional sobre `bg-inverse` (11.8:1) — o padrão ‘POR: R$’ observado no catálogo. */
+  --price-current: var(--black); /* Preço atual (normal ou promocional) sobre fundos claros. */
+  --price-previous: var(--gray-600); /* Preço ‘de’, riscado, sobre fundos claros (7:1). */
+  --success: var(--green-700); /* Texto/ícone de sucesso sobre `bg-canvas` (7.1:1) e `success-soft` (6.4:1). */
+  --success-soft: var(--green-50); /* Fundo de mensagens de sucesso. */
+  --error: var(--red-700); /* Texto/ícone/borda de erro sobre `bg-canvas` (6.5:1) e `error-soft` (5.7:1). */
+  --error-soft: var(--red-50); /* Fundo de mensagens de erro. */
+  --warning: var(--amber-800); /* Texto/ícone de atenção sobre `bg-canvas` (7.1:1) e `warning-soft` (6.5:1). */
+  --warning-soft: var(--amber-50); /* Fundo de avisos (estoque baixo, prazo). */
+  --info: var(--blue-700); /* Texto/ícone informativo sobre `bg-canvas` (6.7:1) e `info-soft` (6.0:1). */
+  --info-soft: var(--blue-50); /* Fundo informativo. */
+  --overlay-scrim: rgba(17, 17, 17, 0.56); /* Véu atrás de modal, drawer e bottom sheet. */
+  --button-primary-bg: var(--action-primary); /* Button primary — fundo. */
+  --button-primary-text: var(--on-action-primary); /* Button primary — texto. */
+  --button-secondary-border: var(--black); /* Button secondary — borda 1.5px. */
+  --badge-new-bg: var(--black); /* Badge ‘Lançamento’/‘Novo’. */
+  --badge-promo-bg: var(--promo-bg); /* Badge de desconto ‘-25%’ (texto `on-promo`). */
+  --benefits-bar-bg: var(--bg-inverse); /* Barra de benefícios (topo). */
+  --header-bg: var(--bg-canvas); /* Header desktop/mobile. */
+  --footer-bg: var(--bg-inverse); /* Footer. */
+  --rating-star: var(--black); /* Estrelas de avaliação (preenchidas) — monocromático, nunca amarelo sobre branco. */
+  --rating-star-empty: var(--gray-300); /* Estrelas vazias (a nota também aparece em texto). */
+  --hotspot-bg: var(--white); /* Shop the Look — ponto clicável sobre foto (com anel `black`). */
+  --loyalty-card-bg: var(--bg-inverse); /* Cartão Clube C18. */
+  --loyalty-accent: var(--promo-on-inverse); /* Destaque de pontos no cartão Clube C18. */
+  --stepper-active: var(--black); /* Checkout stepper — etapa atual/concluída. */
+  --timeline-done: var(--success); /* Order timeline — etapas concluídas (com ícone de check). */
+  --skeleton-bg: var(--bg-muted); /* Skeleton — bloco. */
+  --shadow-sm: 0 1px 2px rgba(17, 17, 17, 0.08); /* Header fixo ao rolar, sticky bars. */
+  --shadow-md: 0 6px 16px rgba(17, 17, 17, 0.12); /* Popovers, autocomplete, mega menu, toasts. */
+  --shadow-lg: 0 16px 40px rgba(17, 17, 17, 0.20); /* Modal, drawer, bottom sheet. */
+}
+:root {
+  --space-1: 4px; /* Gap mínimo: ícone e texto, badges. */
+  --space-2: 8px; /* Gap entre elementos de um grupo (preço + parcelamento). */
+  --space-3: 12px; /* Padding interno de chips e campos compactos. */
+  --space-4: 16px; /* Margem mobile, padding de cards, gap de grid mobile. */
+  --space-6: 24px; /* Margem tablet, padding de painéis, gap de grid desktop. */
+  --space-8: 32px; /* Separação entre blocos de conteúdo. */
+  --space-12: 48px; /* Margem desktop; espaço entre seções no mobile. */
+  --space-16: 64px; /* Espaço entre seções no desktop. */
+  --space-24: 96px; /* Respiro editorial: abertura de campanha, hero. */
+  --radius-none: 0px; /* Padrão: imagens, cards de produto, banners, botões editoriais. */
+  --radius-sm: 4px; /* Botões, inputs, chips, badges, toasts. */
+  --radius-md: 8px; /* Modais, popovers, bottom sheet (topo), cards de checkout. */
+  --radius-lg: 12px; /* Exceção: cartão Clube C18. Não usar em componentes de interface. */
+  --radius-full: 9999px; /* Somente elementos circulares: radio, hotspot, avatar, swatch de cor. */
+  --border-width-hairline: 1px; /* Divisores e contornos de card. */
+  --border-width-control: 1.5px; /* Inputs e botão secundário. */
+  --border-width-selected: 2px; /* Seleção (tamanho, cor, entrega) e anel de foco. */
+  --bp-mobile: 360px; /* Base mobile-first: 4 colunas, margem 16, gutter 16. */
+  --bp-tablet: 768px; /* 8 colunas, margem 24, gutter 16. */
+  --bp-desktop: 1024px; /* 12 colunas, margem 48 (32 até 1279), gutter 24. */
+  --bp-wide: 1440px; /* Largura máxima do conteúdo (proposta). */
+  --grid-columns-mobile: 4; /* Colunas < 768px. */
+  --grid-columns-tablet: 8; /* Colunas 768–1023px. */
+  --grid-columns-desktop: 12; /* Colunas ≥ 1024px. */
+  --grid-margin-mobile: 16px; /* Margem lateral mobile. */
+  --grid-margin-tablet: 24px; /* Margem lateral tablet. */
+  --grid-margin-desktop: 48px; /* Margem lateral desktop. */
+  --grid-gutter-mobile: 16px; /* Gutter mobile e tablet. */
+  --grid-gutter-desktop: 24px; /* Gutter desktop. */
+  --content-max: 1440px; /* Largura máxima do conteúdo. */
+  --target-min: 44px; /* Alvo de toque preferencial. */
+  --duration-instant: 80ms; /* Hover, mudança de cor. */
+  --duration-fast: 160ms; /* Chips, switches, accordion. */
+  --duration-base: 240ms; /* Drawer, bottom sheet, toast. */
+  --duration-slow: 400ms; /* Transições editoriais (galeria, hero). */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Padrão de entrada e mudança de estado. */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* Saída de overlays. */
+  --z-sticky: 100; /* Header e barras fixas. */
+  --z-dropdown: 200; /* Mega menu, autocomplete. */
+  --z-overlay: 300; /* Modal, drawer, bottom sheet. */
+  --z-toast: 400; /* Toasts. */
+  --font-editorial: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-ui: Inter, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --text-display: 800 80px/0.92 var(--font-editorial); /* Campanhas e heros. Mobile 48px/0.95. Caixa alta permitida só aqui e em H1 de campanha. Máx. 2 por página. */
+  --text-h1: 800 56px/0.95 var(--font-editorial); /* Título de página/landing. Mobile 36px/1.0. Desktop 40–64px. */
+  --text-h2: 700 40px/1 var(--font-editorial); /* Títulos de vitrine e seção. Mobile 28px/1.05. */
+  --text-h3: 700 24px/32px var(--font-ui); /* Títulos de bloco (sacola, checkout, PDP). Mobile 20px/28px. */
+  --text-h4: 600 18px/24px var(--font-ui); /* Subtítulos de card e painéis. Mobile 16px/22px. */
+  --text-body-lg: 400 18px/28px var(--font-ui); /* Introduções editoriais e descrição de produto. */
+  --text-body: 400 16px/24px var(--font-ui); /* Texto corrido padrão. Nunca abaixo de 16px em campos de formulário (evita zoom no iOS). */
+  --text-body-sm: 400 14px/20px var(--font-ui); /* Texto de apoio em cards, ajuda de campos. */
+  --text-caption: 500 12px/16px var(--font-ui); /* Metadados, legendas de foto. Mínimo absoluto de texto. */
+  --text-label: 600 14px/20px var(--font-ui); /* Labels de formulário, nomes de filtro, títulos de chip. */
+  --text-button: 600 15px/20px var(--font-ui); /* Texto de botões. Sentence case — sem caixa alta na interface. */
+  --text-price: 700 18px/24px var(--font-ui); /* Preço em cards de produto. Números tabulares (tnum). */
+  --text-price-lg: 700 28px/32px var(--font-ui); /* Preço na página de produto e totais. Números tabulares (tnum). */
+  --text-overline: 700 12px/16px var(--font-ui); /* Marca do produto e rótulos curtos — único uso de caixa alta na interface comercial. */
+}
+.display {
+  font-family: var(--font-editorial);
+  font-size: 80px;
+  line-height: 0.92;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.h1 {
+  font-family: var(--font-editorial);
+  font-size: 56px;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.h2 {
+  font-family: var(--font-editorial);
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.h3 {
+  font-family: var(--font-ui);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.h4 {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.label {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.button {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.price {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.price-lg {
+  font-family: var(--font-ui);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.overline {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

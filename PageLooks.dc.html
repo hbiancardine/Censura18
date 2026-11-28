@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="Shop the Look · Vitrine" style="display:flex;flex-direction:column">
+  <section style="background:var(--bg-inverse);color:var(--text-inverse)">
+    <div style="max-width:var(--content-max);margin:0 auto;padding:clamp(40px,6vw,80px) clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:16px">
+      <p style="margin:0;font:var(--text-overline);letter-spacing:.08em;color:var(--promo-on-inverse);text-transform:uppercase">Shop the Look</p>
+      <h1 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(48px,8vw,96px);line-height:.92;text-transform:uppercase">O look todo é seu.</h1>
+      <p style="margin:0;font:var(--text-body-lg);color:var(--text-inverse-secondary);max-width:56ch;text-wrap:pretty">{{ count }} looks montados com peças do nosso estoque. Escolha um, ajuste tamanhos e cores, troque o que quiser e leve tudo em uma única ação. {{ ruleText }}</p>
+    </div>
+  </section>
+  <div style="width:100%;max-width:var(--content-max);margin:0 auto;padding:24px clamp(16px,4vw,48px) 64px">
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px">
+      <sc-for list="{{ facets }}" as="f"><div style="display:flex;gap:8px;align-items:center;overflow-x:auto;padding-bottom:4px"><span style="font:var(--text-label);flex:none;min-width:96px">{{ f.label }}</span><sc-for list="{{ f.opts }}" as="o"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.click }}" style="flex:none">{{ o.label }}</button></sc-for></div></sc-for>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap"><p style="margin:0;font:var(--text-label);color:var(--text-secondary)" aria-live="polite">{{ resultText }}</p><sc-if value="{{ hasFilter }}"><button type="button" class="c18-link c18-link--subtle" onClick="{{ clear }}">Limpar filtros</button></sc-if></div>
+    <sc-if value="{{ hasLooks }}"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(16px,2vw,24px)"><sc-for list="{{ looks }}" as="l" hint-placeholder-count="8"><dc-import name="LookTile" l="{{ l }}" hint-size="100%,580px"></dc-import></sc-for></div></sc-if>
+    <sc-if value="{{ noLooks }}"><x-import component-from-global-scope="C18.EmptyState" icon="layers" title="Nenhum look com esses filtros" primary="{{ clearAction }}" hint-size="100%,240px">Remova algum filtro para ver mais combinações.</x-import></sc-if>
+    <p style="margin:32px 0 0;font:var(--text-caption);color:var(--text-tertiary)">O material atual não tem fotos de corpo inteiro: um look usa foto de referência (cintura–joelho) e os demais aparecem como composição das fotos das peças. Criadores são personagens demonstrativos.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { f: {} };
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); const mp = C18S.S.route.params.maxPrice; if (mp) this.setState({ f: { price: mp } }); }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, f = this.state.f;
+    const tot = l => X.lookTotals(l.pieces.map(x => ({ product: X.P(x[0]), included: true })), l.pieces.length).total;
+    const uniq = a => [...new Set(a.filter(Boolean))];
+    const defs = [['style', 'Estilo', uniq(D.looks.map(l => l.style))], ['occasion', 'Ocasião', uniq(D.looks.map(l => l.occasion))], ['gender', 'Gênero', ['Masculino', 'Feminino', 'Unissex']],
+      ['price', 'Preço', [199.9, 299.9, 499.9, 999.9]], ['collection', 'Coleção', uniq(D.looks.map(l => l.collection))], ['season', 'Estação', uniq(D.looks.map(l => l.season))],
+      ['creator', 'Criador', uniq(D.looks.map(l => l.creator))], ['trend', 'Tendência', uniq(D.looks.map(l => l.trend))]];
+    const label = (k, v) => k === 'price' ? 'Até ' + X.brl(v) : k === 'collection' ? D.collections.find(c => c.id === v).title : v;
+    const match = (l, ff) => Object.entries(ff).every(([k, v]) => v == null || (k === 'price' ? tot(l) <= v : l[k] === v));
+    const list = D.looks.filter(l => match(l, f));
+    const r = X.S.lookRule;
+    return {
+      count: D.looks.length, ruleText: r.type === 'none' ? '' : 'Look completo com ' + (r.type === 'percent' ? r.value + '%' : X.brl(r.value)) + ' de desconto (regra demonstrativa).',
+      facets: defs.map(([k, lab, vals]) => ({ label: lab, opts: [{ label: 'Todos', on: f[k] == null, cls: 'c18-chip' + (f[k] == null ? ' is-selected' : ''), click: () => this.setState({ f: { ...f, [k]: null } }) },
+        ...vals.map(v => ({ label: label(k, v), on: f[k] === v, cls: 'c18-chip' + (f[k] === v ? ' is-selected' : ''), click: () => this.setState({ f: { ...f, [k]: f[k] === v ? null : v } }) }))] })),
+      looks: list.map(X.lookCard), hasLooks: list.length > 0, noLooks: list.length === 0, resultText: list.length + (list.length === 1 ? ' look' : ' looks'),
+      hasFilter: Object.values(f).some(v => v != null), clear: () => this.setState({ f: {} }), clearAction: { label: 'Limpar filtros', onClick: () => this.setState({ f: {} }) },
+    };
+  }
+}
+</script>
+</body>
+</html>

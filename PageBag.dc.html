@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="Sacola" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:32px clamp(16px,4vw,48px) 64px">
+  <h1 style="margin:0 0 24px;font-family:var(--font-editorial);font-weight:800;font-size:clamp(36px,5vw,56px);line-height:.95">Sua sacola<sc-if value="{{ hasItems }}"> <span style="font:var(--text-h4);color:var(--text-secondary)">({{ count }} itens)</span></sc-if></h1>
+  <sc-if value="{{ isEmpty }}">
+    <x-import component-from-global-scope="C18.EmptyState" icon="bag" title="Sua sacola está vazia" primary="{{ emptyPrimary }}" secondary="{{ emptySecondary }}" hint-size="100%,260px">Que tal começar pelos lançamentos ou por um look completo?</x-import>
+    <sc-if value="{{ hasFavs }}"><h2 style="margin:40px 0 16px;font-family:var(--font-editorial);font-weight:700;font-size:28px">Dos seus favoritos</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:16px"><sc-for list="{{ favs }}" as="p" hint-placeholder-count="0"><dc-import name="ProductTile" p="{{ p }}" hint-size="100%,460px"></dc-import></sc-for></div></sc-if>
+  </sc-if>
+  <sc-if value="{{ hasItems }}">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(24px,4vw,48px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:24px;min-width:0;grid-column:span {{ mainSpan }}">
+      <sc-for list="{{ groups }}" as="g"><section class="c18-lookgroup" aria-label="Look {{ g.title }}">
+        <header class="c18-lookgroup__head"><button type="button" onClick="{{ g.open }}" aria-label="Ver look {{ g.title }}" style="padding:0;border:0;background:var(--bg-muted);width:48px;aspect-ratio:4/5;overflow:hidden;flex:none;cursor:pointer"><span style="display:block;width:100%;height:100%;background:center/cover no-repeat;background-image:url({{ g.photo }})"></span></button><span class="c18-lookgroup__tag">Look</span><h4>{{ g.title }}</h4><button type="button" class="c18-link c18-link--subtle" onClick="{{ g.removeAll }}">Remover look</button></header>
+        <sc-for list="{{ g.lines }}" as="l"><dc-import name="BagLine" l="{{ l }}" hint-size="100%,140px"></dc-import></sc-for>
+        <sc-if value="{{ g.eligible }}"><footer class="c18-lookgroup__foot"><span>Desconto do look completo (demonstrativo)</span><span>- {{ g.discText }}</span></footer></sc-if>
+        <sc-if value="{{ g.notEligible }}"><x-import component-from-global-scope="C18.Alert" tone="warning" title="Desconto do look removido" action="{{ g.backAction }}" hint-size="100%,72px">{{ g.missingText }}</x-import></sc-if>
+        <p class="c18-lookgroup__note">Removendo uma peça, o desconto do look é recalculado.</p>
+      </section></sc-for>
+      <sc-if value="{{ hasSingles }}"><section aria-label="Produtos" style="display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border-subtle)"><sc-for list="{{ singles }}" as="l"><dc-import name="BagLine" l="{{ l }}" hint-size="100%,140px"></dc-import></sc-for></section></sc-if>
+      <x-import component-from-global-scope="C18.Button" variant="tertiary" icon-start="chevron-left" on-click="{{ keepShopping }}" hint-size="200px,44px">Continuar comprando</x-import>
+    </div>
+
+    <aside class="c18-summary" aria-label="Resumo do pedido" style="position:sticky;top:140px">
+      <h3 class="c18-summary__title">Resumo do pedido</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+        <sc-if value="{{ noCoupon }}"><x-import component-from-global-scope="C18.TextField" label="Cupom" value="{{ code }}" on-change="{{ setCode }}" error="{{ codeErr }}" action="{{ applyAction }}" hint="Teste: C18DEMO, FRETE0, CLUBE20 (Clube) ou BLACK15 (expirado)." hint-size="100%,96px"></x-import></sc-if>
+        <sc-if value="{{ hasCoupon }}"><div class="c18-couponin is-applied"><span>Cupom <strong>{{ couponCode }}</strong> aplicado · {{ couponTitle }}</span><button type="button" class="c18-link c18-link--subtle" onClick="{{ removeCoupon }}">Remover</button></div><sc-if value="{{ couponWarn }}"><p class="c18-field__msg c18-field__msg--warning">{{ couponWarnText }}</p></sc-if></sc-if>
+        <x-import component-from-global-scope="C18.TextField" label="Simular frete" mask="cep" value="{{ cep }}" on-change="{{ setCep }}" placeholder="00000-000" error="{{ cepErr }}" action="{{ cepAction }}" hint-size="100%,80px"></x-import>
+        <sc-if value="{{ hasQuote }}"><x-import component-from-global-scope="C18.RadioGroup" label="Entrega estimada" layout="cards" value="{{ shipSel }}" options="{{ shipOpts }}" on-change="{{ setShip }}" hint-size="100%,160px"></x-import></sc-if>
+      </div>
+      <dl>
+        <div><dt>Subtotal ({{ count }} itens)</dt><dd>{{ s.list }}</dd></div>
+        <sc-if value="{{ s.hasProd }}"><div class="c18-summary__disc"><dt>Descontos dos produtos</dt><dd>- {{ s.prod }}</dd></div></sc-if>
+        <sc-if value="{{ s.hasLook }}"><div class="c18-summary__disc"><dt>Desconto de look</dt><dd>- {{ s.look }}</dd></div></sc-if>
+        <sc-if value="{{ s.hasCoupon }}"><div class="c18-summary__disc"><dt>Cupom {{ couponCode }}</dt><dd>- {{ s.coupon }}</dd></div></sc-if>
+        <div><dt>Frete</dt><dd>{{ s.ship }}</dd></div>
+        <div class="c18-summary__total"><dt>Total</dt><dd>{{ s.total }}</dd></div>
+      </dl>
+      <p class="c18-summary__pay">ou <strong>{{ s.pix }}</strong> no Pix · {{ s.inst }}</p>
+      <sc-if value="{{ s.hasSaved }}"><p style="margin:0 0 12px;background:var(--promo-soft);color:var(--on-promo);padding:8px 12px;font:var(--text-label)">Você economiza {{ s.saved }}</p></sc-if>
+      <x-import component-from-global-scope="C18.Button" full-width="{{ true }}" size="lg" on-click="{{ checkout }}" hint-size="100%,52px">Finalizar compra</x-import>
+      <p class="c18-summary__secure">Ambiente de demonstração · nenhum pagamento real</p>
+    </aside>
+  </div>
+  <sc-if value="{{ hasRecs }}" hint-placeholder-val="{{ false }}"><section style="margin-top:56px"><h2 style="margin:0 0 16px;font-family:var(--font-editorial);font-weight:700;font-size:28px">Para completar</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:16px"><sc-for list="{{ recs }}" as="p" hint-placeholder-count="0"><dc-import name="ProductTile" p="{{ p }}" hint-size="100%,460px"></dc-import></sc-for></div></section></sc-if>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { code: '', codeErr: null, cep: '', quote: null, ship: 'std' };
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); const c = C18S.S.checkout.cep; if (c) this.setState({ cep: c, quote: C18S.quote(c) }); }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, st = this.state;
+    const q = st.quote; const opt = q && q.opts ? (q.opts.find(o => o.id === st.ship) || q.opts[0]) : null;
+    const T = X.totals({ shipping: opt ? opt.price : null, shipKind: opt ? opt.kind : null });
+    const line = l => X.bagLine(l);
+    const groups = T.groups.map(g => ({ title: g.title, photo: (X.lookById(g.lookId) || {}).photo || '', open: () => X.go('look', { id: g.lookId }), eligible: g.eligible, notEligible: !g.eligible && S.lookRule.type !== 'none', discText: X.brl(g.disc), lines: g.lines.map(line),
+      missingText: 'Faltam ' + g.missing + (g.missing === 1 ? ' peça' : ' peças') + ' do look para manter o desconto. As peças restantes seguem com preço individual.',
+      backAction: { label: 'Voltar ao look', onClick: () => X.go('look', { id: g.lookId }) }, removeAll: () => X.removeGroup(g.id) }));
+    const singles = T.lines.filter(l => !l.group).map(line);
+    const shipText = opt ? (T.shipping === 0 ? 'Grátis' : X.brl(T.shipping)) : 'Informe o CEP';
+    const cats = new Set(T.lines.map(l => l.p.category));
+    const recs = D.products.filter(p => p.image && p.stock === 'in' && !cats.has(p.category) && !T.lines.some(l => l.pid === p.id)).slice(0, 4).map(X.card);
+    const free = T.merch - T.lookDisc - T.couponDisc >= X.RULES.freeShippingFrom;
+    return {
+      isEmpty: T.count === 0, hasItems: T.count > 0, count: T.count, mainSpan: X.ui.mobile ? 1 : 1,
+      emptyPrimary: { label: 'Ver lançamentos', onClick: () => X.go('catalog', { title: 'Lançamentos', f: { launch: true } }) }, emptySecondary: { label: 'Comprar um look', onClick: () => X.go('looks') },
+      hasFavs: S.favs.length > 0, favs: S.favs.map(id => X.card(X.P(id))),
+      groups, singles, hasSingles: singles.length > 0, keepShopping: () => X.go('home'),
+      noCoupon: !S.coupon, hasCoupon: !!S.coupon, couponCode: S.coupon, couponTitle: T.coupon ? T.coupon.title : '', couponWarn: !!T.couponError, couponWarnText: T.couponError,
+      code: st.code, setCode: v => this.setState({ code: v.toUpperCase(), codeErr: null }), codeErr: st.codeErr || undefined,
+      applyAction: { label: 'Aplicar', onClick: () => { const e = X.applyCoupon(st.code); this.setState({ codeErr: e }); if (!e) X.toast('Cupom aplicado', 'success'); } },
+      removeCoupon: () => { S.coupon = null; X.emit(); },
+      cep: st.cep, setCep: v => this.setState({ cep: v }), cepErr: q && q.error ? q.error : undefined,
+      cepAction: { label: 'Calcular', onClick: () => { const qq = X.quote(st.cep); if (!qq.error) { S.checkout.cep = st.cep; X.emit(); } this.setState({ quote: qq, ship: 'std' }); } },
+      hasQuote: !!(q && q.opts), shipSel: st.ship, setShip: v => this.setState({ ship: v }),
+      shipOpts: q && q.opts ? q.opts.map(o => ({ value: o.id, label: o.label, description: o.eta + (o.note ? ' · ' + o.note : ''), aside: o.kind === 'standard' && (free || T.freeShip) ? 'Grátis' : X.brl(o.price) })) : [],
+      s: { list: X.brl(T.listTotal), hasProd: T.productSavings > 0.009, prod: X.brl(T.productSavings), hasLook: T.lookDisc > 0, look: X.brl(T.lookDisc), hasCoupon: T.couponDisc > 0, coupon: X.brl(T.couponDisc),
+        ship: shipText, total: X.brl(T.total), pix: X.brl(T.pixTotal), inst: 'em até ' + T.inst.n + 'x de ' + X.brl(T.inst.value) + ' sem juros',
+        hasSaved: T.saved > 0.009, saved: X.brl(T.saved) },
+      checkout: () => { if (opt) { S.checkout.shipOpt = opt.id; X.emit(); } X.go('checkout'); },
+      hasRecs: recs.length > 0, recs,
+    };
+  }
+}
+</script>
+</body>
+</html>

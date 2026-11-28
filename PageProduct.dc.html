@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="Produto" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:24px clamp(16px,4vw,48px) 64px">
+  <x-import component-from-global-scope="C18.Breadcrumb" items="{{ crumbs }}" hint-size="100%,20px"></x-import>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,64px);margin-top:16px;align-items:start">
+    <div style="min-width:0">
+      <sc-if value="{{ p.hasImg }}"><div onDoubleClick="{{ openZoom }}"><x-import component-from-global-scope="C18.ProductGallery" key="{{ galleryKey }}" images="{{ images }}" hint-size="100%,640px"></x-import></div><sc-if value="{{ p.concept }}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0;font:var(--text-caption);color:var(--text-secondary)">Imagem conceitual</p></sc-if>
+        <button type="button" class="c18-link c18-link--subtle" onClick="{{ openZoom }}" style="margin-top:8px;display:inline-flex;gap:6px;align-items:center;background:none;border:0;cursor:pointer"><x-import component-from-global-scope="C18.Icon" name="search" size="16" hint-size="16px,16px"></x-import>Ampliar fotos (zoom)</button>
+        <p style="margin:4px 0 0;font:var(--text-caption);color:var(--text-tertiary)">Vídeo demonstrativo: não disponível para este produto.</p></sc-if>
+      <sc-if value="{{ p.noImg }}"><div style="aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:repeating-linear-gradient(135deg,var(--gray-100) 0 14px,var(--gray-50) 14px 28px);font:500 13px/18px ui-monospace,Menlo,monospace;color:var(--text-secondary);text-align:center;padding:24px"><span>fotografia do produto</span><span>(produto, modelo e detalhe de tecido)</span><span>{{ noImgNote }}</span></div></sc-if>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+      <div>
+        <p class="c18-pcard__brand" style="margin:0 0 4px">{{ p.brand }}<sc-if value="{{ p.own }}"> · marca própria</sc-if></p>
+        <h1 style="margin:0 0 8px;font:var(--text-h3)">{{ p.name }}</h1>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a href="#reviews" onClick="{{ toReviews }}" style="text-decoration:none;color:inherit"><x-import component-from-global-scope="C18.Rating" value="{{ p.rating }}" count="{{ p.reviews }}" size="md" hint-size="160px,20px"></x-import></a><span style="font:var(--text-caption);color:var(--text-tertiary)">Ref. {{ p.sku }}</span></div>
+      </div>
+      <x-import component-from-global-scope="C18.Price" price="{{ p.price }}" list-price="{{ p.listPrice }}" pix-percent="{{ p.pixPercent }}" size="lg" unavailable="{{ p.out }}" hint-size="100%,96px"></x-import>
+      <sc-if value="{{ p.out }}">
+        <x-import component-from-global-scope="C18.Alert" tone="warning" title="Produto esgotado em todas as variantes" hint-size="100%,72px">Separamos alternativas parecidas e disponíveis. Você também pode pedir aviso quando voltar.</x-import>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px"><sc-for list="{{ alternatives }}" as="a"><button type="button" onClick="{{ a.open }}" style="text-align:left;background:var(--bg-canvas);border:1px solid var(--border-default);padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:6px"><div style="aspect-ratio:3/4;background:var(--bg-muted);overflow:hidden"><sc-if value="{{ a.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ a.image }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if></div><span class="c18-pcard__brand">{{ a.brand }}</span><span style="font:var(--text-label)">{{ a.name }}</span><strong style="font:var(--text-price)">{{ a.priceText }}</strong><span style="font:var(--text-caption);color:var(--text-secondary)">{{ a.diff }}</span></button></sc-for></div>
+        <x-import component-from-global-scope="C18.Button" variant="secondary" icon-start="mail" on-click="{{ notify }}" hint-size="100%,44px">Avise-me quando chegar</x-import>
+      </sc-if>
+      <sc-if value="{{ p.inStock }}">
+        <x-import component-from-global-scope="C18.ColorSelector" key="{{ colorKey }}" colors="{{ p.colors }}" value="{{ colorId }}" on-change="{{ setColor }}" hint-size="100%,64px"></x-import>
+        <x-import component-from-global-scope="C18.SizeSelector" key="{{ sizeKey }}" sizes="{{ p.sizes }}" value="{{ size }}" on-change="{{ setSize }}" on-guide="{{ openGuide }}" error="{{ sizeErr }}" hint-size="100%,110px"></x-import>
+        <x-import component-from-global-scope="C18.Availability" status="{{ avail.status }}" detail="{{ avail.detail }}" hint-size="100%,24px"></x-import>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><x-import component-from-global-scope="C18.QuantityStepper" value="{{ qty }}" max="{{ 5 }}" on-change="{{ setQty }}" hint-size="130px,44px"></x-import><span style="font:var(--text-caption);color:var(--text-secondary)">Máximo de 5 unidades por variante</span></div>
+        <sc-if value="{{ canBuyOnline }}"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+          <x-import component-from-global-scope="C18.Button" size="lg" icon-start="bag" full-width="{{ true }}" on-click="{{ add }}" hint-size="100%,52px">Adicionar à sacola</x-import>
+          <x-import component-from-global-scope="C18.Button" size="lg" variant="secondary" full-width="{{ true }}" on-click="{{ buyNow }}" hint-size="100%,52px">Comprar agora</x-import>
+        </div></sc-if>
+        <sc-if value="{{ storeOnly }}"><x-import component-from-global-scope="C18.Alert" tone="info" title="Disponível só nas lojas físicas" hint-size="100%,72px">Este produto não é vendido online nesta demonstração. Reserve para provar e compre na loja.</x-import></sc-if>
+      </sc-if>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <x-import component-from-global-scope="C18.Button" variant="tertiary" size="sm" icon-start="{{ p.favIcon }}" on-click="{{ p.onFav }}" hint-size="120px,36px">{{ favText }}</x-import>
+        <x-import component-from-global-scope="C18.Button" variant="tertiary" size="sm" icon-start="arrow-right" on-click="{{ share }}" hint-size="120px,36px">Compartilhar</x-import>
+        <x-import component-from-global-scope="C18.Button" variant="tertiary" size="sm" icon-start="phone" on-click="{{ whats }}" hint-size="160px,36px">Atendimento no WhatsApp</x-import>
+      </div>
+
+      <section style="border:1px solid var(--border-default);padding:16px;display:flex;flex-direction:column;gap:16px" aria-label="Recebimento">
+        <h2 style="margin:0;font:var(--text-h4)">Como você quer receber?</h2>
+        <x-import component-from-global-scope="C18.TextField" label="Calcular frete e prazo" mask="cep" value="{{ cep }}" on-change="{{ setCep }}" placeholder="00000-000" error="{{ quoteErr }}" action="{{ quoteAction }}" hint="Teste: 26000-000 (expressa), 20000-000 (RJ), 01000-000 (outros), 90000-000 (não atendido)." hint-size="100%,96px"></x-import>
+        <sc-if value="{{ hasQuote }}"><ul class="c18-shipcalc__list" aria-live="polite" style="margin:0"><sc-for list="{{ quoteOpts }}" as="o"><li><x-import component-from-global-scope="C18.Icon" name="{{ o.icon }}" size="20" hint-size="20px,20px"></x-import><span class="c18-shipcalc__l"><strong>{{ o.label }}</strong><span>{{ o.eta }}</span></span><span class="c18-shipcalc__p">{{ o.priceText }}</span></li></sc-for></ul><p style="margin:0;font:var(--text-caption);color:var(--text-tertiary)">Prazos e valores simulados — não são compromissos reais da Censura 18. Frete grátis acima de {{ freeFrom }}.</p></sc-if>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--border-subtle);padding-top:16px">
+          <div style="display:flex;gap:10px;align-items:center"><x-import component-from-global-scope="C18.Icon" name="store" size="20" hint-size="20px,20px"></x-import><div><strong style="font:var(--text-label)">Retirada grátis na loja</strong><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">{{ storeSummary }}</p></div></div>
+          <x-import component-from-global-scope="C18.Button" variant="secondary" size="sm" on-click="{{ openStores }}" hint-size="180px,36px">Ver estoque nas lojas</x-import>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+          <div style="display:flex;gap:10px;align-items:center"><x-import component-from-global-scope="C18.Icon" name="calendar" size="20" hint-size="20px,20px"></x-import><div><strong style="font:var(--text-label)">Reservar para experimentar</strong><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Separamos por {{ resHours }}h. Nada é cobrado agora.</p></div></div>
+          <x-import component-from-global-scope="C18.Button" variant="secondary" size="sm" on-click="{{ openReserve }}" hint-size="180px,36px">Reservar na loja</x-import>
+        </div>
+      </section>
+
+      <x-import component-from-global-scope="C18.Accordion" items="{{ info }}" default-open="{{ openInfo }}" hint-size="100%,300px"></x-import>
+    </div>
+  </div>
+
+  <sc-if value="{{ hasLooks }}"><section style="margin-top:64px" aria-label="Complete seu look">
+    <h2 style="margin:0 0 6px;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1">Complete seu look</h2>
+    <p style="margin:0 0 24px;font:var(--text-body);color:var(--text-secondary)">Esta peça aparece nestes looks. Leve a combinação inteira com desconto ou só o que faltar.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:clamp(12px,2vw,24px)"><sc-for list="{{ looks }}" as="l" hint-placeholder-count="0"><dc-import name="LookTile" l="{{ l }}" hint-size="100%,560px"></dc-import></sc-for></div>
+  </section></sc-if>
+  <section style="margin-top:48px" aria-label="Combina com">
+    <h2 style="margin:0 0 24px;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1">Combina com</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:clamp(12px,2vw,24px)"><sc-for list="{{ complements }}" as="c" hint-placeholder-count="0"><dc-import name="ProductTile" p="{{ c }}" hint-size="100%,460px"></dc-import></sc-for></div>
+  </section>
+
+  <section id="reviews" style="margin-top:64px" aria-label="Avaliações">
+    <h2 style="margin:0 0 24px;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1">Avaliações</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:start">
+      <x-import component-from-global-scope="C18.ReviewSummary" value="{{ p.rating }}" count="{{ p.reviews }}" dist="{{ dist }}" fit="{{ 52 }}" hint-size="100%,260px"></x-import>
+      <div style="display:flex;flex-direction:column;gap:16px"><sc-for list="{{ reviews }}" as="r"><x-import component-from-global-scope="C18.ReviewCard" dc-props="{{ r }}" hint-size="100%,160px"></x-import></sc-for></div><div style="display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--bg-subtle);margin-top:8px"><p style="margin:0;font:var(--text-label)">Fotos ilustrativas do protótipo</p><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Imagens conceituais geradas por IA para mostrar como fotos de clientes aparecerão. Não são fotos de compradores nem estão ligadas às avaliações acima.</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px"><sc-for list="{{ reviewSamples }}" as="s" hint-placeholder-count="3"><img src="{{ s.src }}" alt="{{ s.alt }}" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block"></sc-for></div></div><div><p style="margin:0;font:var(--text-caption);color:var(--text-tertiary)">Avaliações demonstrativas. Fotos de compradores só aparecem quando houver mídia vinculada à avaliação e autorização.</p></div>
+    </div>
+  </section>
+
+  <section style="margin-top:64px" aria-label="Produtos similares">
+    <h2 style="margin:0 0 24px;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1">Similares</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:clamp(12px,2vw,24px)"><sc-for list="{{ similar }}" as="c" hint-placeholder-count="0"><dc-import name="ProductTile" p="{{ c }}" hint-size="100%,460px"></dc-import></sc-for></div>
+  </section>
+
+  <sc-if value="{{ stickyBar }}"><div style="position:fixed;left:0;right:0;bottom:64px;z-index:var(--z-sticky);background:var(--bg-canvas);box-shadow:var(--shadow-md);padding:10px 16px;display:flex;gap:12px;align-items:center">
+    <div style="flex:1;min-width:0"><p style="margin:0;font:var(--text-price)">{{ p.priceText }}</p><p style="margin:0;font:var(--text-caption);color:var(--text-secondary)">{{ stickySub }}</p></div>
+    <x-import component-from-global-scope="C18.Button" icon-start="bag" on-click="{{ add }}" hint-size="160px,44px">Adicionar</x-import>
+  </div></sc-if>
+
+  <x-import component-from-global-scope="C18.Modal" open="{{ guideOpen }}" on-close="{{ closeGuide }}" title="Guia de medidas" hint-size="0px,0px"><x-import component-from-global-scope="C18.SizeGuide" kind="{{ p.sizeKind }}" hint-size="100%,300px"></x-import></x-import>
+  <x-import component-from-global-scope="C18.Modal" open="{{ zoomOpen }}" on-close="{{ closeZoom }}" title="{{ p.name }}" size="lg" hint-size="0px,0px">
+    <div style="display:flex;flex-direction:column;gap:12px"><sc-for list="{{ images }}" as="im"><figure style="margin:0;overflow:hidden;background:var(--bg-muted)"><img src="{{ im.src }}" alt="{{ im.alt }}" style="width:100%;display:block;transform:scale(1.25);transform-origin:center;cursor:zoom-out"><figcaption style="font:var(--text-caption);padding:6px 0;color:var(--text-secondary)">{{ im.kind }}</figcaption></figure></sc-for></div>
+  </x-import>
+
+  <x-import component-from-global-scope="C18.Drawer" open="{{ storesOpen }}" on-close="{{ closeStores }}" title="Disponível na loja?" hint-size="0px,0px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">{{ p.name }} · {{ variantText }}</p>
+      <sc-if value="{{ needSize }}"><x-import component-from-global-scope="C18.Alert" tone="info" hint-size="100%,56px">Escolha o tamanho na página para ver o estoque exato. Mostrando estoque do produto em qualquer tamanho.</x-import></sc-if>
+      <sc-for list="{{ storeList }}" as="s"><div style="display:flex;flex-direction:column;gap:8px">
+        <x-import component-from-global-scope="C18.StoreCard" store="{{ s.store }}" mode="info" hint-size="100%,140px"></x-import>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:-8px;padding:0 16px 12px"><span style="font:var(--text-caption);color:var(--text-secondary)">{{ s.city }} · {{ s.phone }}</span>
+          <sc-if value="{{ s.has }}"><button type="button" class="c18-link c18-link--subtle" onClick="{{ s.pickHere }}">Retirar nesta loja</button><button type="button" class="c18-link c18-link--subtle" onClick="{{ s.reserveHere }}">Reservar para provar</button></sc-if></div>
+      </div></sc-for>
+      <p style="margin:0;font:var(--text-caption);color:var(--text-tertiary)">Estoque simulado por loja e por tamanho. Unidades, endereços e telefones fictícios até a Censura 18 enviar os dados oficiais.</p>
+    </div>
+  </x-import>
+
+  <x-import component-from-global-scope="C18.Modal" open="{{ resOpen }}" on-close="{{ closeReserve }}" title="Reservar para experimentar" hint-size="0px,0px">
+    <sc-if value="{{ resForm }}"><div style="display:flex;flex-direction:column;gap:16px">
+      <x-import component-from-global-scope="C18.Alert" tone="info" title="Reserva não é compra" hint-size="100%,72px">Nada é cobrado agora. A peça fica separada por {{ resHours }}h; você prova e decide na loja.</x-import>
+      <x-import component-from-global-scope="C18.SizeSelector" key="{{ resSizeKey }}" sizes="{{ p.sizes }}" value="{{ size }}" on-change="{{ setSize }}" error="{{ resErr }}" hint-size="100%,100px"></x-import>
+      <x-import component-from-global-scope="C18.RadioGroup" label="Escolha a loja" layout="cards" value="{{ resStore }}" options="{{ resStores }}" on-change="{{ setResStore }}" hint-size="100%,300px"></x-import>
+      <div style="display:flex;gap:8px"><x-import component-from-global-scope="C18.Button" variant="tertiary" on-click="{{ closeReserve }}" hint-size="100px,44px">Cancelar</x-import><x-import component-from-global-scope="C18.Button" full-width="{{ true }}" icon-start="calendar" on-click="{{ confirmRes }}" hint-size="100%,44px">Confirmar reserva</x-import></div>
+    </div></sc-if>
+    <sc-if value="{{ resDone }}"><div style="display:flex;flex-direction:column;gap:16px">
+      <x-import component-from-global-scope="C18.Alert" tone="success" title="Reserva demonstrativa confirmada" hint-size="100%,72px">Código {{ resCode }}. Apresente o código na loja. Esta reserva não representa uma compra concluída.</x-import>
+      <x-import component-from-global-scope="C18.ReservationCard" dc-props="{{ resCard }}" hint-size="100%,140px"></x-import>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><x-import component-from-global-scope="C18.Button" variant="secondary" on-click="{{ goReservations }}" hint-size="180px,44px">Ver minhas reservas</x-import><x-import component-from-global-scope="C18.Button" on-click="{{ closeReserve }}" hint-size="180px,44px">Continuar navegando</x-import></div>
+    </div></sc-if>
+  </x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { pid: null, size: null, colorId: null, qty: 1, sizeErr: null, guide: false, zoom: false, stores: false, cep: '', quote: null, res: false, resStore: null, resErr: null, resDone: null, nonce: 0 };
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); this.sync(); }
+  componentDidUpdate() { if (!window.C18S) return; this.sync(); }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  sync() { const id = C18S.S.route.params.id; if (id !== this.state.pid) { const p = C18S.P(id); this.setState({ pid: id, size: p && p.sizes.length === 1 ? p.sizes[0].label : null, colorId: p ? (p.colors.find(c => c.available !== false) || p.colors[0]).id : null, qty: 1, sizeErr: null, res: false, resDone: null, stores: false, quote: null }); } }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, ui = X.ui, st = this.state;
+    const prod = X.P(S.route.params.id) || D.products[0]; const p = X.card(prod);
+    const pd = e => e && e.preventDefault && e.preventDefault();
+    const cSel = this._color && this._color.pid === prod.id ? this._color.id : st.colorId; const color = prod.colors.find(c => c.id === cSel) || prod.colors[0];
+    const img = D.imgFor(prod, color.label); const images = img ? [{ src: img, alt: D.altFor(prod, color.label), kind: prod.imageOrigin === 'conceptual' ? 'Frente' : 'Produto vestido' }, ...(prod.imageOrigin === 'conceptual' ? [] : (D.gallery[prod.id] || []))] : [];
+    const pv = Object.assign({}, p, { hasImg: !!img, noImg: !img, concept: !!img && prod.imageOrigin === 'conceptual' });
+    const vs = st.size ? X.stockOf(prod.id, st.size) : prod.stock;
+    const avail = vs === 'out' ? { status: 'out', detail: 'tamanho ' + st.size + ' esgotado online' } : vs === 'low' ? { status: 'low', detail: st.size ? 'tamanho ' + st.size : 'algumas variantes' } : vs === 'store-only' ? { status: 'store-only', detail: 'consulte o estoque por loja' } : { status: 'in', detail: st.size ? 'tamanho ' + st.size + ' · envio em até 1 dia útil' : 'escolha o tamanho' };
+    const need = () => { if (!st.size) { this.setState({ sizeErr: 'Escolha um tamanho para continuar' }); return true; } return false; };
+    const add = () => { if (need()) return; X.addToCart(prod.id, st.size, color.label, st.qty); };
+    const det = D.details[prod.category];
+    const storeObjs = D.stores.map(s => { const n = st.size ? D.storeStock(prod.id, s.id, st.size) : D.storeStock(prod.id, s.id); return { s, n }; });
+    const withStock = storeObjs.filter(x => x.n > 0);
+    const openRes = (sid) => this.setState({ res: true, resStore: sid || (withStock[0] && withStock[0].s.id) || null, resErr: null, resDone: null, stores: false });
+    const confirmRes = () => {
+      if (!st.size) return this.setState({ resErr: 'Escolha o tamanho para reservar' });
+      if (!st.resStore || D.storeStock(prod.id, st.resStore, st.size) === 0) return this.setState({ resErr: 'Escolha uma loja com o tamanho ' + st.size + ' em estoque' });
+      const code = 'RES-' + (1000 + Math.floor(Math.random() * 8999)); const until = new Date(Date.now() + X.RULES.reservationHours * 3600e3);
+      S.reservations = [{ id: code, pid: prod.id, size: st.size, store: st.resStore, until: until.toLocaleDateString('pt-BR') + ' às ' + until.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), status: 'active' }, ...S.reservations]; X.emit();
+      this.setState({ resDone: code });
+    };
+    const resRec = st.resDone && S.reservations.find(r => r.id === st.resDone);
+    const q = st.quote;
+    const similar = D.products.filter(x => x.id !== prod.id && x.category === prod.category).sort((a, b) => (b.stock !== 'out') - (a.stock !== 'out')).slice(0, 4);
+    const looks = D.looks.filter(l => l.pieces.some(x => x[0] === prod.id) || Object.values(l.alts || {}).some(a => a.includes(prod.id)));
+    const compCats = { Camisetas: ['Bermudas', 'Tênis', 'Bonés'], Polos: ['Bermudas', 'Calças', 'Tênis'], Bermudas: ['Camisetas', 'Tênis', 'Chinelos'], Calças: ['Camisetas', 'Tênis'], 'Tênis': ['Camisetas', 'Bermudas', 'Acessórios'], Chinelos: ['Bermudas', 'Camisetas'], 'Bonés': ['Camisetas', 'Tênis'], 'Acessórios': ['Camisetas', 'Tênis'] }[prod.category] || [];
+    const complements = compCats.map(c => D.products.find(x => x.category === c && x.stock !== 'out' && x.image && (prod.gender === 'Unissex' || x.gender === prod.gender || x.gender === 'Unissex'))).filter(Boolean).slice(0, 4);
+    const reviews = D.reviews.map(r => ({ author: r.author, rating: r.rating, date: r.date, title: r.title, text: r.text, size: r.size, fit: r.fit, verified: r.verified, helpful: r.helpful, photos: [] }));
+    const n = prod.reviews; const dist = [Math.round(n * .7), Math.round(n * .2), Math.round(n * .06), Math.round(n * .03)]; dist.push(Math.max(0, n - dist.reduce((a, b) => a + b, 0)));
+    return {
+      crumbs: [{ label: 'Início', href: '#' }, { label: prod.dept, href: '#' }, { label: prod.category, href: '#' }, { label: prod.name }],
+      p: pv, images, galleryKey: prod.id + '-' + color.id, noImgNote: prod.image ? 'Sem foto da cor ' + color.label + ' · a produzir' : 'a produzir · sem foto oficial', colorKey: prod.id + '-c', colorId: color.id, setColor: v => { this._color = { pid: prod.id, id: v }; this.setState({ colorId: v, nonce: st.nonce }); },
+      sizeKey: prod.id + '-s-' + st.nonce, resSizeKey: prod.id + '-rs-' + st.nonce, size: st.size || undefined, setSize: v => this.setState({ size: v, sizeErr: null, resErr: null }), sizeErr: st.sizeErr || undefined,
+      openGuide: () => this.setState({ guide: true }), guideOpen: st.guide, closeGuide: () => this.setState({ guide: false }),
+      openZoom: () => this.setState({ zoom: true }), zoomOpen: st.zoom, closeZoom: () => this.setState({ zoom: false }),
+      toReviews: e => { pd(e); const el = document.getElementById('reviews'); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' }); },
+      avail, qty: st.qty, setQty: v => this.setState({ qty: v }), canBuyOnline: prod.stock !== 'store-only', storeOnly: prod.stock === 'store-only',
+      add, buyNow: () => { if (need()) return; X.addToCart(prod.id, st.size, color.label, st.qty, true); X.go('checkout'); },
+      favText: p.fav ? 'Nos favoritos' : 'Favoritar',
+      share: () => { try { navigator.clipboard.writeText('censura18.demo/p/' + prod.id); } catch (e) {} X.toast('Link do produto copiado (demonstrativo)', 'neutral'); },
+      whats: () => X.toast('Simulação: abriria o WhatsApp da loja mais próxima com este produto.', 'neutral'),
+      alternatives: D.products.filter(x => x.id !== prod.id && x.category === prod.category && x.stock !== 'out').slice(0, 3).map(x => { const c = X.card(x); const d = x.price - prod.price; return { ...c, diff: (d > 0 ? '+' : d < 0 ? '−' : '') + X.brl(Math.abs(d)) + ' em relação ao original' }; }),
+      notify: () => X.toast('Aviso de reposição ativado (simulado).', 'neutral'),
+      cep: st.cep, setCep: v => this.setState({ cep: v }), quoteAction: { label: 'Calcular', onClick: () => this.setState({ quote: X.quote(st.cep) }) },
+      quoteErr: q && q.error ? q.error : undefined, hasQuote: !!(q && q.opts), freeFrom: X.brl(X.RULES.freeShippingFrom),
+      quoteOpts: q && q.opts ? [...q.opts.map(o => ({ ...o, icon: o.kind === 'express' ? 'bolt' : 'truck', eta: o.eta + (o.note ? ' · ' + o.note : ''), priceText: X.brl(o.price) })), { icon: 'store', label: 'Retirar na loja', eta: withStock.length ? withStock.length + ' lojas com estoque · ' + X.pickupEta(withStock[0].s.id) : 'Sem estoque nas lojas', priceText: 'Grátis' }] : [],
+      storeSummary: withStock.length ? 'Em estoque em ' + withStock.length + ' de ' + D.stores.length + ' lojas' + (st.size ? ' no tamanho ' + st.size : '') : 'Sem estoque nas lojas para esta variante',
+      openStores: () => this.setState({ stores: true }), storesOpen: st.stores, closeStores: () => this.setState({ stores: false }), needSize: !st.size,
+      variantText: [st.size ? 'Tamanho ' + st.size : 'Todos os tamanhos', 'Cor ' + color.label].join(' · '),
+      storeList: storeObjs.map(({ s, n }) => ({ city: s.city, phone: s.phone, has: n > 0, store: { id: s.id, name: s.name, address: s.address, distanceKm: s.distanceKm, hours: s.hours, stock: n, pickupReady: X.pickupEta(s.id) },
+        pickHere: () => { if (need()) return this.setState({ stores: false }); S.checkout.fulfillment = 'pickup'; S.checkout.storeId = s.id; X.addToCart(prod.id, st.size, color.label, st.qty); X.toast('Retirada definida em ' + s.name, 'success'); this.setState({ stores: false }); },
+        reserveHere: () => openRes(s.id) })),
+      resHours: X.RULES.reservationHours, openReserve: () => openRes(), resOpen: st.res, closeReserve: () => this.setState({ res: false }), resForm: !st.resDone, resDone: !!st.resDone, resErr: st.resErr || undefined,
+      resStore: st.resStore || undefined, setResStore: v => this.setState({ resStore: v, resErr: null }),
+      resStores: D.stores.filter(s => s.services.includes('Reserva para provar')).map(s => { const k = st.size ? D.storeStock(prod.id, s.id, st.size) : D.storeStock(prod.id, s.id); return { value: s.id, label: s.name, description: s.address + ' · ' + s.hours, aside: k ? (st.size ? k + ' un.' : 'Disponível') : 'Sem estoque', disabled: st.size ? k === 0 : false }; }),
+      confirmRes, goReservations: () => { this.setState({ res: false }); X.go('account', { tab: 'reservations' }); },
+      resCode: st.resDone, resCard: resRec ? { product: { name: prod.name, image: prod.image || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23ededea'/%3E%3C/svg%3E", price: prod.price }, size: resRec.size, store: X.storeById(resRec.store).name, until: resRec.until, status: 'active' } : {},
+      info: [
+        { id: 'desc', title: 'Descrição', content: prod.name + ' — peça ' + (prod.own ? 'da marca própria C18' : 'da ' + prod.brand + ' vendida pela Censura 18') + ', do universo ' + prod.styles.join(', ').toLowerCase() + '. Texto descritivo demonstrativo.' },
+        { id: 'comp', title: 'Composição', content: det.comp },
+        { id: 'feat', title: 'Características', content: det.feats.join(' · ') },
+        { id: 'care', title: 'Cuidados com o produto', content: det.care },
+        { id: 'troca', title: 'Trocas e devoluções', content: 'Troque online ou em qualquer loja física em até 30 dias (condição demonstrativa — política oficial a confirmar).' },
+      ], openInfo: ['desc'],
+      hasLooks: looks.length > 0, looks: looks.slice(0, 3).map(X.lookCard), complements: complements.map(X.card), similar: similar.map(X.card),
+      reviews, dist, reviewSamples: D.reviewSamples,
+      stickyBar: ui.mobile && prod.stock !== 'out' && prod.stock !== 'store-only', stickySub: st.size ? 'Tamanho ' + st.size + ' · ' + color.label : 'Escolha o tamanho',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="Checkout" style="width:100%;max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,48px) 64px">
+  <sc-if value="{{ empty }}"><x-import component-from-global-scope="C18.EmptyState" icon="bag" title="Sua sacola está vazia" primary="{{ emptyPrimary }}" hint-size="100%,240px">Adicione produtos ou um look para finalizar a compra.</x-import></sc-if>
+  <sc-if value="{{ notEmpty }}">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px"><h1 style="margin:0;font:var(--text-h3)">Finalizar compra</h1><span style="font:var(--text-caption);color:var(--text-secondary)">Ambiente demonstrativo · não use dados reais</span></div>
+  <x-import component-from-global-scope="C18.CheckoutStepper" current="{{ step }}" steps="{{ steps }}" hint-size="100%,56px"></x-import>
+  <div style="display:grid;grid-template-columns:{{ cols }};gap:clamp(24px,4vw,48px);align-items:start;margin-top:24px">
+    <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+
+      <sc-if value="{{ s0 }}"><section style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font:var(--text-h4)">1. Identificação</h2>
+        <sc-if value="{{ logged }}"><div style="border:2px solid var(--border-selected);border-radius:var(--radius-md);padding:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><strong style="font:var(--text-label)">{{ user.name }}</strong><p style="margin:2px 0 0;font:var(--text-body-sm);color:var(--text-secondary)">{{ user.email }} · CPF {{ user.cpf }} · {{ user.phone }}</p></div><button type="button" class="c18-link c18-link--subtle" onClick="{{ logout }}">Não é você? Trocar conta</button></div></sc-if>
+        <sc-if value="{{ guestDone }}"><div style="border:2px solid var(--border-selected);border-radius:var(--radius-md);padding:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong style="font:var(--text-label)">Comprando como visitante</strong><p style="margin:2px 0 0;font:var(--text-body-sm);color:var(--text-secondary)">{{ guestEmail }}</p></div><button type="button" class="c18-link c18-link--subtle" onClick="{{ clearGuest }}">Alterar</button></div></sc-if>
+        <sc-if value="{{ needAuth }}">
+          <x-import component-from-global-scope="C18.Tabs" variant="segmented" value="{{ authTab }}" on-change="{{ setAuthTab }}" tabs="{{ authTabs }}" hint-size="100%,48px"></x-import>
+          <sc-if value="{{ tabLogin }}"><div style="display:flex;flex-direction:column;gap:12px">
+            <x-import component-from-global-scope="C18.TextField" label="E-mail ou CPF" default-value="rafa.souza@exemplo.com" hint-size="100%,72px"></x-import>
+            <x-import component-from-global-scope="C18.TextField" label="Senha" type="password" default-value="demo1234" hint="Conta demonstrativa já preenchida." hint-size="100%,96px"></x-import>
+            <x-import component-from-global-scope="C18.Button" full-width="{{ true }}" on-click="{{ login }}" hint-size="100%,44px">Entrar e continuar</x-import>
+            <x-import component-from-global-scope="C18.Button" full-width="{{ true }}" variant="secondary" icon-start="mail" on-click="{{ login }}" hint-size="100%,44px">Receber código por e-mail (simulado)</x-import>
+          </div></sc-if>
+          <sc-if value="{{ tabSignup }}"><div style="display:flex;flex-direction:column;gap:12px">
+            <x-import component-from-global-scope="C18.TextField" label="Nome completo" value="{{ su.name }}" on-change="{{ su.setName }}" error="{{ su.nameErr }}" hint-size="100%,72px"></x-import>
+            <x-import component-from-global-scope="C18.TextField" label="CPF" mask="cpf" default-value="000.000.000-00" hint="Dado demonstrativo." hint-size="100%,96px"></x-import>
+            <x-import component-from-global-scope="C18.TextField" label="Celular" mask="phone" default-value="(21) 90000-0000" hint-size="100%,72px"></x-import>
+            <x-import component-from-global-scope="C18.TextField" label="E-mail" type="email" value="{{ su.email }}" on-change="{{ su.setEmail }}" error="{{ su.emailErr }}" hint-size="100%,72px"></x-import>
+            <x-import component-from-global-scope="C18.Button" full-width="{{ true }}" on-click="{{ su.submit }}" hint-size="100%,44px">Criar conta e continuar</x-import>
+          </div></sc-if>
+          <sc-if value="{{ tabGuest }}"><div style="display:flex;flex-direction:column;gap:12px">
+            <p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Compre sem criar conta. Você acompanha o pedido pelo e-mail.</p>
+            <x-import component-from-global-scope="C18.TextField" label="E-mail" type="email" value="{{ gEmail }}" on-change="{{ setGEmail }}" error="{{ gErr }}" placeholder="voce@exemplo.com" hint-size="100%,72px"></x-import>
+            <x-import component-from-global-scope="C18.Button" full-width="{{ true }}" on-click="{{ asGuest }}" hint-size="100%,44px">Continuar como visitante</x-import>
+          </div></sc-if>
+        </sc-if>
+        <sc-if value="{{ canNext0 }}"><x-import component-from-global-scope="C18.Button" size="lg" on-click="{{ next }}" icon-end="arrow-right" hint-size="240px,52px">Continuar para recebimento</x-import></sc-if>
+      </section></sc-if>
+
+      <sc-if value="{{ s1 }}"><section style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font:var(--text-h4)">2. Recebimento</h2>
+        <x-import component-from-global-scope="C18.RadioGroup" label="Como você quer receber?" layout="cards" value="{{ mode }}" options="{{ modeOpts }}" on-change="{{ setMode }}" hint-size="100%,260px"></x-import>
+        <sc-if value="{{ isHome }}">
+          <p style="margin:0;font:var(--text-label)">Endereço de entrega</p>
+          <sc-for list="{{ addresses }}" as="a"><x-import component-from-global-scope="C18.AddressCard" name="{{ a.name }}" lines="{{ a.lines }}" label="{{ a.label }}" selected="{{ a.selected }}" on-select="{{ a.select }}" hint-size="100%,100px"></x-import></sc-for>
+          <sc-if value="{{ noAddr }}"><x-import component-from-global-scope="C18.Alert" tone="info" hint-size="100%,48px">Nenhum endereço salvo. Cadastre um abaixo.</x-import></sc-if>
+          <sc-if value="{{ addrFormClosed }}"><x-import component-from-global-scope="C18.Button" variant="secondary" icon-start="plus" on-click="{{ openAddr }}" hint-size="220px,44px">Cadastrar novo endereço</x-import></sc-if>
+          <sc-if value="{{ addrFormOpen }}"><div style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+            <x-import component-from-global-scope="C18.TextField" label="CEP" mask="cep" value="{{ na.cep }}" on-change="{{ na.setCep }}" error="{{ na.cepErr }}" hint="Ex.: 26000-000 (área de expressa)" hint-size="100%,96px"></x-import>
+            <x-import component-from-global-scope="C18.TextField" label="Rua e número" value="{{ na.street }}" on-change="{{ na.setStreet }}" error="{{ na.streetErr }}" hint-size="100%,72px"></x-import>
+            <x-import component-from-global-scope="C18.TextField" label="Bairro" value="{{ na.district }}" on-change="{{ na.setDistrict }}" hint-size="100%,72px"></x-import>
+            <x-import component-from-global-scope="C18.TextField" label="Cidade — UF" value="{{ na.city }}" on-change="{{ na.setCity }}" hint-size="100%,72px"></x-import>
+            <div style="display:flex;gap:8px;align-items:flex-end"><x-import component-from-global-scope="C18.Button" on-click="{{ na.save }}" hint-size="160px,44px">Salvar endereço</x-import><x-import component-from-global-scope="C18.Button" variant="tertiary" on-click="{{ na.cancel }}" hint-size="100px,44px">Cancelar</x-import></div>
+          </div></sc-if>
+          <sc-if value="{{ quoteErr }}"><x-import component-from-global-scope="C18.Alert" tone="error" title="CEP não atendido" action="{{ toPickup }}" hint-size="100%,72px">{{ quoteErrText }}</x-import></sc-if>
+          <sc-if value="{{ expressNA }}"><x-import component-from-global-scope="C18.Alert" tone="warning" title="Entrega expressa indisponível para este CEP" action="{{ toStd }}" hint-size="100%,72px">A expressa sai das lojas e atende só regiões selecionadas (simulação). Escolha a entrega convencional ou retire na loja.</x-import></sc-if>
+          <sc-if value="{{ hasShipOpts }}"><x-import component-from-global-scope="C18.RadioGroup" label="Modalidade de entrega" layout="cards" value="{{ shipOpt }}" options="{{ shipOpts }}" on-change="{{ setShipOpt }}" hint-size="100%,160px"></x-import><p style="margin:0;font:var(--text-caption);color:var(--text-tertiary)">Prazos simulados para demonstração — não são compromissos reais da Censura 18.</p></sc-if>
+        </sc-if>
+        <sc-if value="{{ isPickup }}">
+          <x-import component-from-global-scope="C18.RadioGroup" label="Escolha a unidade para retirar" layout="cards" value="{{ storeId }}" options="{{ storeOpts }}" on-change="{{ setStore }}" hint-size="100%,400px"></x-import>
+          <sc-if value="{{ storeMissing }}"><div style="display:flex;flex-direction:column;gap:12px;border:1px solid var(--warning);background:var(--warning-soft);padding:16px;border-radius:var(--radius-md)">
+            <p style="margin:0;font:var(--text-label);color:var(--warning)">Esta loja não tem todos os itens</p>
+            <sc-for list="{{ missingItems }}" as="m"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:var(--text-body-sm)"><span>{{ m.name }} · {{ m.var }}</span><button type="button" class="c18-link c18-link--subtle" onClick="{{ m.remove }}">Remover da compra</button></div></sc-for>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><x-import component-from-global-scope="C18.Button" size="sm" variant="secondary" on-click="{{ pickOther }}" hint-size="180px,36px">Escolher outra unidade</x-import><x-import component-from-global-scope="C18.Button" size="sm" variant="secondary" on-click="{{ toHome }}" hint-size="180px,36px">Receber em casa</x-import><x-import component-from-global-scope="C18.Button" size="sm" variant="tertiary" on-click="{{ toBag }}" hint-size="180px,36px">Substituir na sacola</x-import></div>
+          </div></sc-if>
+          <sc-if value="{{ storeOk }}"><x-import component-from-global-scope="C18.DeliveryEstimate" kind="pickup" eta="{{ pickupEta }}" detail="{{ pickupDetail }}" hint-size="100%,32px"></x-import></sc-if>
+        </sc-if>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><x-import component-from-global-scope="C18.Button" variant="tertiary" icon-start="chevron-left" on-click="{{ back }}" hint-size="120px,44px">Voltar</x-import><x-import component-from-global-scope="C18.Button" size="lg" on-click="{{ next1 }}" icon-end="arrow-right" hint-size="240px,52px">Continuar para pagamento</x-import></div>
+        <sc-if value="{{ err1 }}"><p class="c18-field__msg c18-field__msg--error" role="alert">{{ err1Text }}</p></sc-if>
+      </section></sc-if>
+
+      <sc-if value="{{ s2 }}"><section style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font:var(--text-h4)">3. Pagamento</h2>
+        <x-import component-from-global-scope="C18.RadioGroup" label="Forma de pagamento" layout="cards" value="{{ payment }}" options="{{ payOpts }}" on-change="{{ setPayment }}" hint-size="100%,180px"></x-import>
+        <sc-if value="{{ isCard }}"><div class="c18-form c18-cardform" style="display:flex;flex-direction:column;gap:12px">
+          <p class="c18-cardform__warn">Formulário demonstrativo — não digite dados reais. Os campos já vêm com números fictícios.</p>
+          <x-import component-from-global-scope="C18.TextField" label="Número do cartão" mask="card" default-value="0000 0000 0000 0000" icon-start="card" hint-size="100%,72px"></x-import>
+          <x-import component-from-global-scope="C18.TextField" label="Nome impresso no cartão" default-value="CLIENTE DEMONSTRACAO" hint-size="100%,72px"></x-import>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><x-import component-from-global-scope="C18.TextField" label="Validade" mask="expiry" default-value="12/30" hint-size="100%,72px"></x-import><x-import component-from-global-scope="C18.TextField" label="CVV" default-value="000" hint-size="100%,72px"></x-import></div>
+          <x-import component-from-global-scope="C18.Select" label="Parcelamento" value="{{ installments }}" options="{{ instOpts }}" on-change="{{ setInst }}" hint="{{ instHint }}" hint-size="100%,96px"></x-import>
+          <x-import component-from-global-scope="C18.Select" label="Simular resposta da operadora (demo)" value="{{ outcome }}" options="{{ outcomeOpts }}" on-change="{{ setOutcome }}" hint-size="100%,72px"></x-import>
+        </div></sc-if>
+        <sc-if value="{{ isPix }}"><x-import component-from-global-scope="C18.Alert" tone="info" title="Pix com {{ pixPct }}% de desconto (regra demonstrativa)" hint-size="100%,72px">Depois de confirmar, mostramos um QR Code ilustrativo e não pagável. O pedido fica aguardando pagamento até a confirmação simulada.</x-import></sc-if>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><x-import component-from-global-scope="C18.Button" variant="tertiary" icon-start="chevron-left" on-click="{{ back }}" hint-size="120px,44px">Voltar</x-import><x-import component-from-global-scope="C18.Button" size="lg" on-click="{{ next }}" icon-end="arrow-right" hint-size="240px,52px">Revisar pedido</x-import></div>
+      </section></sc-if>
+
+      <sc-if value="{{ s3 }}"><section style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font:var(--text-h4)">4. Revisão</h2>
+        <sc-if value="{{ declined }}"><x-import component-from-global-scope="C18.Alert" tone="error" title="Pagamento recusado (simulação)" action="{{ toPayment }}" hint-size="100%,72px">A operadora não aprovou o cartão. Nenhum valor foi cobrado. Tente outro cartão ou pague com Pix.</x-import></sc-if>
+        <sc-for list="{{ review }}" as="b"><div style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;gap:8px"><strong style="font:var(--text-label)">{{ b.title }}</strong><button type="button" class="c18-link c18-link--subtle" onClick="{{ b.edit }}">Editar</button></div>
+          <sc-for list="{{ b.lines }}" as="ln"><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">{{ ln }}</p></sc-for>
+        </div></sc-for>
+        <x-import component-from-global-scope="C18.Checkbox" label="Quero receber atualizações do pedido pelo WhatsApp (simulado)" checked="{{ whatsapp }}" on-change="{{ setWhats }}" hint-size="100%,32px"></x-import>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><x-import component-from-global-scope="C18.Button" variant="tertiary" icon-start="chevron-left" on-click="{{ back }}" hint-size="120px,44px">Voltar</x-import><x-import component-from-global-scope="C18.Button" size="lg" icon-start="lock" loading="{{ placing }}" on-click="{{ place }}" hint-size="260px,52px">{{ placeLabel }}</x-import></div>
+      </section></sc-if>
+    </div>
+
+    <aside class="c18-summary" aria-label="Resumo do pedido" style="position:sticky;top:140px">
+      <h3 class="c18-summary__title">Resumo do pedido</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;max-height:280px;overflow:auto">
+        <sc-for list="{{ mini }}" as="m" hint-placeholder-count="0"><div style="display:flex;gap:10px;align-items:center"><div style="width:44px;aspect-ratio:3/4;background:var(--bg-muted);overflow:hidden;flex:none"><sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ m.image }}" alt="{{ m.alt }}" style="width:100%;height:100%;object-fit:cover"></sc-if></div><div style="flex:1;min-width:0"><p style="margin:0;font:var(--text-caption)">{{ m.name }}</p><sc-if value="{{ m.concept }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font:var(--text-caption);color:var(--text-secondary)">Imagem conceitual</p></sc-if><p style="margin:0;font:var(--text-caption);color:var(--text-secondary)">{{ m.var }}</p></div><span style="font:var(--text-label)">{{ m.total }}</span></div></sc-for>
+      </div>
+      <dl>
+        <div><dt>Subtotal ({{ count }} itens)</dt><dd>{{ sm.list }}</dd></div>
+        <sc-if value="{{ sm.hasProd }}"><div class="c18-summary__disc"><dt>Descontos dos produtos</dt><dd>- {{ sm.prod }}</dd></div></sc-if>
+        <sc-if value="{{ sm.hasLook }}"><div class="c18-summary__disc"><dt>Desconto de look</dt><dd>- {{ sm.look }}</dd></div></sc-if>
+        <sc-if value="{{ sm.hasCoupon }}"><div class="c18-summary__disc"><dt>Cupom {{ sm.code }}</dt><dd>- {{ sm.coupon }}</dd></div></sc-if>
+        <div><dt>{{ sm.shipLabel }}</dt><dd>{{ sm.ship }}</dd></div>
+        <sc-if value="{{ sm.hasPix }}"><div class="c18-summary__disc"><dt>Desconto Pix ({{ pixPct }}%)</dt><dd>- {{ sm.pix }}</dd></div></sc-if>
+        <div class="c18-summary__total"><dt>Total</dt><dd>{{ sm.total }}</dd></div>
+      </dl>
+      <p class="c18-summary__pay">{{ sm.payLine }}</p>
+      <p style="margin:8px 0 0;font:var(--text-caption);color:var(--text-tertiary)">Ordem dos descontos: preço promocional → look → cupom → frete → Pix (só mercadorias).</p>
+      <p class="c18-summary__secure">Ambiente de demonstração · nenhum pagamento real</p>
+    </aside>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { authTab: 'login', suName: '', suEmail: '', suErr: {}, gEmail: '', gErr: null, addrOpen: false, na: { cep: '', street: '', district: '', city: 'Rio de Janeiro — RJ' }, naErr: {}, err1: null, declined: false, placing: false };
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); const ck = C18S.S.checkout; if (!ck.mode) { ck.mode = ck.fulfillment === 'pickup' ? 'pickup' : 'home'; } if (C18S.S.user && ck.step === 0) { } }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, ck = S.checkout, st = this.state;
+    const set = patch => { Object.assign(ck, patch); X.emit(); };
+    const step = ck.step || 0;
+    const mode = ck.mode || 'home';
+    const addr = S.addresses.find(a => a.id === ck.addressId) || S.addresses[0];
+    const cep = addr ? addr.cep : '';
+    const q = mode !== 'pickup' && cep ? X.quote(cep) : null;
+    const expressAvail = !!(q && q.express);
+    let opt = q && q.opts ? (mode === 'express' ? q.opts.find(o => o.id === 'exp') : q.opts.find(o => o.id === 'std')) : null;
+    const T0 = X.totals();
+    const T = X.totals({ shipping: mode === 'pickup' ? 0 : opt ? opt.price : null, shipKind: opt ? opt.kind : null, payment: ck.payment });
+    const lines = T.lines;
+    const checks = D.stores.map(s => ({ s, c: X.storeCheck(s.id, lines) }));
+    const selCheck = ck.storeId ? X.storeCheck(ck.storeId, lines) : null;
+    const guest = !S.user && !!ck.guestEmail;
+    const next = () => { set({ step: step + 1 }); window.scrollTo(0, 0); };
+    const back = () => set({ step: Math.max(0, step - 1) });
+    const next1 = () => {
+      if (mode === 'pickup') { if (!ck.storeId) return this.setState({ err1: 'Escolha uma unidade para retirar.' }); if (!selCheck.ok) return this.setState({ err1: 'A unidade escolhida não tem todos os itens. Resolva os itens indisponíveis acima.' }); set({ fulfillment: 'pickup', shipOpt: null }); }
+      else { if (!addr) return this.setState({ err1: 'Cadastre ou escolha um endereço.' }); if (!q || q.error) return this.setState({ err1: 'Não entregamos neste CEP. Escolha outro endereço ou retire na loja.' }); if (mode === 'express' && !expressAvail) return this.setState({ err1: 'Entrega expressa indisponível para este CEP.' }); set({ fulfillment: 'delivery', shipOpt: opt.id, cep }); }
+      this.setState({ err1: null }); next();
+    };
+    const inst = X.inst(T.total);
+    const na = st.na; const setNa = k => v => this.setState({ na: { ...na, [k]: v } });
+    const storeLabel = ck.storeId ? X.storeById(ck.storeId) : null;
+    const place = () => {
+      if (ck.payment === 'card' && ck.outcome === 'declined') return this.setState({ declined: true });
+      this.setState({ placing: true });
+      setTimeout(() => { const o = X.placeOrder(); this.setState({ placing: false, declined: false }); X.go('order', { id: o.id, confirm: 1 }); }, 900);
+    };
+    const shipLabel = mode === 'pickup' ? 'Retirada na loja' : opt ? opt.label : 'Frete';
+    return {
+      empty: T0.count === 0, notEmpty: T0.count > 0, emptyPrimary: { label: 'Ir para a loja', onClick: () => X.go('home') },
+      step, steps: ['Identificação', 'Recebimento', 'Pagamento', 'Revisão'], s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, cols: X.ui.mobile ? 'minmax(0,1fr)' : 'minmax(0,1fr) 380px',
+      logged: !!S.user, user: S.user || {}, logout: () => { X.logout(); }, guestDone: guest, guestEmail: ck.guestEmail, clearGuest: () => set({ guestEmail: '' }), needAuth: !S.user && !guest,
+      authTab: st.authTab, setAuthTab: v => this.setState({ authTab: v }), authTabs: [{ id: 'login', label: 'Entrar' }, { id: 'signup', label: 'Criar conta' }, { id: 'guest', label: 'Sem cadastro' }],
+      tabLogin: st.authTab === 'login', tabSignup: st.authTab === 'signup', tabGuest: st.authTab === 'guest',
+      login: () => { X.login(); X.toast('Você entrou como ' + D.customer.first + ' (perfil demonstrativo)', 'success'); },
+      su: { name: st.suName, email: st.suEmail, setName: v => this.setState({ suName: v }), setEmail: v => this.setState({ suEmail: v }), nameErr: st.suErr.name, emailErr: st.suErr.email,
+        submit: () => { const e = {}; if (st.suName.trim().length < 3) e.name = 'Informe seu nome completo'; if (!/^\S+@\S+\.\S+$/.test(st.suEmail)) e.email = 'Digite um e-mail válido, como voce@exemplo.com'; this.setState({ suErr: e }); if (!Object.keys(e).length) { X.signup(st.suName, st.suEmail); X.toast('Conta criada (simulação). Bem-vindo ao Clube C18!', 'success'); } } },
+      gEmail: st.gEmail, setGEmail: v => this.setState({ gEmail: v, gErr: null }), gErr: st.gErr || undefined,
+      asGuest: () => { if (!/^\S+@\S+\.\S+$/.test(st.gEmail)) return this.setState({ gErr: 'Digite um e-mail válido, como voce@exemplo.com' }); set({ guestEmail: st.gEmail }); },
+      canNext0: !!S.user || guest, next, back, next1,
+      mode, setMode: v => { set({ mode: v }); this.setState({ err1: null }); },
+      modeOpts: [
+        { value: 'home', label: 'Receber em casa', description: 'Entrega convencional em até 5 dias úteis no RJ', aside: q && q.opts ? (T.merch - T.lookDisc - T.couponDisc >= X.RULES.freeShippingFrom || T.freeShip ? 'Grátis' : X.brl(q.opts[0].price)) : 'a partir de ' + X.brl(X.RULES.shipping.standard) },
+        { value: 'express', label: 'Entrega expressa', description: expressAvail ? 'Sai da loja mais próxima · ' + q.opts.find(o => o.id === 'exp').eta + ' (simulado)' : cep ? 'Indisponível para o CEP ' + cep : 'Disponível conforme CEP, horário e estoque', aside: X.brl(X.RULES.shipping.express) },
+        { value: 'pickup', label: 'Retirar na C18', description: 'Compra paga agora. Retire com documento e código.', aside: 'Grátis' },
+      ],
+      isHome: mode !== 'pickup', isPickup: mode === 'pickup',
+      addresses: S.addresses.map(a => ({ name: a.name, label: a.label, lines: [a.street, a.district + ' · ' + a.city, 'CEP ' + a.cep], selected: addr && a.id === addr.id, select: () => set({ addressId: a.id }) })), noAddr: !S.addresses.length,
+      addrFormOpen: st.addrOpen, addrFormClosed: !st.addrOpen, openAddr: () => this.setState({ addrOpen: true }),
+      na: { ...na, setCep: setNa('cep'), setStreet: setNa('street'), setDistrict: setNa('district'), setCity: setNa('city'), cepErr: st.naErr.cep, streetErr: st.naErr.street, cancel: () => this.setState({ addrOpen: false }),
+        save: () => { const e = {}; const qq = X.quote(na.cep); if (qq.error && !qq.notServed) e.cep = qq.error; if (na.street.trim().length < 3) e.street = 'Informe rua e número'; this.setState({ naErr: e }); if (Object.keys(e).length) return; const id = X.uid(); S.addresses = [...S.addresses, { id, label: 'Novo', name: S.user ? S.user.name : 'Visitante', street: na.street, district: na.district || '—', city: na.city, cep: na.cep }]; ck.addressId = id; X.emit(); this.setState({ addrOpen: false, na: { cep: '', street: '', district: '', city: 'Rio de Janeiro — RJ' } }); } },
+      quoteErr: !!(q && q.error), quoteErrText: q && q.error, toPickup: { label: 'Retirar em uma loja', onClick: () => set({ mode: 'pickup' }) },
+      expressNA: mode === 'express' && q && !q.error && !expressAvail, toStd: { label: 'Usar entrega convencional', onClick: () => set({ mode: 'home' }) },
+      hasShipOpts: !!opt, shipOpt: opt ? opt.id : undefined, setShipOpt: v => set({ mode: v === 'exp' ? 'express' : 'home' }),
+      shipOpts: opt ? [{ value: opt.id, label: opt.label, description: opt.eta + (opt.note ? ' · ' + opt.note : '') + ' · CEP ' + cep, aside: T.shipping === 0 ? 'Grátis' : X.brl(T.shipping) }] : [],
+      storeId: ck.storeId || undefined, setStore: v => { set({ storeId: v }); this.setState({ err1: null }); },
+      storeOpts: checks.map(({ s, c }) => ({ value: s.id, label: s.name + ' · ' + s.distanceKm.toString().replace('.', ',') + ' km', description: s.address + ' · ' + s.hours + ' · ' + (c.ok ? 'Todos os itens disponíveis · ' + X.pickupEta(s.id) : 'Faltam ' + c.missing.length + (c.missing.length === 1 ? ' item' : ' itens')), aside: 'Grátis' })),
+      storeMissing: !!(selCheck && !selCheck.ok), storeOk: !!(selCheck && selCheck.ok),
+      missingItems: selCheck ? selCheck.missing.map(m => ({ name: m.p.name, var: 'Tam. ' + m.size + ' · ' + m.color, remove: () => X.removeItem(m.key) })) : [],
+      pickOther: () => { const ok = checks.find(x => x.c.ok); set({ storeId: ok ? ok.s.id : null }); if (!ok) X.toast('Nenhuma loja tem todos os itens. Remova ou substitua itens.', 'error'); },
+      toHome: () => set({ mode: 'home' }), toBag: () => X.go('bag'),
+      pickupEta: ck.storeId ? X.pickupEta(ck.storeId) : '', pickupDetail: storeLabel ? storeLabel.name + ' · grátis · guardamos por 7 dias' : '',
+      err1: !!st.err1, err1Text: st.err1,
+      payment: ck.payment, setPayment: v => { set({ payment: v }); this.setState({ declined: false }); }, isCard: ck.payment === 'card', isPix: ck.payment === 'pix', pixPct: X.RULES.pixPercent,
+      payOpts: [{ value: 'card', label: 'Cartão de crédito', description: 'em até ' + inst.n + 'x de ' + X.brl(inst.value) + ' sem juros', aside: X.brl(X.totals({ shipping: T.shipping, shipKind: opt ? opt.kind : null }).total) },
+        { value: 'pix', label: 'Pix', description: 'Aprovação na hora · ' + X.RULES.pixPercent + '% de desconto nas mercadorias (demo)', aside: X.brl(X.totals({ shipping: T.shipping, shipKind: opt ? opt.kind : null, payment: 'pix' }).final) }],
+      installments: String(ck.installments || 1), setInst: v => set({ installments: Number(v) }), instHint: 'Parcela mínima de ' + X.brl(X.RULES.minInstallment) + ' (regra demonstrativa).',
+      instOpts: Array.from({ length: inst.n }).map((_, i) => ({ value: String(i + 1), label: (i + 1) + 'x de ' + X.brl(T.total / (i + 1)) + ' sem juros' + (i === 0 ? ' (à vista)' : '') })),
+      outcome: ck.outcome || 'approved', setOutcome: v => { set({ outcome: v }); this.setState({ declined: false }); }, outcomeOpts: [{ value: 'approved', label: 'Aprovado' }, { value: 'declined', label: 'Recusado' }, { value: 'pending', label: 'Pendente (em análise)' }],
+      declined: st.declined, toPayment: { label: 'Alterar forma de pagamento', onClick: () => { this.setState({ declined: false }); set({ step: 2 }); } },
+      review: [
+        { title: 'Comprador', lines: S.user ? [S.user.name, S.user.email + ' · CPF ' + S.user.cpf, S.user.phone] : ['Visitante', ck.guestEmail], edit: () => set({ step: 0 }) },
+        { title: mode === 'pickup' ? 'Retirada na loja' : 'Entrega', lines: mode === 'pickup' ? (storeLabel ? [storeLabel.name, storeLabel.address, X.pickupEta(ck.storeId) + ' · grátis'] : ['Escolha uma unidade']) : addr ? [addr.street + ' · ' + addr.district, addr.city + ' · CEP ' + addr.cep, opt ? opt.label + ' · ' + opt.eta + ' · ' + (T.shipping === 0 ? 'grátis' : X.brl(T.shipping)) : ''] : [], edit: () => set({ step: 1 }) },
+        { title: 'Pagamento', lines: [ck.payment === 'pix' ? 'Pix · ' + X.RULES.pixPercent + '% de desconto · ' + X.brl(T.final) : 'Cartão de crédito · ' + (ck.installments || 1) + 'x de ' + X.brl(T.total / (ck.installments || 1)) + ' · resposta simulada: ' + ({ approved: 'aprovado', declined: 'recusado', pending: 'pendente' })[ck.outcome || 'approved']], edit: () => set({ step: 2 }) },
+        { title: 'Itens (' + T.count + ')', lines: lines.map(l => (l.lookTitle ? '[Look ' + l.lookTitle + '] ' : '') + l.p.name + ' · Tam. ' + l.size + ' · ' + l.color + ' · ' + l.qty + 'x ' + X.brl(l.p.price)), edit: () => X.go('bag') },
+        { title: 'Cupons e descontos', lines: [S.coupon ? 'Cupom ' + S.coupon + ': - ' + X.brl(T.couponDisc) : 'Nenhum cupom', 'Desconto de look: - ' + X.brl(T.lookDisc), 'Economia total: ' + X.brl(T.saved)], edit: () => X.go('bag') },
+      ],
+      whatsapp: !!ck.whatsapp, setWhats: v => set({ whatsapp: v }), placing: st.placing, place, placeLabel: ck.payment === 'pix' ? 'Confirmar e gerar Pix · ' + X.brl(T.final) : 'Confirmar pedido · ' + X.brl(T.final),
+      count: T.count, mini: lines.map(l => ({ hasImg: !!D.imgFor(l.p, l.color), image: D.imgFor(l.p, l.color), alt: D.altFor(l.p, l.color), concept: !!D.imgFor(l.p, l.color) && l.p.imageOrigin === 'conceptual', name: (l.lookTitle ? 'Look ' + l.lookTitle + ' · ' : '') + l.p.name, var: 'Tam. ' + l.size + ' · ' + l.color + ' · ' + l.qty + 'x', total: X.brl(l.p.price * l.qty) })),
+      sm: { list: X.brl(T.listTotal), hasProd: T.productSavings > 0.009, prod: X.brl(T.productSavings), hasLook: T.lookDisc > 0, look: X.brl(T.lookDisc), hasCoupon: T.couponDisc > 0, coupon: X.brl(T.couponDisc), code: S.coupon,
+        shipLabel, ship: mode === 'pickup' ? 'Grátis' : T.shipping == null ? 'A calcular' : T.shipping === 0 ? 'Grátis' : X.brl(T.shipping), hasPix: T.pixDisc > 0, pix: X.brl(T.pixDisc), total: X.brl(T.final),
+        payLine: ck.payment === 'pix' ? 'Pagamento via Pix' : 'ou ' + X.brl(T.pixTotal) + ' no Pix · em até ' + inst.n + 'x de ' + X.brl(inst.value) },
+    };
+  }
+}
+</script>
+</body>
+</html>

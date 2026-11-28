@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="Minha conta" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:32px clamp(16px,4vw,48px) 64px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px">
+    <div><h1 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(36px,5vw,56px);line-height:.95">{{ heading }}</h1><p style="margin:6px 0 0;font:var(--text-body-sm);color:var(--text-secondary)">{{ subheading }}</p></div>
+    <sc-if value="{{ logged }}"><button type="button" class="c18-link c18-link--subtle" onClick="{{ logout }}">Sair</button></sc-if>
+  </div>
+  <div style="display:grid;grid-template-columns:{{ cols }};gap:clamp(24px,4vw,48px);align-items:start">
+    <nav aria-label="Minha conta" style="display:flex;flex-direction:{{ navDir }};gap:4px;overflow-x:auto;position:{{ navPos }};top:140px">
+      <sc-for list="{{ tabs }}" as="t"><button type="button" aria-current="{{ t.current }}" onClick="{{ t.click }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-radius:var(--radius-sm);background:{{ t.bg }};color:{{ t.fg }};font:var(--text-label);cursor:pointer;white-space:nowrap;flex:none;text-align:left"><x-import component-from-global-scope="C18.Icon" name="{{ t.icon }}" size="18" hint-size="18px,18px"></x-import>{{ t.label }}<sc-if value="{{ t.hasCount }}"><span style="margin-left:auto;font:var(--text-caption);color:inherit">{{ t.count }}</span></sc-if></button></sc-for>
+    </nav>
+    <div style="min-width:0;display:flex;flex-direction:column;gap:24px">
+
+      <sc-if value="{{ needLogin }}"><section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+        <div style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:24px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font:var(--text-h4)">Cliente com histórico</h2><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Entre com o perfil demonstrativo de {{ demoName }}: pedidos, pontos, endereços e looks salvos.</p><x-import component-from-global-scope="C18.Button" on-click="{{ login }}" hint-size="200px,44px">Entrar como {{ demoName }}</x-import></div>
+        <div style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:24px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font:var(--text-h4)">Novo cliente</h2><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Veja a experiência de quem acabou de criar a conta: sem pedidos, com bônus de boas-vindas no Clube.</p><x-import component-from-global-scope="C18.Button" variant="secondary" on-click="{{ newUser }}" hint-size="200px,44px">Criar conta demonstrativa</x-import></div>
+      </section></sc-if>
+
+      <sc-if value="{{ tOverview }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+          <x-import component-from-global-scope="C18.LoyaltyCard" name="{{ user.name }}" points="{{ points }}" tier="{{ tier }}" member-since="{{ user.since }}" hint-size="100%,220px"></x-import>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><sc-for list="{{ stats }}" as="s"><button type="button" onClick="{{ s.click }}" style="text-align:left;background:var(--bg-subtle);border:0;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:4px"><strong style="font-family:var(--font-editorial);font-size:36px;line-height:1">{{ s.n }}</strong><span style="font:var(--text-body-sm)">{{ s.label }}</span></button></sc-for></div>
+        </div>
+        <sc-if value="{{ isNew }}"><x-import component-from-global-scope="C18.Alert" tone="success" title="Conta criada · bem-vindo à Censura 18" action="{{ newAction }}" hint-size="100%,72px">Você ganhou 100 pontos de boas-vindas (demonstrativo) e o cupom C18DEMO para a primeira compra.</x-import></sc-if>
+        <sc-if value="{{ hasLastOrder }}"><div style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><p class="c18-pcard__brand" style="margin:0">Último pedido</p><strong style="font:var(--text-label)">{{ last.id }} · {{ last.status }}</strong><p style="margin:2px 0 0;font:var(--text-body-sm);color:var(--text-secondary)">{{ last.summary }}</p></div><x-import component-from-global-scope="C18.Button" size="sm" variant="secondary" on-click="{{ last.open }}" hint-size="140px,36px">Acompanhar</x-import></div></sc-if>
+      </sc-if>
+
+      <sc-if value="{{ tOrders }}"><section style="display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font:var(--text-h4)">Meus pedidos</h2>
+        <sc-if value="{{ noOrders }}"><x-import component-from-global-scope="C18.EmptyState" icon="package" title="Você ainda não fez pedidos" primary="{{ shopAction }}" compact="{{ true }}" hint-size="100%,200px">Seus pedidos online e retiradas aparecem aqui.</x-import></sc-if>
+        <sc-for list="{{ orders }}" as="o" hint-placeholder-count="0"><button type="button" onClick="{{ o.open }}" style="text-align:left;background:var(--bg-canvas);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:16px;cursor:pointer;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <div style="display:flex;gap:4px"><sc-for list="{{ o.thumbs }}" as="t"><div style="width:44px;aspect-ratio:3/4;background:var(--bg-muted);overflow:hidden"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ t.image }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if></div></sc-for></div>
+          <div style="flex:1;min-width:180px"><strong style="font:var(--text-label)">{{ o.id }}</strong><p style="margin:2px 0 0;font:var(--text-body-sm);color:var(--text-secondary)">{{ o.date }} · {{ o.method }} · {{ o.total }}</p></div>
+          <x-import component-from-global-scope="C18.Badge" tone="{{ o.tone }}" hint-size="120px,24px">{{ o.status }}</x-import>
+        </button></sc-for>
+      </section></sc-if>
+
+      <sc-if value="{{ tData }}"><section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:720px">
+        <h2 style="margin:0;font:var(--text-h4);grid-column:1/-1">Dados pessoais</h2>
+        <x-import component-from-global-scope="C18.TextField" label="Nome" default-value="{{ user.name }}" hint-size="100%,72px"></x-import>
+        <x-import component-from-global-scope="C18.TextField" label="E-mail" default-value="{{ user.email }}" hint-size="100%,72px"></x-import>
+        <x-import component-from-global-scope="C18.TextField" label="CPF" mask="cpf" default-value="{{ user.cpf }}" hint="Dado fictício" hint-size="100%,96px"></x-import>
+        <x-import component-from-global-scope="C18.TextField" label="Celular" mask="phone" default-value="{{ user.phone }}" hint-size="100%,72px"></x-import>
+        <div style="grid-column:1/-1;display:flex;flex-direction:column;gap:8px"><x-import component-from-global-scope="C18.Switch" label="Receber novidades por e-mail" default-checked="{{ true }}" hint-size="100%,44px"></x-import><x-import component-from-global-scope="C18.Switch" label="Atualizações de pedido pelo WhatsApp" default-checked="{{ true }}" hint-size="100%,44px"></x-import></div>
+        <div><x-import component-from-global-scope="C18.Button" on-click="{{ saveData }}" hint-size="160px,44px">Salvar dados</x-import></div>
+      </section></sc-if>
+
+      <sc-if value="{{ tAddr }}"><section style="display:flex;flex-direction:column;gap:12px;max-width:720px">
+        <h2 style="margin:0;font:var(--text-h4)">Endereços</h2>
+        <sc-if value="{{ noAddr }}"><x-import component-from-global-scope="C18.EmptyState" icon="pin" title="Nenhum endereço salvo" compact="{{ true }}" hint-size="100%,160px">Você pode cadastrar um endereço no checkout.</x-import></sc-if>
+        <sc-for list="{{ addresses }}" as="a"><div style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong style="font:var(--text-label)">{{ a.label }} · {{ a.name }}</strong><p style="margin:2px 0 0;font:var(--text-body-sm);color:var(--text-secondary)">{{ a.street }} · {{ a.district }} · {{ a.city }} · CEP {{ a.cep }}</p></div><button type="button" class="c18-link c18-link--subtle" onClick="{{ a.remove }}">Remover</button></div></sc-for>
+      </section></sc-if>
+
+      <sc-if value="{{ tFavs }}"><section style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font:var(--text-h4)">Favoritos</h2>
+        <sc-if value="{{ noFavs }}"><x-import component-from-global-scope="C18.EmptyState" icon="heart" title="Nenhum favorito ainda" primary="{{ shopAction }}" compact="{{ true }}" hint-size="100%,200px">Toque no coração dos produtos para salvar aqui.</x-import></sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:16px"><sc-for list="{{ favs }}" as="p" hint-placeholder-count="0"><dc-import name="ProductTile" p="{{ p }}" hint-size="100%,480px"></dc-import></sc-for></div>
+      </section></sc-if>
+
+      <sc-if value="{{ tLooks }}"><section style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font:var(--text-h4)">Looks salvos</h2>
+        <sc-if value="{{ noLooks }}"><x-import component-from-global-scope="C18.EmptyState" icon="layers" title="Nenhum look salvo" primary="{{ looksAction }}" compact="{{ true }}" hint-size="100%,200px">Salve looks para montar depois.</x-import></sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px"><sc-for list="{{ looks }}" as="l" hint-placeholder-count="0"><dc-import name="LookTile" l="{{ l }}" hint-size="100%,560px"></dc-import></sc-for></div>
+      </section></sc-if>
+
+      <sc-if value="{{ tCoupons }}"><section style="display:flex;flex-direction:column;gap:12px;max-width:720px">
+        <h2 style="margin:0;font:var(--text-h4)">Cupons</h2>
+        <sc-for list="{{ coupons }}" as="c"><x-import component-from-global-scope="C18.Coupon" code="{{ c.code }}" title="{{ c.title }}" rule="{{ c.rule }}" state="{{ c.state }}" expires="{{ c.expires }}" hint-size="100%,88px"></x-import></sc-for>
+        <p style="margin:0;font:var(--text-caption);color:var(--text-tertiary)">Cupons demonstrativos. Aplique na sacola digitando o código.</p>
+      </section></sc-if>
+
+      <sc-if value="{{ tRes }}"><section style="display:flex;flex-direction:column;gap:12px;max-width:720px">
+        <h2 style="margin:0;font:var(--text-h4)">Reservas para provar</h2>
+        <sc-if value="{{ noRes }}"><x-import component-from-global-scope="C18.EmptyState" icon="calendar" title="Nenhuma reserva ativa" compact="{{ true }}" hint-size="100%,160px">Na página do produto, use “Reservar na loja”.</x-import></sc-if>
+        <sc-for list="{{ reservations }}" as="r" hint-placeholder-count="0"><div style="display:flex;flex-direction:column;gap:6px"><x-import component-from-global-scope="C18.ReservationCard" dc-props="{{ r.card }}" hint-size="100%,140px"></x-import><div style="display:flex;gap:12px"><button type="button" class="c18-link c18-link--subtle" onClick="{{ r.buy }}">Comprei na loja (simular)</button><button type="button" class="c18-link c18-link--subtle" onClick="{{ r.cancel }}">Cancelar reserva</button></div></div></sc-for>
+      </section></sc-if>
+
+      <sc-if value="{{ tEx }}"><section style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+        <h2 style="margin:0;font:var(--text-h4)">Trocas e devoluções</h2>
+        <x-import component-from-global-scope="C18.Alert" tone="info" hint-size="100%,56px">Condições demonstrativas: até 30 dias após o recebimento, online ou em loja física elegível. Política oficial a confirmar.</x-import>
+        <div style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+          <x-import component-from-global-scope="C18.Select" label="Pedido" placeholder="Selecione o pedido" value="{{ ex.order }}" options="{{ ex.orderOpts }}" on-change="{{ ex.setOrder }}" hint-size="100%,72px"></x-import>
+          <x-import component-from-global-scope="C18.Select" label="Produto" placeholder="Selecione o produto" value="{{ ex.pid }}" options="{{ ex.itemOpts }}" on-change="{{ ex.setPid }}" disabled="{{ ex.noOrder }}" hint-size="100%,72px"></x-import>
+          <x-import component-from-global-scope="C18.Select" label="Motivo" placeholder="Selecione" value="{{ ex.reason }}" options="{{ ex.reasonOpts }}" on-change="{{ ex.setReason }}" hint-size="100%,72px"></x-import>
+          <x-import component-from-global-scope="C18.Select" label="Quero" value="{{ ex.kind }}" options="{{ ex.kindOpts }}" on-change="{{ ex.setKind }}" hint-size="100%,72px"></x-import>
+          <div style="grid-column:1/-1"><x-import component-from-global-scope="C18.RadioGroup" label="Modalidade de atendimento" layout="cards" value="{{ ex.mode }}" options="{{ ex.modeOpts }}" on-change="{{ ex.setMode }}" hint-size="100%,160px"></x-import></div>
+          <sc-if value="{{ ex.isStore }}"><div style="grid-column:1/-1"><x-import component-from-global-scope="C18.Select" label="Loja" value="{{ ex.store }}" options="{{ ex.storeOpts }}" on-change="{{ ex.setStore }}" hint-size="100%,72px"></x-import></div></sc-if>
+          <sc-if value="{{ ex.hasErr }}"><p class="c18-field__msg c18-field__msg--error" style="grid-column:1/-1">{{ ex.err }}</p></sc-if>
+          <div><x-import component-from-global-scope="C18.Button" on-click="{{ ex.submit }}" hint-size="200px,44px">Enviar solicitação</x-import></div>
+        </div>
+        <h3 style="margin:8px 0 0;font:var(--text-label)">Minhas solicitações</h3>
+        <sc-for list="{{ exchanges }}" as="e" hint-placeholder-count="0"><div style="display:flex;flex-direction:column;gap:6px"><x-import component-from-global-scope="C18.ExchangeCard" status="{{ e.status }}" product="{{ e.product }}" reason="{{ e.reason }}" hint-size="100%,120px"></x-import><p style="margin:0;font:var(--text-caption);color:var(--text-secondary)">{{ e.meta }}</p><sc-if value="{{ e.canAdvance }}"><button type="button" class="c18-link c18-link--subtle" onClick="{{ e.advance }}" style="align-self:flex-start">Avançar status (demo)</button></sc-if></div></sc-for>
+      </section></sc-if>
+
+      <sc-if value="{{ tHelp }}"><section style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+        <h2 style="margin:0;font:var(--text-h4)">Atendimento</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><sc-for list="{{ channels }}" as="c"><button type="button" onClick="{{ c.click }}" style="text-align:left;background:var(--bg-subtle);border:0;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px"><x-import component-from-global-scope="C18.Icon" name="{{ c.icon }}" size="22" hint-size="22px,22px"></x-import><strong style="font:var(--text-label)">{{ c.t }}</strong><span style="font:var(--text-body-sm);color:var(--text-secondary)">{{ c.d }}</span></button></sc-for></div>
+        <x-import component-from-global-scope="C18.Accordion" items="{{ faq }}" hint-size="100%,280px"></x-import>
+      </section></sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { ex: { order: '', pid: '', reason: '', kind: 'troca', mode: 'store', store: 's1' }, exErr: null };
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); const o = C18S.S.route.params.order; if (o) this.setState({ ex: { ...this.state.ex, order: o } }); }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, u = S.user, tab = S.route.params.tab || 'overview', ui = X.ui;
+    const open = t => () => X.go('account', { tab: t });
+    const defs = [['overview', 'Visão geral', 'user'], ['orders', 'Meus pedidos', 'package', S.orders.length], ['favs', 'Favoritos', 'heart', S.favs.length], ['looks', 'Looks salvos', 'layers', S.savedLooks.length], ['club', 'Clube C18', 'gift'], ['coupons', 'Cupons', 'tag'], ['reservations', 'Reservas', 'calendar', S.reservations.filter(r => r.status === 'active').length], ['exchanges', 'Trocas e devoluções', 'refresh'], ['data', 'Dados pessoais', 'user'], ['addresses', 'Endereços', 'pin'], ['help', 'Atendimento', 'phone']];
+    const pub = ['favs', 'looks', 'help'];
+    const needLogin = !u && !pub.includes(tab);
+    const is = t => !needLogin && tab === t;
+    const statusOf = o => o.pixPending ? ['Aguardando Pix', 'warning'] : o.status === 0 ? ['Em análise', 'warning'] : [X.STEPS[o.method][o.status], o.status >= 4 ? 'success' : 'info'];
+    const orders = S.orders.map(o => { const [s, tone] = statusOf(o); return { id: o.id, date: o.date, method: o.method === 'pickup' ? 'Retirada · ' + X.storeById(o.store).name : 'Entrega em casa', total: X.brl(o.total), status: s, tone, thumbs: o.items.slice(0, 3).map(i => X.card(X.P(i.pid))), open: () => X.go('order', { id: o.id }) }; });
+    const ex = this.state.ex; const setEx = k => v => this.setState({ ex: { ...ex, [k]: v, ...(k === 'order' ? { pid: '' } : {}) }, exErr: null });
+    const exOrder = S.orders.find(o => o.id === ex.order);
+    const eligibleStore = exOrder && exOrder.status >= 4;
+    const tier = S.points >= 3000 ? 'pro' : S.points >= 1000 ? 'plus' : 'base';
+    const last = S.orders[0];
+    return {
+      heading: u ? 'Olá, ' + u.first : tab === 'favs' ? 'Favoritos' : tab === 'looks' ? 'Looks salvos' : 'Minha conta', subheading: u ? u.email + ' · perfil demonstrativo' : 'Entre para ver pedidos, pontos e endereços.',
+      logged: !!u, logout: () => { X.logout(); X.go('account'); }, cols: ui.mobile ? 'minmax(0,1fr)' : '240px minmax(0,1fr)', navDir: ui.mobile ? 'row' : 'column', navPos: ui.mobile ? 'static' : 'sticky',
+      tabs: defs.map(([id, label, icon, count]) => ({ label, icon, count, hasCount: !!count, current: tab === id ? 'page' : undefined, bg: tab === id ? 'var(--bg-inverse)' : 'transparent', fg: tab === id ? 'var(--text-inverse)' : 'var(--text-primary)', click: id === 'club' ? () => X.go('club') : open(id) })),
+      needLogin, demoName: D.customer.first, login: () => X.login(), newUser: () => X.signup('Cliente Novo', 'novo@exemplo.com'),
+      user: u || {}, points: S.points, tier, isNew: !!S.newUser, newAction: { label: 'Começar a comprar', onClick: () => X.go('home') },
+      tOverview: is('overview'), stats: [{ n: S.orders.length, label: 'Pedidos', click: open('orders') }, { n: S.favs.length, label: 'Favoritos', click: open('favs') }, { n: S.savedLooks.length, label: 'Looks salvos', click: open('looks') }, { n: S.reservations.filter(r => r.status === 'active').length, label: 'Reservas ativas', click: open('reservations') }],
+      hasLastOrder: !!last, last: last ? { id: last.id, status: statusOf(last)[0], summary: last.items.length + ' itens · ' + X.brl(last.total) + ' · ' + last.eta, open: () => X.go('order', { id: last.id }) } : {},
+      tOrders: is('orders'), orders, noOrders: !S.orders.length, shopAction: { label: 'Ir às compras', onClick: () => X.go('home') },
+      tData: is('data'), saveData: () => X.toast('Dados salvos (simulação)', 'success'),
+      tAddr: is('addresses'), noAddr: !S.addresses.length, addresses: S.addresses.map(a => ({ ...a, remove: () => { S.addresses = S.addresses.filter(x => x.id !== a.id); X.emit(); } })),
+      tFavs: tab === 'favs', favs: S.favs.map(id => Object.assign({}, X.card(X.P(id)), { showQuick: X.P(id).stock !== 'out' && X.P(id).stock !== 'store-only', quickLabel: 'Escolher tamanho e comprar' })), noFavs: !S.favs.length,
+      tLooks: tab === 'looks', looks: S.savedLooks.map(id => X.lookCard(X.lookById(id))), noLooks: !S.savedLooks.length, looksAction: { label: 'Ver looks', onClick: () => X.go('looks') },
+      tCoupons: is('coupons'), coupons: D.coupons.map(c => ({ ...c, state: c.expired ? 'expired' : S.coupon === c.code ? 'applied' : c.club && tier === 'base' ? 'locked' : 'available' })),
+      tRes: is('reservations'), noRes: !S.reservations.length,
+      reservations: S.reservations.map(r => { const p = X.P(r.pid); return { card: { product: { name: p.name, image: p.image || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23ededea'/%3E%3C/svg%3E", price: p.price }, size: r.size, store: X.storeById(r.store).name, until: r.until, status: r.status }, buy: () => { r.status = 'converted'; X.emit(); }, cancel: () => { S.reservations = S.reservations.filter(x => x.id !== r.id); X.emit(); X.toast('Reserva cancelada', 'neutral'); } }; }),
+      tEx: is('exchanges'),
+      ex: { ...ex, noOrder: !exOrder, orderOpts: S.orders.map(o => ({ value: o.id, label: o.id + ' · ' + o.date })), itemOpts: exOrder ? exOrder.items.map(i => ({ value: i.pid, label: X.P(i.pid).name + ' · Tam. ' + i.size })) : [],
+        reasonOpts: ['Tamanho maior', 'Tamanho menor', 'Não gostei do caimento', 'Produto com defeito', 'Recebi errado', 'Arrependimento'].map(v => ({ value: v, label: v })), kindOpts: [{ value: 'troca', label: 'Trocar' }, { value: 'devolucao', label: 'Devolver (reembolso)' }],
+        modeOpts: [{ value: 'store', label: 'Atendimento em loja física', description: eligibleStore ? 'Leve a peça a uma loja elegível. Troca na hora, conforme estoque.' : 'Disponível após a entrega ou retirada do pedido', disabled: !!exOrder && !eligibleStore }, { value: 'post', label: 'Coleta ou postagem', description: 'Enviamos um código de postagem (simulado).' }],
+        isStore: ex.mode === 'store', storeOpts: D.stores.filter(s => s.services.includes('Trocas')).map(s => ({ value: s.id, label: s.name })),
+        setOrder: setEx('order'), setPid: setEx('pid'), setReason: setEx('reason'), setKind: setEx('kind'), setMode: setEx('mode'), setStore: setEx('store'), hasErr: !!this.state.exErr, err: this.state.exErr,
+        submit: () => { if (!ex.order || !ex.pid || !ex.reason) return this.setState({ exErr: 'Selecione pedido, produto e motivo.' }); if (ex.mode === 'store' && !eligibleStore) return this.setState({ exErr: 'Atendimento em loja disponível após a entrega ou retirada. Escolha coleta ou postagem.' });
+          S.exchanges = [{ id: 'TR-DEMO-' + (1000 + Math.floor(Math.random() * 8999)), order: ex.order, pid: ex.pid, reason: ex.reason + (ex.kind === 'devolucao' ? ' · devolução' : ' · troca'), mode: ex.mode, store: ex.store, status: 'open', date: new Date().toLocaleDateString('pt-BR') }, ...S.exchanges]; X.emit(); X.toast('Solicitação enviada (simulação)', 'success'); this.setState({ ex: { order: '', pid: '', reason: '', kind: 'troca', mode: 'store', store: 's1' } }); } },
+      exchanges: S.exchanges.map(e => { const p = X.P(e.pid); const flow = e.mode === 'store' ? ['open', 'approved', 'in-store', 'done'] : ['open', 'approved', 'done']; return { status: e.status, product: { name: p.name, image: p.image || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23ededea'/%3E%3C/svg%3E" }, reason: e.reason, meta: e.id + ' · pedido ' + e.order + ' · aberta em ' + e.date + ' · ' + (e.mode === 'store' ? 'em loja: ' + X.storeById(e.store).name : 'coleta/postagem'), canAdvance: e.status !== 'done', advance: () => { e.status = flow[Math.min(flow.length - 1, flow.indexOf(e.status) + 1)]; X.emit(); } }; }),
+      tHelp: tab === 'help',
+      channels: [{ icon: 'phone', t: 'WhatsApp', d: 'Atendimento das lojas (simulado)', click: () => X.toast('Simulação: abriria o WhatsApp de atendimento.', 'neutral') }, { icon: 'mail', t: 'E-mail', d: 'Resposta em até 1 dia útil (demo)', click: () => X.toast('Simulação: abriria o formulário de e-mail.', 'neutral') }, { icon: 'store', t: 'Nas lojas', d: 'Fale com a equipe da sua C18', click: () => X.go('stores') }],
+      faq: [{ id: 'f1', title: 'Como funciona a retirada na loja?', content: 'Escolha “Retirar na C18” no checkout. Avisamos quando estiver pronto; retire com o código e um documento. Prazo e regras demonstrativos.' }, { id: 'f2', title: 'A reserva para provar é uma compra?', content: 'Não. A peça fica separada por 24h sem cobrança. Você prova e decide na loja.' }, { id: 'f3', title: 'Posso trocar na loja um produto comprado online?', content: 'Sim, nas lojas elegíveis, depois da entrega ou retirada (condição demonstrativa).' }, { id: 'f4', title: 'Como funciona o desconto de look?', content: 'Ao comprar todas as peças do look (ou substitutas), aplicamos o desconto configurado. A regra é demonstrativa.' }],
+    };
+  }
+}
+</script>
+</body>
+</html>

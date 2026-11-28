@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Censura 18 — E-commerce (protótipo demonstrativo)</title>
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/components/bundle.css">
+<script src="ds/components/bundle.js"></script>
+<script src="app/data.js"></script>
+<script src="app/store.js"></script>
+<style>body{margin:0;background:var(--bg-canvas);color:var(--text-primary);font-family:var(--font-ui)}a{color:var(--text-link)}a:hover{color:var(--gray-800)}*{box-sizing:border-box}</style>
+</helmet>
+<sc-if value="{{ notReady }}" hint-placeholder-val="{{ false }}"><div style="padding:48px;font:var(--text-body);color:var(--text-secondary)">Carregando a vitrine…</div></sc-if>
+<sc-if value="{{ ready }}">
+<div style="min-height:100vh;display:flex;flex-direction:column;padding-bottom:{{ bottomPad }}">
+  <x-import component-from-global-scope="C18.BenefitsBar" items="{{ benefits }}" hint-size="100%,36px"></x-import>
+  <div style="position:sticky;top:0;z-index:var(--z-sticky);background:var(--header-bg);box-shadow:var(--shadow-sm)">
+  <sc-if value="{{ desktop }}">
+    <header class="c18-header c18-header--desktop" style="position:relative" onMouseLeave="{{ closeMega }}">
+      <div class="c18-header__row">
+        <a href="#" class="c18-header__brand" aria-label="Censura 18 — página inicial" onClick="{{ goHome }}"><x-import component-from-global-scope="C18.Signature" hint-size="140px,32px"></x-import></a>
+        <div class="c18-header__search c18-header__search--inline"><x-import component-from-global-scope="C18.SearchField" placeholder="Buscar produtos, marcas, looks e coleções" suggestions="{{ suggestions }}" recent="{{ recent }}" on-submit="{{ onSearch }}" hint-size="100%,44px"></x-import></div>
+        <div class="c18-header__actions">
+          <a href="#" class="c18-header__account" onClick="{{ goAccount }}"><x-import component-from-global-scope="C18.Icon" name="user" size="22" hint-size="22px,22px"></x-import><span>{{ accHello }}<small>{{ accSub }}</small></span></a>
+          <x-import component-from-global-scope="C18.IconButton" icon="heart" label="{{ favLabel }}" badge="{{ favCount }}" on-click="{{ goFavs }}" hint-size="44px,44px"></x-import>
+          <x-import component-from-global-scope="C18.IconButton" icon="bag" label="{{ bagLabel }}" badge="{{ bagCount }}" on-click="{{ goBag }}" hint-size="44px,44px"></x-import>
+        </div>
+      </div>
+      <nav aria-label="Categorias" class="c18-header__nav"><ul>
+        <sc-for list="{{ nav }}" as="c" hint-placeholder-count="8"><li><button type="button" class="{{ c.cls }}" aria-expanded="{{ c.expanded }}" onMouseEnter="{{ c.hover }}" onClick="{{ c.click }}">{{ c.label }}<sc-if value="{{ c.hasCols }}"><x-import component-from-global-scope="C18.Icon" name="chevron-down" size="14" hint-size="14px,14px"></x-import></sc-if></button></li></sc-for>
+      </ul></nav>
+      <sc-if value="{{ megaOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="c18-mega" role="region" aria-label="{{ mega.label }}">
+          <div class="c18-mega__cols">
+            <sc-for list="{{ mega.cols }}" as="col"><div class="c18-mega__col"><p class="c18-mega__title">{{ col.t }}</p><ul><sc-for list="{{ col.links }}" as="lk"><li><a href="#" onClick="{{ lk.click }}">{{ lk.label }}</a></li></sc-for></ul></div></sc-for>
+            <a href="#" class="c18-mega__all" onClick="{{ mega.all }}">Ver tudo em {{ mega.label }}<x-import component-from-global-scope="C18.Icon" name="arrow-right" size="16" hint-size="16px,16px"></x-import></a>
+          </div>
+          <sc-if value="{{ mega.hasFeature }}" hint-placeholder-val="{{ false }}"><a href="#" class="c18-mega__feature" onClick="{{ mega.feature.open }}"><sc-if value="{{ mega.feature.hasPhoto }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="" style="display:block;aspect-ratio:4/5;background:var(--bg-muted) center/cover no-repeat;background-image:url({{ mega.feature.photo }})"></span></sc-if><sc-if value="{{ mega.feature.noPhoto }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="" style="display:block;aspect-ratio:4/5;background:var(--bg-muted) center/cover no-repeat;background-image:url({{ mega.feature.thumbs.0.image }})"></span></sc-if><span class="c18-mega__ftitle">Look {{ mega.feature.title }} · {{ mega.feature.totalText }}</span><span class="c18-link c18-link--cta">Comprar o look<x-import component-from-global-scope="C18.Icon" name="arrow-right" size="16" hint-size="16px,16px"></x-import></span></a></sc-if>
+        </div>
+      </sc-if>
+    </header>
+  </sc-if>
+  <sc-if value="{{ mobile }}">
+    <header class="c18-header c18-header--mobile">
+      <div class="c18-header__row">
+        <x-import component-from-global-scope="C18.IconButton" icon="menu" label="Abrir menu" on-click="{{ openMenu }}" hint-size="44px,44px"></x-import>
+        <a href="#" class="c18-header__brand" aria-label="Censura 18 — página inicial" onClick="{{ goHome }}"><x-import component-from-global-scope="C18.Signature" size="sm" hint-size="110px,28px"></x-import></a>
+        <div class="c18-header__actions">
+          <x-import component-from-global-scope="C18.IconButton" icon="search" label="Buscar" on-click="{{ toggleSearch }}" hint-size="44px,44px"></x-import>
+          <x-import component-from-global-scope="C18.IconButton" icon="bag" label="{{ bagLabel }}" badge="{{ bagCount }}" on-click="{{ goBag }}" hint-size="44px,44px"></x-import>
+        </div>
+      </div>
+      <sc-if value="{{ searchOpen }}"><div class="c18-header__search"><x-import component-from-global-scope="C18.SearchField" placeholder="Buscar produtos, marcas e looks" suggestions="{{ suggestions }}" recent="{{ recent }}" on-submit="{{ onSearch }}" hint-size="100%,44px"></x-import></div></sc-if>
+    </header>
+  </sc-if>
+  </div>
+
+  <main style="flex:1;min-width:0">
+    <sc-if value="{{ r.home }}"><dc-import name="PageHome" hint-size="100%,900px"></dc-import></sc-if>
+    <sc-if value="{{ r.catalog }}"><dc-import name="PageCatalog" hint-size="100%,900px"></dc-import></sc-if>
+    <sc-if value="{{ r.product }}"><dc-import name="PageProduct" hint-size="100%,900px"></dc-import></sc-if>
+    <sc-if value="{{ r.looks }}"><dc-import name="PageLooks" hint-size="100%,900px"></dc-import></sc-if>
+    <sc-if value="{{ r.look }}"><dc-import name="PageLook" hint-size="100%,900px"></dc-import></sc-if>
+    <sc-if value="{{ r.bag }}"><dc-import name="PageBag" hint-size="100%,700px"></dc-import></sc-if>
+    <sc-if value="{{ r.checkout }}"><dc-import name="PageCheckout" hint-size="100%,900px"></dc-import></sc-if>
+    <sc-if value="{{ r.order }}"><dc-import name="PageOrder" hint-size="100%,900px"></dc-import></sc-if>
+    <sc-if value="{{ r.account }}"><dc-import name="PageAccount" hint-size="100%,900px"></dc-import></sc-if>
+    <sc-if value="{{ r.stores }}"><dc-import name="PageStores" hint-size="100%,900px"></dc-import></sc-if>
+    <sc-if value="{{ r.community }}"><dc-import name="PageCommunity" hint-size="100%,900px"></dc-import></sc-if>
+    <sc-if value="{{ r.club }}"><dc-import name="PageClub" hint-size="100%,900px"></dc-import></sc-if>
+  </main>
+
+  <footer class="c18-footer">
+    <div class="c18-footer__top">
+      <div class="c18-footer__brand"><x-import component-from-global-scope="C18.Signature" tone="negative" size="lg" hint-size="200px,40px"></x-import><p>Seu estilo. Suas regras.</p><p class="c18-footer__muted">Conceito de comunicação provisório.</p></div>
+      <div class="c18-footer__news"><p class="c18-footer__title">Receba lançamentos e acesso antecipado</p>
+        <div class="c18-footer__form"><input type="email" aria-label="E-mail" placeholder="seu@email.com"><button type="button" class="c18-btn c18-btn--inverse c18-btn--md" onClick="{{ newsletter }}">Cadastrar</button></div>
+        <p class="c18-footer__muted">Ao cadastrar, você concorda com a Política de Privacidade (demonstrativo).</p></div>
+    </div>
+    <div class="c18-footer__cols">
+      <sc-for list="{{ footerCols }}" as="col"><div class="c18-footer__col is-static"><h2 class="c18-footer__title"><span>{{ col.t }}</span></h2><ul><sc-for list="{{ col.links }}" as="lk"><li><a href="#" onClick="{{ lk.click }}">{{ lk.label }}</a></li></sc-for></ul></div></sc-for>
+    </div>
+    <div class="c18-footer__base"><span>Pagamento: cartão de crédito em até 10x · Pix com desconto (condições demonstrativas)</span><span>© Censura 18 — CNPJ, endereço e SAC a confirmar · Protótipo sem operações reais</span><button type="button" onClick="{{ resetDemo }}" style="background:none;border:1px solid var(--border-inverse);color:var(--text-inverse-secondary);font:var(--text-caption);padding:6px 10px;border-radius:var(--radius-sm);cursor:pointer">Reiniciar dados da demonstração</button></div>
+  </footer>
+
+  <sc-if value="{{ mobile }}">
+    <nav class="c18-bottomnav" aria-label="Navegação principal" style="position:fixed;left:0;right:0;bottom:0;z-index:var(--z-sticky)"><ul>
+      <sc-for list="{{ bottom }}" as="b"><li><a href="#" aria-current="{{ b.current }}" class="{{ b.cls }}" onClick="{{ b.click }}"><span class="c18-bottomnav__icon"><x-import component-from-global-scope="C18.Icon" name="{{ b.icon }}" size="22" hint-size="22px,22px"></x-import><sc-if value="{{ b.hasBadge }}"><span class="c18-iconbtn__badge">{{ b.badge }}</span></sc-if></span><span>{{ b.label }}</span></a></li></sc-for>
+    </ul></nav>
+  </sc-if>
+
+  <x-import component-from-global-scope="C18.Drawer" open="{{ menuOpen }}" on-close="{{ closeMenu }}" title="Categorias" side="left" hint-size="0px,0px">
+    <nav aria-label="Categorias" style="display:flex;flex-direction:column">
+      <sc-for list="{{ navMobile }}" as="c"><button type="button" onClick="{{ c.click }}" style="display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 4px;background:none;border:0;border-bottom:1px solid var(--border-subtle);font:var(--text-h4);color:var(--text-primary);cursor:pointer;text-align:left">{{ c.label }}<x-import component-from-global-scope="C18.Icon" name="chevron-right" size="18" hint-size="18px,18px"></x-import></button></sc-for>
+      <sc-for list="{{ extraMobile }}" as="c"><button type="button" onClick="{{ c.click }}" style="display:flex;align-items:center;gap:12px;min-height:48px;padding:0 4px;background:none;border:0;font:var(--text-body);color:var(--text-primary);cursor:pointer;text-align:left"><x-import component-from-global-scope="C18.Icon" name="{{ c.icon }}" size="20" hint-size="20px,20px"></x-import>{{ c.label }}</button></sc-for>
+    </nav>
+  </x-import>
+
+  <x-import component-from-global-scope="C18.Drawer" open="{{ bagOpen }}" on-close="{{ closeBag }}" title="{{ bagTitle }}" hint-size="0px,0px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <x-import component-from-global-scope="C18.Alert" tone="success" title="{{ addedTitle }}" hint-size="100%,56px">{{ addedText }}</x-import>
+      <sc-for list="{{ addedItems }}" as="it" hint-placeholder-count="0"><div style="display:flex;gap:12px;align-items:flex-start">
+        <div style="width:72px;aspect-ratio:3/4;background:var(--bg-muted);flex:none;overflow:hidden"><sc-if value="{{ it.p.hasImg }}" hint-placeholder-val="{{ false }}"><span style="display:block;width:100%;height:100%;background:center/cover no-repeat;background-image:url({{ it.p.image }})"></span></sc-if></div>
+        <div style="min-width:0"><p class="c18-pcard__brand">{{ it.p.brand }}</p><p style="margin:2px 0;font:var(--text-label)">{{ it.p.name }}</p><sc-if value="{{ it.p.concept }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font:var(--text-caption);color:var(--text-secondary)">Imagem conceitual</p></sc-if><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">{{ it.var }}</p><p style="margin:4px 0 0;font:var(--text-price)">{{ it.p.priceText }}</p></div>
+      </div></sc-for>
+      <div style="border-top:1px solid var(--border-subtle);padding-top:16px;display:flex;justify-content:space-between;font:var(--text-label)"><span>Subtotal da sacola ({{ bagCount }} itens)</span><span>{{ bagSubtotal }}</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <x-import component-from-global-scope="C18.Button" full-width="{{ true }}" size="lg" on-click="{{ goCheckout }}" hint-size="100%,52px">Finalizar compra</x-import>
+        <x-import component-from-global-scope="C18.Button" full-width="{{ true }}" variant="secondary" on-click="{{ goBag }}" hint-size="100%,44px">Ver sacola</x-import>
+        <x-import component-from-global-scope="C18.Button" full-width="{{ true }}" variant="tertiary" on-click="{{ closeBag }}" hint-size="100%,44px">Continuar comprando</x-import>
+      </div>
+      <sc-if value="{{ hasRecs }}" hint-placeholder-val="{{ false }}"><div><p class="c18-mega__title">Combina com</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><sc-for list="{{ recs }}" as="rp" hint-placeholder-count="0"><button type="button" onClick="{{ rp.open }}" style="background:none;border:0;padding:0;text-align:left;cursor:pointer"><div style="aspect-ratio:3/4;background:var(--bg-muted);overflow:hidden"><sc-if value="{{ rp.hasImg }}" hint-placeholder-val="{{ false }}"><span style="display:block;width:100%;height:100%;background:center/cover no-repeat;background-image:url({{ rp.image }})"></span></sc-if></div><span style="display:block;font:var(--text-caption);margin-top:4px">{{ rp.name }}</span><strong style="font:var(--text-label)">{{ rp.priceText }}</strong></button></sc-for></div></div></sc-if>
+    </div>
+  </x-import>
+
+  <div class="c18-toast-stack" aria-live="polite" style="position:fixed;left:50%;transform:translateX(-50%);bottom:{{ toastBottom }};z-index:var(--z-toast);display:flex;flex-direction:column;gap:8px;width:min(420px,calc(100vw - 32px))">
+    <sc-for list="{{ toasts }}" as="t"><div class="{{ t.cls }}" role="status"><x-import component-from-global-scope="C18.Icon" name="{{ t.icon }}" size="20" hint-size="20px,20px"></x-import><span class="c18-toast__text">{{ t.text }}</span><sc-if value="{{ t.hasAction }}"><button type="button" class="c18-toast__action" onClick="{{ t.act }}">{{ t.actLabel }}</button></sc-if></div></sc-for>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { ready: false, mega: null };
+  componentDidMount() {
+    this.t = setInterval(() => { if (window.C18S && window.C18 && window.C18.Button) { clearInterval(this.t); this.unsub = C18S.subscribe(() => this.forceUpdate()); this.setState({ ready: true }); } }, 40);
+  }
+  componentWillUnmount() { clearInterval(this.t); this.unsub && this.unsub(); }
+  navTarget(c) {
+    const X = C18S;
+    const base = { Masculino: { gender: ['Masculino'] }, Feminino: { gender: ['Feminino'] }, 'Calçados': { dept: 'Calçados' }, 'Acessórios': { dept: 'Acessórios' }, Marcas: {}, 'Lançamentos': { launch: true }, Ofertas: { promo: true } };
+    if (c.route) return () => X.go(c.route);
+    return () => X.go('catalog', { title: c.label, f: base[c.id] || c.filter || {}, brands: c.id === 'Marcas' });
+  }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!this.state.ready) return { ready: false, notReady: true };
+    const X = C18S, S = X.S, D = X.D, ui = X.ui, rn = S.route.name;
+    const pd = e => e && e.preventDefault && e.preventDefault();
+    if (!this.sugg) {
+      this.sugg = [
+        ...D.looks.map(l => ({ type: 'term', label: 'Look ' + l.title, meta: 'Shop the Look' })),
+        ...D.collections.map(c => ({ type: 'term', label: c.title, meta: 'Coleção' })),
+        ...D.brands.map(b => ({ type: 'category', label: b.name, meta: 'Marca' })),
+        ...[...new Set(D.products.map(p => p.category))].map(c => ({ type: 'category', label: c, meta: 'Categoria' })),
+        ...['Streetwear', 'Surfwear', 'Skatewear', 'Casual'].map(s => ({ type: 'term', label: s, meta: 'Estilo' })),
+        ...D.products.map(p => ({ type: 'product', label: p.name, meta: X.brl(p.price), image: p.image || undefined })),
+      ];
+    }
+    const onSearch = q => {
+      q = (q || '').trim(); if (!q) return;
+      S.recent = [q, ...S.recent.filter(x => x !== q)].slice(0, 5);
+      const n = X.norm(q);
+      const look = D.looks.find(l => X.norm('Look ' + l.title) === n); if (look) return X.go('look', { id: look.id });
+      const prod = D.products.find(p => X.norm(p.name) === n); if (prod) return X.go('product', { id: prod.id });
+      const col = D.collections.find(c => X.norm(c.title) === n); if (col) return X.go('catalog', { title: col.title, f: { collection: [col.id] }, sub: col.sub });
+      const br = D.brands.find(b => X.norm(b.name) === n); if (br) return X.go('catalog', { title: br.name, f: { brand: [br.name] } });
+      const cat = D.products.find(p => X.norm(p.category) === n); if (cat) return X.go('catalog', { title: cat.category, f: { category: [cat.category] } });
+      const st = ['Streetwear', 'Surfwear', 'Skatewear', 'Casual'].find(s => X.norm(s) === n); if (st) return X.go('catalog', { title: st, f: { style: [st] } });
+      X.go('catalog', { title: 'Resultados para “' + q + '”', f: { q }, search: q });
+    };
+    const megaCat = D.menu.find(m => m.id === this.state.mega && m.cols);
+    const nav = D.menu.map(c => ({ label: c.label, hasCols: !!c.cols, expanded: c.cols ? this.state.mega === c.id : undefined,
+      cls: 'c18-header__cat' + (c.highlight ? ' is-highlight' : '') + (this.state.mega === c.id ? ' is-open' : ''),
+      hover: () => this.state.mega !== (c.cols ? c.id : null) && this.setState({ mega: c.cols ? c.id : null }),
+      click: () => { this.setState({ mega: null }); this.navTarget(c)(); } }));
+    const mega = megaCat ? { label: megaCat.label, cols: megaCat.cols.map(col => ({ t: col.t, links: col.l.map(([label, f]) => ({ label, click: e => { pd(e); this.setState({ mega: null }); X.go('catalog', { title: label, f }); } })) })),
+      all: e => { pd(e); this.setState({ mega: null }); this.navTarget(megaCat)(); }, hasFeature: !!megaCat.feature, feature: megaCat.feature ? Object.assign({}, X.lookCard(X.lookById(megaCat.feature)), { open: e => { pd(e); this.setState({ mega: null }); X.go('look', { id: megaCat.feature }); } }) : null } : null;
+    const t = X.totals(); const bagCount = t.count;
+    const bd = ui.bagDrawer;
+    const addedItems = bd ? bd.items.map(i => { const p = X.P(i.pid); const im = D.imgFor(p, i.color); return { p: Object.assign({}, X.card(p), { image: im, hasImg: !!im, concept: !!im && p.imageOrigin === 'conceptual' }), var: ['Tamanho ' + i.size, i.color && 'Cor ' + i.color].filter(Boolean).join(' · ') }; }) : [];
+    const recIds = bd ? D.products.filter(p => p.stock !== 'out' && p.image && !bd.items.some(i => i.pid === p.id) && p.category !== X.P(bd.items[0].pid).category).slice(0, 3) : [];
+    const go = (n, p) => e => { pd(e); X.go(n, p); };
+    const routes = ['home', 'catalog', 'product', 'looks', 'look', 'bag', 'checkout', 'order', 'account', 'stores', 'community', 'club'];
+    const r = {}; routes.forEach(k => r[k] = rn === k);
+    const bottomDef = [{ id: 'home', icon: 'home', label: 'Início', to: ['home'] }, { id: 'cats', icon: 'grid', label: 'Categorias', open: true, to: ['catalog', 'product'] }, { id: 'looks', icon: 'layers', label: 'Looks', to: ['looks', 'look'] }, { id: 'fav', icon: 'heart', label: 'Favoritos', badge: S.favs.length, to: [] }, { id: 'acc', icon: 'user', label: 'Conta', to: ['account', 'club', 'order'] }];
+    const favActive = rn === 'account' && S.route.params.tab === 'favs';
+    const bottom = bottomDef.map(b => { const cur = b.id === 'fav' ? favActive : b.to.includes(rn) && !(b.id === 'acc' && favActive); return { ...b, current: cur ? 'page' : undefined, cls: cur ? 'is-active' : '', hasBadge: !!b.badge, click: e => { pd(e); if (b.id === 'home') X.go('home'); else if (b.id === 'cats') { ui.menuOpen = true; X.emit(); } else if (b.id === 'looks') X.go('looks'); else if (b.id === 'fav') X.go('account', { tab: 'favs' }); else X.go('account'); } }; });
+    const footerCols = [
+      { t: 'Comprar', links: [['Masculino', 'catalog', { title: 'Masculino', f: { gender: ['Masculino'] } }], ['Feminino', 'catalog', { title: 'Feminino', f: { gender: ['Feminino'] } }], ['Calçados', 'catalog', { title: 'Calçados', f: { dept: 'Calçados' } }], ['Shop the Look', 'looks'], ['Ofertas', 'catalog', { title: 'Ofertas', f: { promo: true } }]] },
+      { t: 'Censura 18', links: [['Nossas lojas', 'stores'], ['C18 Community', 'community'], ['Clube C18', 'club'], ['Marcas', 'catalog', { title: 'Marcas', f: {}, brands: true }]] },
+      { t: 'Atendimento', links: [['Minha conta', 'account'], ['Meus pedidos', 'account', { tab: 'orders' }], ['Trocas e devoluções', 'account', { tab: 'exchanges' }], ['Fale com a gente', 'account', { tab: 'help' }]] },
+      { t: 'Políticas (a confirmar)', links: [['Política de trocas', 'account', { tab: 'exchanges' }], ['Entrega e retirada', 'stores'], ['Privacidade', 'account', { tab: 'help' }]] },
+    ].map(c => ({ t: c.t, links: c.links.map(([label, n, p]) => ({ label, click: go(n, p) })) }));
+    return {
+      ready: true, notReady: false, desktop: !ui.mobile, mobile: ui.mobile, r, bottomPad: ui.mobile ? '64px' : '0px', toastBottom: ui.mobile ? '80px' : '24px',
+      benefits: [{ icon: 'store', text: 'Compre e retire na C18' }, { icon: 'bolt', text: 'Entrega expressa (demo)' }, { icon: 'card', text: '10x sem juros ou Pix -5%' }, { icon: 'gift', text: 'Ofertas no Clube C18' }],
+      suggestions: this.sugg, recent: S.recent, onSearch,
+      accHello: S.user ? 'Olá, ' + S.user.first : 'Entrar', accSub: S.user ? 'Minha conta' : 'ou cadastrar',
+      favCount: S.favs.length, favLabel: 'Favoritos, ' + S.favs.length, bagCount, bagLabel: 'Sacola, ' + bagCount + ' itens',
+      goHome: go('home'), goAccount: go('account'), goFavs: go('account', { tab: 'favs' }), goBag: go('bag'),
+      nav, megaOpen: !!mega, mega, closeMega: () => this.state.mega && this.setState({ mega: null }),
+      searchOpen: ui.searchOpen, toggleSearch: () => { ui.searchOpen = !ui.searchOpen; X.emit(); },
+      menuOpen: !!ui.menuOpen, openMenu: () => { ui.menuOpen = true; X.emit(); }, closeMenu: () => { ui.menuOpen = false; X.emit(); },
+      navMobile: D.menu.map(c => ({ label: c.label, click: this.navTarget(c) })),
+      extraMobile: [{ icon: 'store', label: 'Nossas lojas', click: () => X.go('stores') }, { icon: 'camera', label: 'C18 Community', click: () => X.go('community') }, { icon: 'gift', label: 'Clube C18', click: () => X.go('club') }, { icon: 'package', label: 'Meus pedidos', click: () => X.go('account', { tab: 'orders' }) }],
+      bagOpen: !!bd, closeBag: () => { ui.bagDrawer = null; X.emit(); }, bagTitle: bd && bd.look ? 'Look adicionado à sacola' : 'Adicionado à sacola', goCheckout: () => X.go('checkout'),
+      addedTitle: bd && bd.look ? 'Look “' + bd.look + '” na sacola' : 'Peça adicionada', addedText: bd && bd.look ? addedItems.length + ' peças agrupadas como look. Cada uma segue com seu tamanho, cor e SKU.' : 'Sua sacola fica salva enquanto você navega.',
+      addedItems, bagSubtotal: X.brl(t.merch - t.lookDisc), recs: recIds.map(p => X.card(p)), hasRecs: recIds.length > 0,
+      bottom, footerCols, newsletter: () => X.toast('Cadastro simulado. Nenhum e-mail é enviado nesta demonstração.', 'neutral'),
+      resetDemo: () => { if (confirm('Reiniciar a demonstração? Sacola, favoritos, pedidos criados e dados de checkout voltam ao estado inicial.')) { X.reset(); X.go('home'); } },
+      toasts: ui.toasts.map(tt => ({ text: tt.text, cls: 'c18-toast c18-toast--' + tt.tone, icon: tt.tone === 'error' ? 'x-circle' : 'check-circle', hasAction: !!tt.action, actLabel: tt.action && tt.action.label, act: () => tt.action && tt.action.onClick() })),
+    };
+  }
+}
+</script>
+</body>
+</html>

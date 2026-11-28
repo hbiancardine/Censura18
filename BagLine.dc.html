@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<article class="c18-cartitem" style="display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border-subtle)">
+  <button type="button" onClick="{{ l.open }}" style="padding:0;border:0;cursor:pointer;flex:none;width:88px;aspect-ratio:3/4;background:var(--bg-muted);overflow:hidden" aria-label="Ver {{ l.name }}"><sc-if value="{{ l.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ l.image }}" alt="{{ l.imageAlt }}" style="width:100%;height:100%;object-fit:cover"></sc-if></button>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+    <p class="c18-pcard__brand" style="margin:0">{{ l.brand }}</p>
+    <h4 class="c18-cartitem__name" style="margin:0"><a href="#" onClick="{{ l.open }}">{{ l.name }}</a></h4>
+    <sc-if value="{{ l.concept }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font:var(--text-caption);color:var(--text-secondary)">Imagem conceitual</p></sc-if>
+    <p style="margin:0;font:var(--text-caption);color:var(--text-tertiary)">SKU {{ l.sku }}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div style="width:120px"><x-import component-from-global-scope="C18.Select" label="Tamanho" value="{{ l.size }}" options="{{ l.sizeOpts }}" on-change="{{ l.setSize }}" hint-size="120px,72px"></x-import></div>
+      <div style="width:130px"><x-import component-from-global-scope="C18.Select" label="Cor" value="{{ l.color }}" options="{{ l.colorOpts }}" on-change="{{ l.setColor }}" hint-size="130px,72px"></x-import></div>
+    </div>
+    <sc-if value="{{ l.hasErr }}"><p class="c18-field__msg c18-field__msg--error" style="margin:0">{{ l.err }}</p></sc-if>
+    <sc-if value="{{ l.lowStock }}"><p class="c18-field__msg c18-field__msg--warning" style="margin:0">Últimas unidades nesta variante</p></sc-if>
+    <div class="c18-cartitem__row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <sc-if value="{{ l.notLook }}"><x-import component-from-global-scope="C18.QuantityStepper" size="sm" value="{{ l.qty }}" max="{{ 5 }}" on-change="{{ l.setQty }}" hint-size="110px,36px"></x-import></sc-if>
+      <sc-if value="{{ l.inLook }}"><span class="c18-cartitem__qty">Qtd. 1 · peça do look</span></sc-if>
+      <span class="c18-cartitem__price"><sc-if value="{{ l.hasList }}"><s>{{ l.listTotalText }}</s></sc-if><strong>{{ l.totalText }}</strong></span>
+    </div>
+  </div>
+  <x-import component-from-global-scope="C18.IconButton" icon="trash" size="sm" label="Remover {{ l.name }}" on-click="{{ l.remove }}" hint-size="36px,36px"></x-import>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:520,&quot;height&quot;:200},&quot;l&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;}}"></script>
+</body>
+</html>

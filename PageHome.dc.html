@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;flex-direction:column">
+  <section data-screen-label="Home · Hero" style="position:relative;min-height:{{ heroMinH }};display:flex;align-items:{{ heroAlign }};overflow:hidden;background:var(--bg-inverse)">
+    <sc-if value="{{ heroDesktop }}" hint-placeholder-val="{{ true }}"><img src="fotos-c18/home/hero-desktop.jpg" alt="Dois modelos em tons claros à direita de um paredão de concreto. Ele usa boné preto e bermuda waffle, ela usa cropped, short cinza e bolsa transversal." fetchpriority="high" width="2400" height="1350" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 40%"><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,17,.62) 0%,rgba(17,17,17,.38) 38%,rgba(17,17,17,0) 62%)"></div></sc-if>
+    <sc-if value="{{ heroMobile }}" hint-placeholder-val="{{ false }}"><img src="fotos-c18/home/hero-mobile.jpg" alt="Casal de corpo inteiro em frente ao concreto. Ele toca a aba do boné e ela olha para ele, com espaço livre acima para o título." fetchpriority="high" width="1600" height="2000" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.66) 0%,rgba(17,17,17,.32) 42%,rgba(17,17,17,0) 62%)"></div></sc-if>
+    <div style="position:relative;width:100%;max-width:var(--content-max);margin:0 auto;padding:clamp(32px,6vw,96px) clamp(16px,4vw,48px)">
+      <p style="margin:0 0 16px;font:var(--text-overline);letter-spacing:.08em;color:var(--text-inverse-secondary);text-transform:uppercase">Nova estação · Censura 18</p>
+      <h1 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(48px,8vw,104px);line-height:.92;text-transform:uppercase;color:var(--text-inverse);max-width:12ch">Seu estilo. Suas regras.</h1>
+      <p style="margin:20px 0 32px;font:var(--text-body-lg);color:var(--text-inverse-secondary);max-width:44ch;text-wrap:pretty">Moda casual, street, surf e skate com as marcas que você curte. Compre online, retire na sua C18 ou receba em casa.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <x-import component-from-global-scope="C18.Button" variant="inverse" size="lg" on-click="{{ goLooks }}" icon-end="arrow-right" hint-size="200px,52px">Descobrir looks</x-import>
+        <button type="button" onClick="{{ goCollections }}" class="c18-btn c18-btn--lg" style="background:transparent;color:var(--white);border:var(--border-width-control) solid var(--white)">Explorar coleções</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Home · Categorias" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:clamp(48px,6vw,64px) clamp(16px,4vw,48px) 0">
+    <h2 style="margin:0 0 24px;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1">Comece por aqui</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,45%),1fr));gap:clamp(12px,2vw,24px)">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4"><a href="#" onClick="{{ c.click }}" style="position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--bg-muted);text-decoration:none">
+        <img src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%">
+        <span style="position:absolute;inset:auto 0 0 0;padding:48px 16px 16px;background:linear-gradient(0deg,rgba(17,17,17,.75),rgba(17,17,17,0));display:flex;flex-direction:column;gap:4px;color:var(--white)"><span style="font-family:var(--font-editorial);font-weight:800;font-size:clamp(24px,3vw,36px);line-height:1;text-transform:uppercase">{{ c.label }}</span><span style="font:var(--text-caption)">{{ c.count }}</span></span>
+      </a></sc-for>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px">
+      <sc-for list="{{ quick }}" as="q"><x-import component-from-global-scope="C18.Chip" on-toggle="{{ q.click }}" hint-size="100px,36px">{{ q.label }}</x-import></sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Home · Acabou de chegar" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:clamp(48px,6vw,64px) clamp(16px,4vw,48px) 0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap">
+      <div><p class="c18-shelf__kicker" style="margin:0 0 6px">Acabou de chegar</p><h2 style="margin:0;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1">Lançamentos da semana</h2></div>
+      <a href="#" class="c18-link c18-link--cta" onClick="{{ goLaunch }}">Ver lançamentos</a>
+    </div>
+    <div style="display:flex;gap:clamp(12px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px">
+      <sc-for list="{{ launches }}" as="p" hint-placeholder-count="5"><div style="flex:0 0 clamp(180px,22vw,280px);scroll-snap-align:start"><dc-import name="ProductTile" p="{{ p }}" hint-size="100%,460px"></dc-import></div></sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Home · Shop the Look" style="margin-top:clamp(48px,6vw,64px);background:var(--bg-inverse);color:var(--text-inverse)">
+    <div style="max-width:var(--content-max);margin:0 auto;padding:clamp(48px,7vw,96px) clamp(16px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,64px);align-items:center">
+      <div style="position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer;width:100%;max-width:560px;justify-self:center" onClick="{{ hero.open }}">
+        <img src="fotos-c18/home/shop-the-look.jpg" alt="Homem de boné preto, camiseta e bermuda waffle off-white e tênis de lona preta, em pé diante de uma diagonal de luz." loading="lazy" width="1280" height="1600" style="width:100%;height:100%;object-fit:cover">
+        <sc-for list="{{ heroSpots }}" as="h"><span class="c18-hotspot" style="left:{{ h.x }};top:{{ h.y }};position:absolute"><span>{{ h.n }}</span></span></sc-for>
+        <span style="position:absolute;left:12px;top:12px;background:var(--bg-canvas);color:var(--text-primary);font:var(--text-caption);padding:4px 8px;border-radius:var(--radius-sm);white-space:nowrap">Imagem conceitual gerada por IA</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <p style="margin:0;font:var(--text-overline);letter-spacing:.08em;color:var(--promo-on-inverse);text-transform:uppercase">Shop the Look</p>
+        <h2 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(44px,7vw,88px);line-height:.92;text-transform:uppercase">O look todo é seu.</h2>
+        <p style="margin:0;font:var(--text-body-lg);color:var(--text-inverse-secondary);max-width:46ch;text-wrap:pretty">Veja a combinação completa, escolha o tamanho de cada peça, troque o que quiser e leve tudo de uma vez. Look completo com {{ ruleText }}.</p>
+        <div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--border-inverse)">
+          <sc-for list="{{ hero.thumbs }}" as="t"><div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border-inverse)"><div style="width:44px;aspect-ratio:3/4;background:var(--bg-inverse-raised);overflow:hidden;flex:none"><sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ t.image }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if></div><span style="flex:1;font:var(--text-body-sm)">{{ t.name }}</span><span style="font:var(--text-label);font-variant-numeric:tabular-nums">{{ t.priceText }}</span></div></sc-for>
+        </div>
+        <p style="margin:0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span style="font:var(--text-body-sm);color:var(--text-inverse-secondary)">Look completo por</span><strong style="font:var(--text-price-lg);color:var(--promo-on-inverse);font-variant-numeric:tabular-nums">{{ hero.totalText }}</strong><span style="font:var(--text-body-sm);color:var(--text-inverse-secondary)">economia de {{ hero.savedText }}</span></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <x-import component-from-global-scope="C18.Button" variant="inverse" size="lg" icon-start="bag" on-click="{{ hero.open }}" hint-size="220px,52px">Comprar o look</x-import>
+          <button type="button" onClick="{{ goLooks }}" class="c18-btn c18-btn--lg" style="background:transparent;color:var(--white);border:var(--border-width-control) solid var(--white)">Ver todos os looks</button>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:var(--content-max);margin:0 auto;padding:0 clamp(16px,4vw,48px) clamp(48px,7vw,96px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:clamp(12px,2vw,24px);background:var(--bg-canvas);padding:clamp(12px,2vw,24px)">
+        <sc-for list="{{ looks }}" as="l" hint-placeholder-count="4"><dc-import name="LookTile" l="{{ l }}" hint-size="100%,560px"></dc-import></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Home · Marcas" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:clamp(48px,6vw,64px) clamp(16px,4vw,48px) 0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:0 0 24px">
+      <div><h2 style="margin:0 0 8px;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1">Suas marcas favoritas</h2>
+      <p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary);max-width:60ch">A C18 e as marcas que você encontra nas nossas lojas. Escolha a sua e veja tudo o que tem dela.</p></div>
+      <a href="#" onClick="{{ goBrands }}" class="c18-link c18-link--cta" style="white-space:nowrap">Ver todas as marcas<x-import component-from-global-scope="C18.Icon" name="arrow-right" size="16" hint-size="16px,16px"></x-import></a>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ brandCols }};gap:clamp(12px,1.6vw,16px)">
+      <sc-if value="{{ brandFeat.ok }}" hint-placeholder-val="{{ true }}"><div style="grid-column:span 2;grid-row:{{ brandFeatRow }};display:flex;flex-direction:column"><sc-for list="{{ brandFeatList }}" as="b" hint-placeholder-count="1"><a href="#" onClick="{{ b.click }}" aria-label="{{ b.cta }}" style="position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(420px,46vw,620px);overflow:hidden;background:var(--bg-inverse);color:var(--text-inverse);text-decoration:none;isolation:isolate">
+          <img src="{{ b.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2">
+          <span aria-hidden="true" style="position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,17,17,.10) 0%,rgba(17,17,17,.15) 40%,rgba(17,17,17,.88) 100%)"></span>
+          <span style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:clamp(16px,2.5vw,28px)">
+            <span style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 18px;background:var(--white);color:var(--black)">
+              <sc-if value="{{ b.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ b.logo }}" alt="{{ b.name }}" style="display:block;height:32px;width:auto;max-width:160px;object-fit:contain"></sc-if>
+              <sc-if value="{{ b.noLogo }}" hint-placeholder-val="{{ true }}"><span style="font-family:var(--font-editorial);font-weight:800;font-size:30px;line-height:1;letter-spacing:.02em;text-transform:uppercase">{{ b.name }}</span></sc-if>
+            </span>
+            <sc-if value="{{ b.hasOff }}" hint-placeholder-val="{{ false }}"><span class="c18-badge c18-badge--promo">{{ b.offText }}</span></sc-if>
+          </span>
+          <span style="display:flex;flex-direction:column;gap:12px;padding:clamp(20px,3vw,32px)">
+            <span style="font:var(--text-overline);letter-spacing:.08em;text-transform:uppercase;color:var(--promo-on-inverse)">{{ b.kicker }}</span>
+            <span style="font-family:var(--font-editorial);font-weight:800;font-size:clamp(36px,4.6vw,56px);line-height:.95;text-wrap:balance">{{ b.hook }}</span>
+            <span style="font:var(--text-body-sm);color:var(--text-inverse-secondary)">{{ b.meta }}</span>
+            <span style="display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:4px;min-height:44px;white-space:nowrap;flex:none;padding:0 20px;background:var(--white);color:var(--black);font:var(--text-button);border-radius:var(--radius-sm)">{{ b.cta }}<x-import component-from-global-scope="C18.Icon" name="arrow-right" size="18" hint-size="18px,18px"></x-import></span>
+          </span>
+        </a></sc-for></div></sc-if>
+      <sc-for list="{{ brandRest }}" as="b" hint-placeholder-count="5"><div style="display:flex;flex-direction:column;min-width:0;grid-column:{{ b.span }}"><a href="#" onClick="{{ b.click }}" aria-label="{{ b.cta }}" style="position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(260px,24vw,300px);overflow:hidden;background:var(--bg-inverse);color:var(--text-inverse);text-decoration:none;isolation:isolate">
+          <img src="{{ b.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2">
+          <span aria-hidden="true" style="position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,17,17,.10) 0%,rgba(17,17,17,.15) 40%,rgba(17,17,17,.88) 100%)"></span>
+          <span style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:16px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;background:var(--white);color:var(--black)">
+              <sc-if value="{{ b.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ b.logo }}" alt="{{ b.name }}" style="display:block;height:24px;width:auto;max-width:160px;object-fit:contain"></sc-if>
+              <sc-if value="{{ b.noLogo }}" hint-placeholder-val="{{ true }}"><span style="font-family:var(--font-editorial);font-weight:800;font-size:22px;line-height:1;letter-spacing:.02em;text-transform:uppercase">{{ b.name }}</span></sc-if>
+            </span>
+            <sc-if value="{{ b.hasOff }}" hint-placeholder-val="{{ false }}"><span class="c18-badge c18-badge--promo">{{ b.offText }}</span></sc-if>
+          </span>
+          <span style="display:flex;flex-direction:column;gap:8px;padding:16px">
+            <span style="font:var(--text-overline);letter-spacing:.08em;text-transform:uppercase;color:var(--promo-on-inverse)">{{ b.kicker }}</span>
+            <span style="font-family:var(--font-editorial);font-weight:800;font-size:clamp(26px,2.6vw,32px);line-height:.95;text-wrap:balance">{{ b.hook }}</span>
+            <span style="font:var(--text-body-sm);color:var(--text-inverse-secondary)">{{ b.meta }}</span>
+            <span style="display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:4px;min-height:44px;white-space:nowrap;flex:none;padding:0 16px;background:var(--white);color:var(--black);font:var(--text-button);border-radius:var(--radius-sm)">{{ b.cta }}<x-import component-from-global-scope="C18.Icon" name="arrow-right" size="18" hint-size="18px,18px"></x-import></span>
+          </span>
+        </a></div></sc-for>
+    </div>
+    <p style="margin:12px 0 0;font:var(--text-caption);color:var(--text-tertiary)">Logotipos de marcas parceiras dependem de autorização; enquanto isso, o nome aparece em texto. Fotos ilustrativas.</p>
+  </section>
+
+  <section data-screen-label="Home · Mais vendidos" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:clamp(48px,6vw,64px) clamp(16px,4vw,48px) 0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap">
+      <div><h2 style="margin:0 0 6px;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1">Mais vendidos</h2><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Ranking da operação demonstrativa nos últimos 30 dias.</p></div>
+      <a href="#" class="c18-link c18-link--cta" onClick="{{ goBest }}">Ver ranking completo</a>
+    </div>
+    <div style="display:flex;gap:clamp(12px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px">
+      <sc-for list="{{ best }}" as="p" hint-placeholder-count="5"><div style="flex:0 0 clamp(180px,22vw,280px);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px"><span aria-label="Posição {{ p.rank }} no ranking" style="align-self:flex-start;display:flex;align-items:baseline;gap:6px;font-family:var(--font-editorial);font-weight:800;font-size:28px;line-height:1;color:var(--text-primary)"><span style="font:var(--text-overline);color:var(--text-secondary)">TOP</span>{{ p.rank }}</span><dc-import name="ProductTile" p="{{ p }}" hint-size="100%,460px"></dc-import></div></sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Home · Cabe no bolso" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:clamp(48px,6vw,64px) clamp(16px,4vw,48px) 0">
+    <div style="background:var(--promo-bg);color:var(--on-promo);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;align-items:center">
+      <div><h2 style="margin:0 0 8px;font-family:var(--font-editorial);font-weight:800;font-size:clamp(32px,5vw,56px);line-height:.95;text-transform:uppercase">Estilo que cabe no bolso</h2><p style="margin:0;font:var(--text-body)">Escolha uma faixa de preço e veja só o que cabe.</p></div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <sc-for list="{{ bands }}" as="b"><button type="button" onClick="{{ b.click }}" style="background:var(--bg-inverse);color:var(--text-inverse);border:0;padding:16px;text-align:left;cursor:pointer;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;gap:8px"><span style="font:var(--text-caption);color:var(--text-inverse-secondary)">{{ b.kicker }}</span><strong style="font-family:var(--font-editorial);font-weight:800;font-size:clamp(22px,2.6vw,32px);line-height:1;color:var(--promo-on-inverse)">{{ b.label }}</strong><span style="font:var(--text-caption)">{{ b.count }}</span></button></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Home · Coleções" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:clamp(48px,6vw,64px) clamp(16px,4vw,48px) 0" id="colecoes">
+    <h2 style="margin:0 0 24px;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1">Coleções</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(12px,2vw,24px)">
+      <sc-for list="{{ collections }}" as="c" hint-placeholder-count="6"><a href="#" class="c18-collcard c18-collcard--md" onClick="{{ c.click }}"><img src="{{ c.img }}" alt=""><span class="c18-collcard__shade"></span><span class="c18-collcard__text"><span class="c18-collcard__kicker">Coleção</span><span class="c18-collcard__title">{{ c.title }}</span><span class="c18-collcard__sub">{{ c.sub }}</span><span class="c18-collcard__cta">Ver coleção</span></span></a></sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Home · Community" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:clamp(48px,6vw,64px) clamp(16px,4vw,48px) 0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap">
+      <div><p class="c18-shelf__kicker" style="margin:0 0 6px">C18 Community</p><h2 style="margin:0;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1">Da rua para o seu look</h2></div>
+      <a href="#" class="c18-link c18-link--cta" onClick="{{ goCommunity }}">Ver tudo na Community</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(12px,2vw,24px)">
+      <sc-for list="{{ posts }}" as="c" hint-placeholder-count="3"><article style="display:flex;flex-direction:column;gap:12px;cursor:pointer" onClick="{{ c.click }}">
+        <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-muted)"><sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ c.img }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><span class="c18-community__tag" style="position:absolute;top:12px;left:12px">{{ c.kind }}</span></div>
+        <div><p class="c18-pcard__brand">{{ c.creator }} · {{ c.role }}</p><h3 style="margin:4px 0 6px;font:var(--text-h4)">{{ c.title }}</h3><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">{{ c.excerpt }}</p></div>
+        <span class="c18-link c18-link--cta">Ver o look · {{ c.lookTotal }}</span>
+      </article></sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Home · Lojas e Clube" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:clamp(48px,6vw,64px) clamp(16px,4vw,48px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(12px,2vw,24px)">
+      <div style="background:var(--bg-subtle);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:16px">
+        <p class="c18-shelf__kicker" style="margin:0">Nossas lojas</p>
+        <h2 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(32px,4vw,48px);line-height:.95;text-transform:uppercase">Compre online. Retire na sua C18.</h2>
+        <p style="margin:0;font:var(--text-body);color:var(--text-secondary);max-width:48ch">Veja o estoque da loja mais perto, retire sem frete, reserve para provar ou receba pela entrega expressa saindo da loja (operação demonstrativa).</p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ omni }}" as="o"><li style="display:flex;gap:10px;align-items:center;font:var(--text-body-sm)"><x-import component-from-global-scope="C18.Icon" name="{{ o.icon }}" size="20" hint-size="20px,20px"></x-import>{{ o.text }}</li></sc-for>
+        </ul>
+        <div><x-import component-from-global-scope="C18.Button" icon-start="pin" on-click="{{ goStores }}" hint-size="200px,44px">Encontrar uma loja</x-import></div>
+      </div>
+      <div style="background:var(--bg-inverse);color:var(--text-inverse);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:16px">
+        <p style="margin:0;font:var(--text-overline);letter-spacing:.08em;color:var(--promo-on-inverse);text-transform:uppercase">Clube C18 · proposta</p>
+        <h2 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(32px,4vw,48px);line-height:.95;text-transform:uppercase">Quem é da casa leva mais.</h2>
+        <p style="margin:0;font:var(--text-body);color:var(--text-inverse-secondary);max-width:48ch">Pontos em compras online e nas lojas, acesso antecipado a lançamentos e cupons exclusivos. Regras demonstrativas, a definir pela Censura 18.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><x-import component-from-global-scope="C18.Button" variant="inverse" icon-start="gift" on-click="{{ goClub }}" hint-size="200px,44px">Conhecer o Clube</x-import></div>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, ui = X.ui; const pd = e => e && e.preventDefault && e.preventDefault();
+    const cat = (title, f) => e => { pd(e); X.go('catalog', { title, f }); };
+    const count = f => X.filterProducts(f).length + ' produtos';
+    const hero = X.lookCard(X.lookById('l1'));
+    const L1 = X.lookById('l1'); const heroSpots = L1.pieces.map((p, i) => ({ xy: (L1.homeSpots || {})[p[0]], n: i + 1 })).filter(o => o.xy).map(o => ({ n: o.n, x: o.xy[0] + '%', y: o.xy[1] + '%' }));
+    const brandVM = D.brands.map(b => { const list = X.filterProducts({ brand: [b.name] }); const minP = list.length ? Math.min(...list.map(p => p.price)) : 0; const maxOff = list.reduce((m, p) => Math.max(m, X.off(p)), 0); return { ...b, hasLogo: !!b.logo, noLogo: !b.logo, kicker: b.kicker || (b.own ? 'Marca própria' : 'Na C18'), hook: b.hook || b.name, meta: list.length + ' produtos · a partir de ' + X.brl(minP), hasOff: maxOff > 0, offText: 'até -' + maxOff + '%', cta: 'Comprar ' + b.name, click: cat(b.name, { brand: [b.name] }) }; });
+    const best = D.homeShelves.best.map((id, i) => Object.assign({}, X.card(X.P(id)), { rank: i + 1 }));
+    const r = S.lookRule;
+    return {
+      heroDesktop: window.innerWidth >= 640, heroMobile: window.innerWidth < 640, heroMinH: window.innerWidth < 640 ? 'min(125vw,640px)' : 'clamp(480px,56.25vw,760px)', heroAlign: window.innerWidth < 640 ? 'flex-start' : 'center',
+      goLooks: () => X.go('looks'), goCollections: () => { const el = document.getElementById('colecoes'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' }); },
+      goLaunch: cat('Lançamentos', { launch: true }), goBest: e => { pd(e); X.go('catalog', { title: 'Mais vendidos', f: {}, sort: 'best' }); },
+      goCommunity: e => { pd(e); X.go('community'); }, goStores: () => X.go('stores'), goClub: () => X.go('club'),
+      cats: [
+        { label: 'Masculino', f: { gender: ['Masculino'] } }, { label: 'Feminino', f: { gender: ['Feminino'] } },
+        { label: 'Calçados', f: { dept: 'Calçados' } }, { label: 'Acessórios', f: { dept: 'Acessórios' } },
+      ].map(c => ({ ...c, img: D.asset('cat.' + c.label), alt: D.ASSETS['cat.' + c.label].alt, count: count(c.f), click: cat(c.label, c.f) })),
+      quick: ['Camisetas', 'Bermudas', 'Tênis', 'Chinelos', 'Bonés'].map(c => ({ label: c, click: cat(c, { category: [c] }) })),
+      launches: D.homeShelves.launches.map(id => X.card(X.P(id))),
+      hero, heroSpots, looks: ['l2', 'l3', 'l4', 'l8'].map(id => X.lookCard(X.lookById(id))),
+      ruleText: r.type === 'none' ? 'preço de cada peça' : (r.type === 'percent' ? r.value + '% de desconto' : X.brl(r.value) + ' de desconto') + ' (regra demonstrativa)',
+      brands: brandVM,
+      brandFeat: { ok: brandVM.length > 0 }, brandFeatList: brandVM.slice(0, 1), brandRest: brandVM.slice(1).map((b, i, a) => Object.assign({}, b, { span: i === a.length - 1 && a.length % 2 === 1 ? '1 / -1' : 'auto' })),
+      brandCols: ui.mobile ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))', brandFeatRow: ui.mobile ? 'auto' : 'span 2',
+      goBrands: e => { pd(e); X.go('catalog', { title: 'Marcas', f: {} }); },
+      best,
+      bands: [{ kicker: 'Peças', label: 'Até R$ 49,90', max: 49.9 }, { kicker: 'Peças', label: 'Até R$ 99,90', max: 99.9 }, { kicker: 'Peças', label: 'Até R$ 149,90', max: 149.9 }, { kicker: 'Looks completos', label: 'Looks até R$ 299,90', look: 299.9 }]
+        .map(b => ({ ...b, count: b.look ? D.looks.filter(l => X.lookCard(l) && X.lookTotals(l.pieces.map(x => ({ product: X.P(x[0]), included: true })), l.pieces.length).total <= b.look).length + ' looks' : count({ maxPrice: b.max }),
+          click: () => b.look ? X.go('looks', { maxPrice: b.look }) : X.go('catalog', { title: b.label, f: { maxPrice: b.max } }) })),
+      collections: D.collections.map(c => ({ ...c, click: e => { pd(e); X.go('catalog', { title: c.title, sub: c.sub, f: { collection: [c.id] } }); } })),
+      posts: D.posts.slice(0, 3).map(p => ({ ...p, hasImg: !!p.img, lookTotal: X.lookCard(X.lookById(p.look)).totalText, click: () => X.go('community', { post: p.id }) })),
+      omni: [{ icon: 'store', text: 'Retirada grátis na loja escolhida' }, { icon: 'eye', text: 'Estoque por loja e por tamanho' }, { icon: 'calendar', text: 'Reserva de 24h para provar, sem pagar nada' }, { icon: 'bolt', text: 'Entrega expressa regional a partir das lojas' }],
+    };
+  }
+}
+</script>
+</body>
+</html>

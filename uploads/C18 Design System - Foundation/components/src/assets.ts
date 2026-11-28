@@ -1,0 +1,25 @@
+// Dados DEMONSTRATIVOS — nomes observados na campanha; preços, estoques, lojas e avaliações fictícios.
+const B = (id: string) => '/_blob/' + id;
+export const img = {
+  'produto-thugnine-camiseta': B('b5535a0f6464e0c3466012013d1365f3'),
+  'produto-nike-camiseta': B('8d24a2bc9da3d4f70c8be669e4ceeca2'),
+  'produto-c18-ondalha': B('5dab45502fe4ac8a5d11be7861933f0d'),
+  'produto-c18-polo-tricot': B('34b592b8c410690dc3803f01811ae803'),
+  'produto-c18-minimal': B('1277ed4712d9db0c65e4a7f65508528f'),
+  'produto-hurley-bermuda': B('5b821670267df5954aab9b931b5d6250'),
+  'produto-c18-waffle': B('298e479114c42f4c5312b3ef6fafeb81'),
+  'produto-c18-pes-ponto': B('7582e41baa0fa2197bcf3615163d750a'),
+  'produto-c18-jeans': B('f8a482e2214a1da1db30220a6ae28e26'),
+  'produto-redley-originals': B('b810f1c5a314b2d4d9856c8df66c4db9'),
+  'produto-vans-wayvee': B('8597c17acb405b8d18846ba0cb04e9d0'),
+  'produto-vans-crosspath': B('503b8fedd96e4795d5a5f6382056c30e'),
+  'detalhe-simbolo-c18': B('2eb675fb156264eead004572d782454c'),
+  'detalhe-malha-tricot': B('97bb9b26c9e8e4fa2540ca1797bed685'),
+  'campanha-capa-black-friday': B('c7599ab8d3f8baf00bdd303d89d7d2ec'),
+  'campanha-entregas-cta': B('6f2025775beeb0c20382d3e2480c6e04'),
+  'look-camiseta-bermuda': B('32df8428786137837dc918fcdaf70d5c'),
+  'campanha-peca-com-preco': B('b50781b17d84d78529be8610ac3318ec'),
+  'editorial-concreto-16x9': B('3273854fdd150991cd0dca8223070dd3'),
+  'detalhe-waffle-textura': B('9fff2e3d0885e318d8eff781e34c6ca3'),
+  'detalhe-waffle-cordao': B('55e7e2f0514c3ac8fc4f10233c2012c3'),
+};

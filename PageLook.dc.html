@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="Shop the Look · Detalhe" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:24px clamp(16px,4vw,48px) 96px">
+  <div style="width:100%;min-width:0"><x-import component-from-global-scope="C18.Breadcrumb" items="{{ crumbs }}" style="width:100%" hint-size="100%,20px"></x-import></div>
+  <div class="c18-stl" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);margin-top:16px;align-items:start">
+    <div class="c18-stl__media" style="min-width:0;width:100%;max-width:600px;justify-self:center;position:sticky;top:{{ mediaTop }}">
+      <sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ false }}">
+        <figure class="c18-hotspots__media" style="position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--bg-muted)">
+          <img src="{{ mainSrc }}" alt="{{ mainAlt }}" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%">
+          <sc-if value="{{ showSpots }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ spots }}" as="h" hint-placeholder-count="0"><button type="button" class="{{ h.cls }}" style="left:{{ h.x }};top:{{ h.y }}" aria-label="{{ h.label }}" aria-expanded="{{ h.on }}" onClick="{{ h.click }}"><span>{{ h.n }}</span></button></sc-for></sc-if>
+          <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ false }}"><div class="c18-hotspots__pop" role="dialog" aria-label="{{ active.name }}" style="left:{{ active.px }};top:{{ active.py }}"><sc-if value="{{ active.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ active.image }}" alt=""></sc-if><div><p class="c18-pcard__brand">{{ active.brand }}</p><p class="c18-hotspots__name">{{ active.name }}</p><p class="c18-hotspots__price">{{ active.priceText }}</p><a href="#" class="c18-link c18-link--cta" onClick="{{ active.open }}">Ver peça</a></div><x-import component-from-global-scope="C18.IconButton" icon="close" label="Fechar" size="sm" on-click="{{ closeActive }}" hint-size="36px,36px"></x-import></div></sc-if>
+        </figure>
+        <div role="tablist" aria-label="Fotos do look" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px">
+          <sc-for list="{{ galThumbs }}" as="g" hint-placeholder-count="0"><button type="button" role="tab" aria-selected="{{ g.on }}" aria-label="{{ g.label }}" onClick="{{ g.click }}" style="padding:0;border:{{ g.border }};background:var(--bg-muted);cursor:pointer;aspect-ratio:4/5;overflow:hidden;display:block"><span style="display:block;width:100%;height:100%;background:center/cover no-repeat;background-image:url({{ g.src }})"></span></button></sc-for>
+        </div>
+        <p class="c18-stl__caption">{{ photoNote }}</p>
+      </sc-if>
+      <sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+          <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="0"><button type="button" onClick="{{ t.click }}" style="position:relative;aspect-ratio:3/4;padding:0;border:0;background:var(--bg-muted);cursor:pointer;overflow:hidden;outline:{{ t.outline }};outline-offset:-2px;opacity:{{ t.opacity }}">
+            <sc-if value="{{ t.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ t.image }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover"></sc-if>
+            <sc-if value="{{ t.noImg }}"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,var(--gray-100) 0 10px,var(--gray-50) 10px 20px);font:500 11px/14px ui-monospace,Menlo,monospace;color:var(--text-secondary);padding:8px;text-align:center">foto de {{ t.category }} a produzir</span></sc-if>
+            <span class="c18-hotspot" style="left:14px;top:14px;transform:none"><span>{{ t.n }}</span></span>
+          </button></sc-for>
+        </div>
+        <p class="c18-stl__caption">Composição por peças: cada foto mostra a peça selecionada. Foto editorial de corpo inteiro a produzir.</p>
+      </sc-if>
+      <div style="margin-top:24px;display:flex;flex-direction:column;gap:8px">
+        <p class="c18-pcard__brand" style="margin:0">{{ look.style }} · {{ look.occasion }} · {{ look.gender }} · {{ look.season }}</p>
+        <h1 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(36px,5vw,56px);line-height:.95;text-transform:uppercase">{{ look.title }}</h1>
+        <p style="margin:0;font:var(--text-h4)">{{ look.concept }}</p>
+        <p style="margin:0;font:var(--text-body);color:var(--text-secondary);text-wrap:pretty">{{ look.desc }}</p>
+        <sc-if value="{{ hasCreator }}"><p style="margin:0;font:var(--text-body-sm)">Look por <strong>{{ look.creator }}</strong> · C18 Community. Personagem demonstrativo, sem parceria oficial.</p></sc-if>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <x-import component-from-global-scope="C18.Button" variant="tertiary" size="sm" icon-start="{{ saveIcon }}" on-click="{{ toggleSave }}" hint-size="140px,36px">{{ saveText }}</x-import>
+          <x-import component-from-global-scope="C18.Button" variant="tertiary" size="sm" icon-start="arrow-right" on-click="{{ share }}" hint-size="140px,36px">Compartilhar look</x-import>
+        </div>
+      </div>
+    </div>
+
+    <div class="c18-stl__panel" style="min-width:0">
+      <header class="c18-stl__head"><p class="c18-pcard__brand">Shop the Look · {{ pieceCount }}</p><h2 class="c18-stl__title">Monte o seu look</h2><p class="c18-stl__sub">Escolha tamanho e cor de cada peça. Remova, troque ou inclua de novo o que quiser.</p></header>
+      <ol class="c18-stl__items">
+        <sc-for list="{{ items }}" as="it" hint-placeholder-count="4"><li class="{{ it.cls }}" id="{{ it.domId }}" style="outline:{{ it.outline }};outline-offset:2px">
+          <span class="c18-hotspots__n">{{ it.n }}</span>
+          <button type="button" onClick="{{ it.open }}" style="padding:0;border:0;background:var(--bg-muted);cursor:pointer;flex:none;width:72px;aspect-ratio:3/4;overflow:hidden" aria-label="Ver {{ it.p.name }}"><sc-if value="{{ it.p.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ it.p.image }}" alt="" class="c18-stl__thumb" style="width:100%;height:100%;object-fit:cover"></sc-if></button>
+          <div class="c18-stl__info">
+            <p class="c18-pcard__brand">{{ it.p.brand }}</p><p class="c18-stl__name">{{ it.p.name }}</p>
+            <p class="c18-stl__price"><sc-if value="{{ it.p.hasOff }}"><s>{{ it.p.listText }}</s> </sc-if><strong>{{ it.p.priceText }}</strong></p>
+            <sc-if value="{{ it.swapped }}"><p style="margin:2px 0;font:var(--text-caption);color:var(--info)">Substituída · não aparece na foto de referência</p></sc-if>
+            <sc-if value="{{ it.out }}"><x-import component-from-global-scope="C18.Availability" status="out" detail="troque por uma alternativa" hint-size="100%,24px"></x-import></sc-if>
+            <sc-if value="{{ it.low }}"><x-import component-from-global-scope="C18.Availability" status="low" hint-size="100%,24px"></x-import></sc-if>
+            <sc-if value="{{ it.editable }}"><div class="c18-stl__opts">
+              <x-import component-from-global-scope="C18.Select" label="Tamanho" placeholder="Selecione" value="{{ it.size }}" options="{{ it.sizeOpts }}" on-change="{{ it.setSize }}" error="{{ it.err }}" hint-size="140px,72px"></x-import>
+              <x-import component-from-global-scope="C18.Select" label="Cor" value="{{ it.color }}" options="{{ it.colorOpts }}" on-change="{{ it.setColor }}" hint-size="140px,72px"></x-import>
+            </div></sc-if>
+            <sc-if value="{{ it.removed }}"><p style="margin:4px 0 0;font:var(--text-caption);color:var(--text-secondary)">Peça removida do look</p></sc-if>
+          </div>
+          <div class="c18-stl__actions">
+            <sc-if value="{{ it.canSwap }}"><x-import component-from-global-scope="C18.IconButton" icon="swap" label="{{ it.swapLabel }}" variant="outline" size="sm" on-click="{{ it.swap }}" hint-size="36px,36px"></x-import></sc-if>
+            <sc-if value="{{ it.included }}"><x-import component-from-global-scope="C18.IconButton" icon="trash" label="{{ it.removeLabel }}" variant="outline" size="sm" on-click="{{ it.remove }}" hint-size="36px,36px"></x-import></sc-if>
+            <sc-if value="{{ it.removed }}"><x-import component-from-global-scope="C18.Button" size="sm" variant="tertiary" on-click="{{ it.include }}" hint-size="80px,36px">Incluir</x-import></sc-if>
+          </div>
+        </li></sc-for>
+      </ol>
+      <div class="c18-stl__totals" aria-live="polite">
+        <p><span>Subtotal ({{ t.countText }})</span><span>{{ t.subText }}</span></p>
+        <sc-if value="{{ t.eligible }}"><p class="c18-stl__disc"><span>Desconto do look completo ({{ ruleShort }})</span><span>- {{ t.discText }}</span></p></sc-if>
+        <sc-if value="{{ t.hint }}"><p class="c18-stl__hint">{{ t.hintText }}</p></sc-if>
+        <p class="c18-stl__total"><span>Total do look</span><strong>{{ t.totalText }}</strong></p>
+        <p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">{{ t.instText }} · {{ t.pixText }} no Pix</p>
+        <sc-if value="{{ t.hasSaved }}"><p class="c18-stl__saved">Você economiza {{ t.savedText }} em relação ao preço de tabela</p></sc-if>
+      </div>
+      <sc-if value="{{ hasError }}"><p class="c18-field__msg c18-field__msg--error" role="alert">{{ errorText }}</p></sc-if>
+      <x-import component-from-global-scope="C18.Button" full-width="{{ true }}" size="lg" icon-start="bag" disabled="{{ noneIncluded }}" on-click="{{ buy }}" hint-size="100%,52px">Comprar look completo · {{ t.totalText }}</x-import>
+      <p class="c18-stl__or">As peças entram na sacola agrupadas como look, cada uma com seu SKU, cor, tamanho e valor.</p>
+      <details class="c18-stl__rule"><summary>Regra comercial: <strong>{{ ruleLabel }}</strong> — demonstrativa, não é condição oficial</summary>
+        <div class="c18-stl__rulegrid">
+          <x-import component-from-global-scope="C18.Select" label="Tipo de desconto" value="{{ rule.type }}" options="{{ ruleTypes }}" on-change="{{ setRuleType }}" hint-size="100%,72px"></x-import>
+          <x-import component-from-global-scope="C18.Select" label="Valor" value="{{ ruleValue }}" options="{{ ruleValues }}" on-change="{{ setRuleValue }}" disabled="{{ ruleNone }}" hint-size="100%,72px"></x-import>
+          <x-import component-from-global-scope="C18.Select" label="Elegibilidade" value="{{ ruleReq }}" options="{{ ruleReqs }}" on-change="{{ setRuleReq }}" disabled="{{ ruleNone }}" hint-size="100%,72px"></x-import>
+        </div></details>
+    </div>
+  </div>
+
+  <sc-if value="{{ mobile }}"><div style="position:fixed;left:0;right:0;bottom:64px;z-index:var(--z-sticky);background:var(--bg-canvas);box-shadow:var(--shadow-md);padding:10px 16px;display:flex;gap:12px;align-items:center">
+    <div style="flex:1;min-width:0"><p style="margin:0;font:var(--text-price)">{{ t.totalText }}</p><p style="margin:0;font:var(--text-caption);color:var(--text-secondary)">{{ t.countText }}<sc-if value="{{ t.eligible }}"> · look com desconto</sc-if></p></div>
+    <x-import component-from-global-scope="C18.Button" icon-start="bag" on-click="{{ buy }}" disabled="{{ noneIncluded }}" hint-size="160px,44px">Comprar look</x-import>
+  </div></sc-if>
+
+  <x-import component-from-global-scope="C18.Drawer" open="{{ swapOpen }}" on-close="{{ closeSwap }}" title="{{ swapTitle }}" hint-size="0px,0px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Produtos compatíveis com a peça {{ swapN }}. A foto do look continua sendo a referência original.</p>
+      <sc-for list="{{ alts }}" as="a" hint-placeholder-count="0"><div style="display:flex;gap:12px;padding:12px;border:{{ a.border }};align-items:flex-start">
+        <div style="width:80px;aspect-ratio:3/4;background:var(--bg-muted);overflow:hidden;flex:none"><sc-if value="{{ a.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ a.image }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if></div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+          <p class="c18-pcard__brand" style="margin:0">{{ a.brand }}</p><p style="margin:0;font:var(--text-label)">{{ a.name }}</p>
+          <p style="margin:0;display:flex;gap:8px;align-items:baseline"><strong style="font:var(--text-price)">{{ a.priceText }}</strong><span style="font:var(--text-caption);color:{{ a.diffColor }}">{{ a.diff }}</span></p>
+          <p style="margin:0;font:var(--text-caption);color:var(--text-secondary)">Tamanhos: {{ a.sizesText }}</p>
+          <div style="margin-top:4px"><sc-if value="{{ a.isCurrent }}"><x-import component-from-global-scope="C18.Badge" tone="outline" hint-size="80px,24px">Peça atual</x-import></sc-if><sc-if value="{{ a.canPick }}"><x-import component-from-global-scope="C18.Button" size="sm" on-click="{{ a.pick }}" hint-size="140px,36px">{{ a.pickLabel }}</x-import></sc-if><sc-if value="{{ a.out }}"><x-import component-from-global-scope="C18.Badge" tone="neutral" hint-size="80px,24px">Esgotado</x-import></sc-if></div>
+        </div>
+      </div></sc-for>
+    </div>
+  </x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lid: null, items: [], active: null, swap: null, tried: false, gal: 0 };
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); this.sync(); }
+  componentDidUpdate() { if (!window.C18S) return; this.sync(); }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  sync() {
+    const lid = C18S.S.route.params.id; if (lid === this.state.lid) return;
+    const l = C18S.lookById(lid); if (!l) return;
+    this.setState({ lid, gal: 0, active: null, swap: null, tried: false, items: l.pieces.map((pc, i) => { const p = C18S.P(pc[0]); return { key: 'k' + i, orig: pc[0], pid: pc[0], x: pc[1], y: pc[2], included: true, size: p.sizes.length === 1 ? p.sizes[0].label : '', color: (p.colors.find(c => c.available !== false) || p.colors[0]).label }; }) });
+  }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, st = this.state; const look = X.lookById(st.lid || S.route.params.id) || D.looks[0];
+    const items = st.items.length ? st.items : [];
+    const upd = (k, patch) => this.setState({ items: items.map(i => i.key === k ? { ...i, ...patch } : i) });
+    const T = X.lookTotals(items.map(i => ({ product: X.P(i.pid), included: i.included })), look.pieces.length);
+    const outInc = items.filter(i => i.included && X.P(i.pid).stock === 'out');
+    const missing = items.filter(i => i.included && X.P(i.pid).stock !== 'out' && !i.size);
+    const r = S.lookRule; const pd = e => e && e.preventDefault && e.preventDefault();
+    const scrollTo = key => setTimeout(() => { const el = document.getElementById('stl-' + key); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 160, behavior: 'smooth' }); }, 30);
+    const vItems = items.map((i, idx) => { const p = X.P(i.pid); const out = p.stock === 'out'; const alts = [...new Set([...(look.alts[i.orig] || []), i.orig])].filter(a => a !== i.pid);
+      return { key: i.key, domId: 'stl-' + i.key, n: idx + 1, p: X.card(p), included: i.included, removed: !i.included, swapped: i.pid !== i.orig, out, low: p.stock === 'low' && i.included,
+        editable: i.included && !out, size: i.size, color: i.color, err: st.tried && i.included && !out && !i.size ? 'Escolha o tamanho' : undefined,
+        sizeOpts: p.sizes.map(s => ({ value: s.label, label: s.label + (s.available ? (s.low ? ' — últimas' : '') : ' — esgotado'), disabled: !s.available })),
+        colorOpts: p.colors.map(c => ({ value: c.label, label: c.label + (c.available === false ? ' — indisponível' : ''), disabled: c.available === false })),
+        setSize: v => upd(i.key, { size: v }), setColor: v => upd(i.key, { color: v }),
+        cls: 'c18-stl__item' + (!i.included ? ' is-removed' : '') + (out ? ' is-out' : ''), outline: st.active === i.key ? '2px solid var(--border-selected)' : 'none',
+        canSwap: alts.length > 0, swapLabel: 'Trocar ' + p.name, swap: () => this.setState({ swap: i.key }), removeLabel: 'Remover ' + p.name + ' do look', remove: () => upd(i.key, { included: false }), include: () => upd(i.key, { included: true }),
+        open: () => X.go('product', { id: p.id }) }; });
+    // Hotspots só para peças originais (a foto não mostra substitutos)
+    const spots = items.map((i, idx) => ({ i, idx })).filter(({ i }) => i.x != null && i.pid === i.orig).map(({ i, idx }) => ({ n: idx + 1, x: i.x + '%', y: i.y + '%', on: st.active === i.key, cls: 'c18-hotspot' + (st.active === i.key ? ' is-active' : ''), label: 'Peça ' + (idx + 1) + ': ' + X.P(i.pid).name, click: () => { this.setState({ active: st.active === i.key ? null : i.key }); scrollTo(i.key); } }));
+    const act = items.find(i => i.key === st.active && i.x != null && i.pid === i.orig);
+    const active = act ? Object.assign(X.card(X.P(act.pid)), { px: Math.min(act.x, 55) + '%', py: Math.min(act.y + 6, 70) + '%', open: e => { pd(e); X.go('product', { id: act.pid }); } }) : {};
+    const sw = items.find(i => i.key === st.swap);
+    const swIdx = sw ? items.indexOf(sw) + 1 : 0;
+    const altIds = sw ? [...new Set([sw.orig, ...(look.alts[sw.orig] || []), ...D.products.filter(p => p.category === X.P(sw.orig).category && p.stock !== 'out').map(p => p.id)])].slice(0, 8) : [];
+    const cur = sw ? X.P(sw.pid) : null;
+    const buy = () => {
+      this.setState({ tried: true });
+      if (T.count === 0) return;
+      if (outInc.length || missing.length) return;
+      X.addLook(look.id, items.filter(i => i.included).map(i => ({ pid: i.pid, size: i.size, color: i.color })));
+    };
+    const saved = S.savedLooks.includes(look.id);
+    const vals = r.type === 'fixed' ? [10, 20, 30, 50] : [5, 10, 15, 20];
+    return {
+      crumbs: [{ label: 'Início', href: '#' }, { label: 'Shop the Look', href: '#' }, { label: look.title }], look, mobile: X.ui.mobile, mediaTop: X.ui.mobile ? 'auto' : '140px',
+      hasPhoto: !!look.photo, noPhoto: !look.photo, spots, showSpots: (st.gal || 0) === 0,
+      mainSrc: [look.photo, ...(look.gallery || []).map(g => g.src)][st.gal || 0] || look.photo, mainAlt: D.altOf([look.photo, ...(look.gallery || []).map(g => g.src)][st.gal || 0]) || (look.title + ' — ' + ['foto principal', ...(look.gallery || []).map(g => g.kind.toLowerCase())][st.gal || 0]),
+      galThumbs: [{ src: look.photo, kind: 'Principal' }, ...(look.gallery || [])].map((g, i) => ({ src: g.src, label: 'Foto ' + (i + 1) + ': ' + g.kind, on: (st.gal || 0) === i, border: (st.gal || 0) === i ? '2px solid var(--border-selected)' : '1px solid var(--border-default)', click: () => this.setState({ gal: i, active: null }) })), hasActive: !!act, active, closeActive: () => this.setState({ active: null }),
+      photoNote: 'Imagem conceitual gerada por IA · referência do look original' + (items.some(i => i.pid !== i.orig) ? ' · peças substituídas não aparecem na foto e estão só na lista' : '') + (items.some(i => i.x == null) ? ' · peças sem marcador não estão representadas fielmente na foto; acesse pela lista' : '') + ((st.gal || 0) > 0 ? ' · marcadores aparecem na foto principal' : ''),
+      tiles: items.map((i, idx) => { const p = X.card(X.P(i.pid)); return { ...p, n: idx + 1, outline: st.active === i.key ? '2px solid var(--border-selected)' : 'none', opacity: i.included ? 1 : .35, click: () => { this.setState({ active: i.key }); scrollTo(i.key); } }; }),
+      hasCreator: !!look.creator, saveIcon: saved ? 'heart-filled' : 'heart', saveText: saved ? 'Look salvo' : 'Salvar look', toggleSave: () => X.toggleLook(look.id),
+      share: () => { try { navigator.clipboard.writeText('censura18.demo/look/' + look.id); } catch (e) {} X.toast('Link do look copiado (demonstrativo)', 'neutral'); },
+      pieceCount: look.pieces.length + ' peças', items: vItems,
+      t: { countText: T.count + (T.count === 1 ? ' peça' : ' peças'), subText: X.brl(T.subtotal), eligible: T.eligible, discText: X.brl(T.disc), hint: r.type !== 'none' && !T.eligible,
+        hintText: outInc.length ? 'Uma peça está esgotada: troque por uma alternativa para liberar o desconto do look.' : 'Inclua ' + (T.missing === 1 ? 'a peça que falta' : 'as ' + T.missing + ' peças que faltam') + ' (ou substitutas) para liberar o desconto do look completo.',
+        totalText: X.brl(T.total), instText: T.inst.text, pixText: X.brl(T.total * (1 - X.RULES.pixPercent / 100)), hasSaved: T.saved > 0.009, savedText: X.brl(T.saved) },
+      ruleShort: r.type === 'percent' ? r.value + '%' : X.brl(r.value),
+      hasError: st.tried && (outInc.length > 0 || missing.length > 0 || T.count === 0),
+      errorText: T.count === 0 ? 'Inclua pelo menos uma peça.' : outInc.length ? 'A peça ' + X.P(outInc[0].pid).name + ' está esgotada: troque ou remova para continuar.' : 'Escolha o tamanho de ' + missing.length + (missing.length === 1 ? ' peça' : ' peças') + ' para continuar.',
+      noneIncluded: T.count === 0, buy,
+      rule: r, ruleLabel: r.type === 'none' ? 'sem desconto' : (r.type === 'percent' ? r.value + '%' : X.brl(r.value)) + (r.requireAll ? ' no look completo' : ' a partir de ' + r.minItems + ' peças'), ruleNone: r.type === 'none',
+      ruleTypes: [{ value: 'percent', label: 'Percentual' }, { value: 'fixed', label: 'Valor fixo' }, { value: 'none', label: 'Sem desconto' }],
+      ruleValue: String(r.value), ruleValues: vals.map(n => ({ value: String(n), label: r.type === 'fixed' ? 'R$ ' + n : n + '%' })),
+      ruleReq: r.requireAll ? 'all' : String(r.minItems || 3), ruleReqs: [{ value: 'all', label: 'Todas as peças do look' }, { value: '2', label: 'A partir de 2 peças' }, { value: '3', label: 'A partir de 3 peças' }],
+      setRuleType: v => { S.lookRule = { ...r, type: v, value: v === 'fixed' ? 20 : 10 }; X.emit(); }, setRuleValue: v => { S.lookRule = { ...r, value: Number(v) }; X.emit(); },
+      setRuleReq: v => { S.lookRule = v === 'all' ? { ...r, requireAll: true } : { ...r, requireAll: false, minItems: Number(v) }; X.emit(); },
+      swapOpen: !!sw, closeSwap: () => this.setState({ swap: null }), swapTitle: sw ? 'Trocar ' + cur.name : 'Trocar peça', swapN: swIdx,
+      alts: altIds.map(id => { const p = X.P(id); const c = X.card(p); const d = p.price - (cur ? cur.price : 0); const isCur = cur && id === cur.id; const out = p.stock === 'out';
+        return { ...c, isCurrent: isCur, out: out && !isCur, canPick: !isCur && !out, border: isCur ? '2px solid var(--border-selected)' : '1px solid var(--border-default)', diff: isCur ? '' : d === 0 ? 'mesmo valor' : (d > 0 ? '+ ' : '− ') + X.brl(Math.abs(d)) + (d < 0 ? ' mais barato' : ' a mais'), diffColor: d < 0 ? 'var(--success)' : 'var(--text-secondary)',
+          sizesText: p.sizes.filter(s => s.available).map(s => s.label).join(', ') || 'esgotado', pickLabel: id === sw.orig ? 'Voltar à peça original' : 'Escolher esta peça',
+          pick: () => { const np = X.P(id); upd(sw.key, { pid: id, size: np.sizes.length === 1 ? np.sizes[0].label : '', color: np.colors[0].label, included: true }); this.setState({ swap: null }); X.toast('Peça substituída. Valores atualizados.', 'success'); } }; }),
+    };
+  }
+}
+</script>
+</body>
+</html>

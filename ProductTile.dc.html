@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<article class="c18-pcard c18-pcard--default" style="cursor:pointer;min-width:0" onClick="{{ p.open }}">
+  <div class="c18-pcard__media">
+    <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ p.image }}" alt="{{ p.imageAlt }}" loading="lazy"></sc-if>
+    <sc-if value="{{ p.noImg }}"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:repeating-linear-gradient(135deg,var(--gray-100) 0 10px,var(--gray-50) 10px 20px);color:var(--text-secondary);font:500 11px/14px ui-monospace,Menlo,monospace;text-align:center;padding:12px"><span>foto do produto</span><span>a produzir</span></div></sc-if>
+    <div class="c18-pcard__badges">
+      <sc-if value="{{ p.launch }}"><span class="c18-badge c18-badge--new">Lançamento</span></sc-if>
+      <sc-if value="{{ p.excl }}"><span class="c18-badge c18-badge--exclusive">Exclusivo C18</span></sc-if>
+      <sc-if value="{{ p.out }}"><span class="c18-badge c18-badge--neutral">Esgotado</span></sc-if>
+      <sc-if value="{{ p.low }}"><span class="c18-badge c18-badge--warning">Últimas unidades</span></sc-if>
+    </div>
+    <div class="c18-pcard__fav"><button type="button" class="c18-iconbtn c18-iconbtn--overlay c18-iconbtn--md" aria-label="{{ p.favLabel }}" aria-pressed="{{ p.fav }}" onClick="{{ p.onFav }}"><x-import component-from-global-scope="C18.Icon" name="{{ p.favIcon }}" size="22" hint-size="22px,22px"></x-import></button></div>
+  </div>
+  <div class="c18-pcard__body">
+    <sc-if value="{{ p.concept }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 4px;font:var(--text-caption);color:var(--text-secondary)">Imagem conceitual</p></sc-if>
+    <p class="c18-pcard__brand">{{ p.brand }}</p>
+    <h3 class="c18-pcard__name"><a href="#" onClick="{{ p.open }}">{{ p.name }}</a></h3>
+    <span class="c18-rating c18-rating--sm" style="display:flex;align-items:center;gap:4px"><x-import component-from-global-scope="C18.Rating" value="{{ p.rating }}" count="{{ p.reviews }}" hint-size="120px,16px"></x-import></span>
+    <sc-if value="{{ p.out }}"><div class="c18-price c18-price--md"><span class="c18-price__na">Indisponível</span></div></sc-if>
+    <sc-if value="{{ p.inStock }}" hint-placeholder-val="{{ true }}">
+      <div class="c18-price c18-price--md">
+        <sc-if value="{{ p.hasOff }}"><span class="c18-price__prev"><s>{{ p.listText }}</s></span></sc-if>
+        <span class="c18-price__row" style="flex-wrap:wrap;gap:4px 8px"><span class="c18-price__now" style="white-space:nowrap">{{ p.priceText }}</span><sc-if value="{{ p.hasOff }}"><span class="c18-badge c18-badge--promo">{{ p.offText }}</span></sc-if></span>
+        <span class="c18-price__pix" style="white-space:nowrap"><strong>{{ p.pixText }}</strong> no Pix</span>
+        <span class="c18-price__inst">{{ p.instText }}</span>
+      </div>
+    </sc-if>
+    <span class="c18-pcard__colors"><sc-for list="{{ p.swatches }}" as="c"><span style="background:{{ c.hex }}" title="{{ c.label }}"></span></sc-for><span class="c18-pcard__morecolors">{{ p.colorsText }}</span></span>
+    <sc-if value="{{ p.storeOnly }}"><p class="c18-pcard__note">Só nas lojas físicas · reserve para provar</p></sc-if>
+    <sc-if value="{{ p.showQuick }}"><div style="margin-top:8px"><x-import component-from-global-scope="C18.Button" size="sm" variant="secondary" full-width="{{ true }}" icon-start="bag" on-click="{{ p.quick }}" hint-size="100%,36px">{{ p.quickLabel }}</x-import></div></sc-if>
+  </div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:280,&quot;height&quot;:520},&quot;p&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;}}"></script>
+</body>
+</html>

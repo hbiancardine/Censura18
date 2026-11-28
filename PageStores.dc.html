@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="Nossas lojas" style="width:100%;max-width:var(--content-max);margin:0 auto;padding:32px clamp(16px,4vw,48px) 64px;display:flex;flex-direction:column;gap:24px">
+  <div><h1 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(36px,5vw,56px);line-height:.95">Nossas lojas</h1><p style="margin:8px 0 0;font:var(--text-body);color:var(--text-secondary);max-width:64ch">Compre online e retire grátis, reserve para provar, troque na loja ou receba pela entrega expressa saindo da unidade mais próxima.</p></div>
+  <x-import component-from-global-scope="C18.Alert" tone="warning" title="Dados de lojas fictícios" hint-size="100%,72px">Nomes, endereços, horários e telefones são demonstrativos até a Censura 18 enviar a lista oficial de unidades.</x-import>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:end">
+    <x-import component-from-global-scope="C18.TextField" label="Seu CEP" mask="cep" value="{{ cep }}" on-change="{{ setCep }}" action="{{ locate }}" error="{{ cepErr }}" hint="Ordenamos pela distância (simulada)." hint-size="100%,96px"></x-import>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;padding-bottom:24px"><sc-for list="{{ regions }}" as="r"><button type="button" class="{{ r.cls }}" aria-pressed="{{ r.on }}" onClick="{{ r.click }}">{{ r.label }}</button></sc-for></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><span style="font:var(--text-label);align-self:center">Serviço:</span><sc-for list="{{ services }}" as="s"><button type="button" class="{{ s.cls }}" aria-pressed="{{ s.on }}" onClick="{{ s.click }}">{{ s.label }}</button></sc-for></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start">
+    <div style="position:relative;aspect-ratio:4/3;background:repeating-linear-gradient(135deg,var(--gray-100) 0 14px,var(--gray-50) 14px 28px);border:1px solid var(--border-default);overflow:hidden">
+      <span style="position:absolute;top:12px;left:12px;font:500 12px/16px ui-monospace,Menlo,monospace;color:var(--text-secondary);background:var(--bg-canvas);padding:4px 8px">mapa do localizador · integração a definir</span>
+      <sc-for list="{{ pins }}" as="p"><button type="button" onClick="{{ p.click }}" aria-label="{{ p.name }}" class="{{ p.cls }}" style="position:absolute;left:{{ p.x }};top:{{ p.y }}"><span>{{ p.n }}</span></button></sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p style="margin:0;font:var(--text-label);color:var(--text-secondary)">{{ countText }}</p>
+      <sc-for list="{{ stores }}" as="s"><article id="{{ s.domId }}" class="{{ s.cls }}" style="display:flex;flex-direction:column;gap:8px">
+        <div class="c18-store__head"><h2 class="c18-store__name" style="margin:0">{{ s.n }}. {{ s.name }}</h2><span class="c18-store__dist">{{ s.dist }}</span></div>
+        <p class="c18-store__addr" style="margin:0">{{ s.address }} · {{ s.city }} · {{ s.region }}</p>
+        <p class="c18-store__hours" style="margin:0">{{ s.hours }}</p>
+        <p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Telefone {{ s.phone }} · WhatsApp {{ s.whatsapp }}</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ s.services }}" as="v"><x-import component-from-global-scope="C18.Badge" tone="outline" hint-size="80px,24px">{{ v }}</x-import></sc-for></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+          <x-import component-from-global-scope="C18.Button" size="sm" variant="{{ s.btnVariant }}" on-click="{{ s.choose }}" hint-size="160px,36px">{{ s.chooseLabel }}</x-import>
+          <x-import component-from-global-scope="C18.Button" size="sm" variant="tertiary" icon-start="phone" on-click="{{ s.whats }}" hint-size="120px,36px">WhatsApp</x-import>
+          <x-import component-from-global-scope="C18.Button" size="sm" variant="tertiary" icon-start="pin" on-click="{{ s.route }}" hint-size="140px,36px">Como chegar</x-import>
+        </div>
+      </article></sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { cep: '', cepErr: null, region: null, service: null, located: false, focus: null };
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, st = this.state;
+    const regions = [...new Set(D.stores.map(s => s.region))]; const services = ['Retirada', 'Reserva para provar', 'Entrega expressa', 'Trocas'];
+    let list = D.stores.filter(s => (!st.region || s.region === st.region) && (!st.service || s.services.includes(st.service)));
+    if (st.located) list = list.slice().sort((a, b) => a.distanceKm - b.distanceKm);
+    const pos = { s1: ['30%', '40%'], s2: ['52%', '30%'], s3: ['42%', '62%'], s4: ['18%', '72%'], s5: ['70%', '55%'] };
+    const chip = (on, label, click) => ({ label, on, cls: 'c18-chip' + (on ? ' is-selected' : ''), click });
+    const pref = S.checkout.storeId;
+    return {
+      cep: st.cep, setCep: v => this.setState({ cep: v }), cepErr: st.cepErr || undefined,
+      locate: { label: 'Buscar', onClick: () => { if (st.cep.replace(/\D/g, '').length < 8) return this.setState({ cepErr: 'Digite os 8 números do CEP' }); this.setState({ located: true, cepErr: null }); X.toast('Lojas ordenadas pela distância (simulada)', 'neutral'); } },
+      regions: [chip(!st.region, 'Todas as regiões', () => this.setState({ region: null })), ...regions.map(r => chip(st.region === r, r, () => this.setState({ region: r })))],
+      services: [chip(!st.service, 'Todos', () => this.setState({ service: null })), ...services.map(s => chip(st.service === s, s, () => this.setState({ service: st.service === s ? null : s })))],
+      countText: list.length + (list.length === 1 ? ' unidade' : ' unidades'),
+      pins: list.map((s, i) => ({ n: D.stores.indexOf(s) + 1, name: s.name, x: pos[s.id][0], y: pos[s.id][1], cls: 'c18-hotspot' + (st.focus === s.id ? ' is-active' : ''), click: () => { this.setState({ focus: s.id }); const el = document.getElementById('store-' + s.id); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 160, behavior: 'smooth' }); } })),
+      stores: list.map(s => ({ ...s, n: D.stores.indexOf(s) + 1, domId: 'store-' + s.id, dist: st.located ? s.distanceKm.toString().replace('.', ',') + ' km' : '', cls: 'c18-store' + (st.focus === s.id || pref === s.id ? ' is-selected' : ''),
+        btnVariant: pref === s.id ? 'primary' : 'secondary', chooseLabel: pref === s.id ? 'Minha loja de retirada' : 'Definir para retirada',
+        choose: () => { S.checkout.storeId = s.id; S.checkout.mode = 'pickup'; X.emit(); X.toast(s.name + ' definida para retirada no checkout', 'success'); },
+        whats: () => X.toast('Simulação: abriria o WhatsApp ' + s.whatsapp + ' (número fictício).', 'neutral'), route: () => X.toast('Simulação: abriria o app de mapas com o endereço.', 'neutral') })),
+    };
+  }
+}
+</script>
+</body>
+</html>

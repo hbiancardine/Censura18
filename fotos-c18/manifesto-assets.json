@@ -1,0 +1,4963 @@
+[
+ {
+  "id": "home.hero.desktop",
+  "categoria": "home",
+  "caminho": "fotos-c18/home/hero-desktop.jpg",
+  "descricao": "Dois modelos em tons claros à direita de um paredão de concreto. Ele usa boné preto e bermuda waffle, ela usa cropped, short cinza e bolsa transversal.",
+  "alt": "Dois modelos em tons claros à direita de um paredão de concreto. Ele usa boné preto e bermuda waffle, ela usa cropped, short cinza e bolsa transversal.",
+  "proporcao": "16:9",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Hero (desktop)"
+  ],
+  "relacionado": "hero",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 2400,
+  "altura_px": 1350
+ },
+ {
+  "id": "home.hero.mobile",
+  "categoria": "home",
+  "caminho": "fotos-c18/home/hero-mobile.jpg",
+  "descricao": "Casal de corpo inteiro em frente ao concreto. Ele toca a aba do boné e ela olha para ele, com espaço livre acima para o título.",
+  "alt": "Casal de corpo inteiro em frente ao concreto. Ele toca a aba do boné e ela olha para ele, com espaço livre acima para o título.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Hero (mobile)"
+  ],
+  "relacionado": "hero",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1600,
+  "altura_px": 2000
+ },
+ {
+  "id": "home.shop-the-look",
+  "categoria": "home",
+  "caminho": "fotos-c18/home/shop-the-look.jpg",
+  "descricao": "Homem de boné preto, camiseta e bermuda waffle off-white e tênis de lona preta, em pé diante de uma diagonal de luz.",
+  "alt": "Homem de boné preto, camiseta e bermuda waffle off-white e tênis de lona preta, em pé diante de uma diagonal de luz.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home, seção O look todo é seu"
+  ],
+  "relacionado": "l1",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "cat.Masculino",
+  "categoria": "categorias",
+  "caminho": "fotos-c18/categorias/masculino.jpg",
+  "descricao": "Homem de perfil com camiseta marinho e bermuda cáqui caminhando à luz do sol.",
+  "alt": "Homem de perfil com camiseta marinho e bermuda cáqui caminhando à luz do sol.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Categorias / Menu mobile"
+  ],
+  "relacionado": "masculino",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "cat.Feminino",
+  "categoria": "categorias",
+  "caminho": "fotos-c18/categorias/feminino.jpg",
+  "descricao": "Mulher de cropped claro e jeans wide leg azul-claro diante de uma parede de concreto.",
+  "alt": "Mulher de cropped claro e jeans wide leg azul-claro diante de uma parede de concreto.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Categorias"
+  ],
+  "relacionado": "feminino",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "cat.Calçados",
+  "categoria": "categorias",
+  "caminho": "fotos-c18/categorias/calcados.jpg",
+  "descricao": "Par de tênis baixos de lona escura sobre piso de concreto iluminado.",
+  "alt": "Par de tênis baixos de lona escura sobre piso de concreto iluminado.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Categorias"
+  ],
+  "relacionado": "calcados",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "cat.Acessórios",
+  "categoria": "categorias",
+  "caminho": "fotos-c18/categorias/acessorios.jpg",
+  "descricao": "Boné preto, bolsa transversal preta, meias brancas e óculos escuros dispostos sobre uma base mineral.",
+  "alt": "Boné preto, bolsa transversal preta, meias brancas e óculos escuros dispostos sobre uma base mineral.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Categorias"
+  ],
+  "relacionado": "acessorios",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "colecao.street-essentials",
+  "categoria": "colecoes",
+  "caminho": "fotos-c18/colecoes/street-essentials.jpg",
+  "descricao": "Mulher de camiseta clara, calça cargo preta e tênis cinza sob um viaduto.",
+  "alt": "Mulher de camiseta clara, calça cargo preta e tênis cinza sob um viaduto.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Coleções / Catálogo da coleção"
+  ],
+  "relacionado": "street",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "colecao.weekend",
+  "categoria": "colecoes",
+  "caminho": "fotos-c18/colecoes/weekend.jpg",
+  "descricao": "Dois jovens adultos conversam sentados em um degrau de concreto à luz da tarde.",
+  "alt": "Dois jovens adultos conversam sentados em um degrau de concreto à luz da tarde.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Coleções / Catálogo da coleção"
+  ],
+  "relacionado": "weekend",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "colecao.all-black",
+  "categoria": "colecoes",
+  "caminho": "fotos-c18/colecoes/all-black.jpg",
+  "descricao": "Homem sentado de polo preta e bermuda preta, com luz lateral sobre concreto escuro.",
+  "alt": "Homem sentado de polo preta e bermuda preta, com luz lateral sobre concreto escuro.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Coleções / Catálogo da coleção"
+  ],
+  "relacionado": "all",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "colecao.skate-culture",
+  "categoria": "colecoes",
+  "caminho": "fotos-c18/colecoes/skate-culture.jpg",
+  "descricao": "Skatista de camiseta clara e bermuda escura faz uma curva na pista de concreto.",
+  "alt": "Skatista de camiseta clara e bermuda escura faz uma curva na pista de concreto.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Coleções / Catálogo da coleção"
+  ],
+  "relacionado": "skate",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "colecao.verao-carioca",
+  "categoria": "colecoes",
+  "caminho": "fotos-c18/colecoes/verao-carioca.jpg",
+  "descricao": "Homem de regata branca, short cáqui e slides pretos caminha junto à mureta do calçadão.",
+  "alt": "Homem de regata branca, short cáqui e slides pretos caminha junto à mureta do calçadão.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Coleções / Catálogo da coleção"
+  ],
+  "relacionado": "verao",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "colecao.everyday",
+  "categoria": "colecoes",
+  "caminho": "fotos-c18/colecoes/everyday.jpg",
+  "descricao": "Mulher de camiseta branca e calça marinho passa por uma pequena loja de bairro.",
+  "alt": "Mulher de camiseta branca e calça marinho passa por uma pequena loja de bairro.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Coleções / Catálogo da coleção"
+  ],
+  "relacionado": "everyday",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "marca.C18",
+  "categoria": "marcas",
+  "caminho": "fotos-c18/marcas/c18.jpg",
+  "descricao": "Detalhe de tricô preto canelado e de tecido waffle marfim com cordão de algodão.",
+  "alt": "Detalhe de tricô preto canelado e de tecido waffle marfim com cordão de algodão.",
+  "proporcao": "1:1",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Marcas / Catálogo · Marcas"
+  ],
+  "relacionado": "c18",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1600,
+  "altura_px": 1600
+ },
+ {
+  "id": "marca.Nike",
+  "categoria": "marcas",
+  "caminho": "fotos-c18/marcas/nike.jpg",
+  "descricao": "Jogadora de regata vinho e tênis brancos sentada em quadra de bairro com uma bola de basquete ao lado.",
+  "alt": "Jogadora de regata vinho e tênis brancos sentada em quadra de bairro com uma bola de basquete ao lado.",
+  "proporcao": "1:1",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Marcas / Catálogo · Marcas"
+  ],
+  "relacionado": "nike",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1600,
+  "altura_px": 1600
+ },
+ {
+  "id": "marca.Vans",
+  "categoria": "marcas",
+  "caminho": "fotos-c18/marcas/vans.jpg",
+  "descricao": "Skate de madeira e rodas claras apoiado na borda de uma pista de concreto ao pôr do sol.",
+  "alt": "Skate de madeira e rodas claras apoiado na borda de uma pista de concreto ao pôr do sol.",
+  "proporcao": "1:1",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Marcas / Catálogo · Marcas"
+  ],
+  "relacionado": "vans",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1600,
+  "altura_px": 1600
+ },
+ {
+  "id": "marca.Hurley",
+  "categoria": "marcas",
+  "caminho": "fotos-c18/marcas/hurley.jpg",
+  "descricao": "Casal em trajes de praia junto à mureta e a uma prancha de surfe clara.",
+  "alt": "Casal em trajes de praia junto à mureta e a uma prancha de surfe clara.",
+  "proporcao": "1:1",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Marcas / Catálogo · Marcas"
+  ],
+  "relacionado": "hurley",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1600,
+  "altura_px": 1600
+ },
+ {
+  "id": "marca.Redley",
+  "categoria": "marcas",
+  "caminho": "fotos-c18/marcas/redley.jpg",
+  "descricao": "Dois jovens adultos junto à mureta de praia, com raquete e bola de frescobol.",
+  "alt": "Dois jovens adultos junto à mureta de praia, com raquete e bola de frescobol.",
+  "proporcao": "1:1",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Marcas / Catálogo · Marcas"
+  ],
+  "relacionado": "redley",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1600,
+  "altura_px": 1600
+ },
+ {
+  "id": "marca.Thug Nine",
+  "categoria": "marcas",
+  "caminho": "fotos-c18/marcas/thug-nine.jpg",
+  "descricao": "Microfone com cabo sobre banco de concreto, diante de um mural que recebe luz lateral.",
+  "alt": "Microfone com cabo sobre banco de concreto, diante de um mural que recebe luz lateral.",
+  "proporcao": "1:1",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Home · Marcas / Catálogo · Marcas"
+  ],
+  "relacionado": "thug",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1600,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l1.principal",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l1-calor-na-baixada-principal.jpg",
+  "descricao": "Retrato frontal de corpo inteiro com camiseta e bermuda waffle off-white, boné preto e tênis de lona escuros.",
+  "alt": "Retrato frontal de corpo inteiro com camiseta e bermuda waffle off-white, boné preto e tênis de lona escuros.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Cards de look / Home / Shop the Look / Detalhe do look (hotspots) / Looks salvos / Recomendações / Sacola (grupo do look) / Mega menu"
+  ],
+  "relacionado": "l1",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l1.detalhe",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l1-calor-na-baixada-detalhe.jpg",
+  "descricao": "Retrato próximo com camiseta off-white e boné preto.",
+  "alt": "Retrato próximo com camiseta off-white e boné preto.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l1",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l1.movimento",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l1-calor-na-baixada-movimento.jpg",
+  "descricao": "Modelo caminhando com camiseta e bermuda waffle off-white, boné preto e tênis de lona escuros.",
+  "alt": "Modelo caminhando com camiseta e bermuda waffle off-white, boné preto e tênis de lona escuros.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l1",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l2.principal",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l2-street-essentials-principal.jpg",
+  "descricao": "Retrato frontal de corpo inteiro com camiseta off-white, cargo preta, tênis cinza e boné preto.",
+  "alt": "Retrato frontal de corpo inteiro com camiseta off-white, cargo preta, tênis cinza e boné preto.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Cards de look / Home / Shop the Look / Detalhe do look (hotspots) / Looks salvos / Recomendações / Sacola (grupo do look) / Mega menu"
+  ],
+  "relacionado": "l2",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l2.detalhe",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l2-street-essentials-detalhe.jpg",
+  "descricao": "Retrato próximo com camiseta clara com assinatura pequena e boné preto.",
+  "alt": "Retrato próximo com camiseta clara com assinatura pequena e boné preto.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l2",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l2.movimento",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l2-street-essentials-movimento.jpg",
+  "descricao": "Modelo caminhando com camiseta off-white, cargo preta, tênis cinza e boné preto.",
+  "alt": "Modelo caminhando com camiseta off-white, cargo preta, tênis cinza e boné preto.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l2",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l3.principal",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l3-all-black-principal.jpg",
+  "descricao": "Retrato frontal de corpo inteiro com polo canelada, bermuda de moletom, meias e tênis pretos.",
+  "alt": "Retrato frontal de corpo inteiro com polo canelada, bermuda de moletom, meias e tênis pretos.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Cards de look / Home / Shop the Look / Detalhe do look (hotspots) / Looks salvos / Recomendações / Sacola (grupo do look) / Mega menu"
+  ],
+  "relacionado": "l3",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l3.detalhe",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l3-all-black-detalhe.jpg",
+  "descricao": "Retrato próximo com polo preta de tricô com gola aberta.",
+  "alt": "Retrato próximo com polo preta de tricô com gola aberta.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l3",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l3.movimento",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l3-all-black-movimento.jpg",
+  "descricao": "Modelo caminhando com polo canelada, bermuda de moletom, meias e tênis pretos.",
+  "alt": "Modelo caminhando com polo canelada, bermuda de moletom, meias e tênis pretos.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l3",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l4.principal",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l4-sessao-de-skate-principal.jpg",
+  "descricao": "Retrato frontal de corpo inteiro com camiseta preta, bermuda cáqui, boné e tênis escuros.",
+  "alt": "Retrato frontal de corpo inteiro com camiseta preta, bermuda cáqui, boné e tênis escuros.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Cards de look / Home / Shop the Look / Detalhe do look (hotspots) / Looks salvos / Recomendações / Sacola (grupo do look) / Mega menu"
+  ],
+  "relacionado": "l4",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l4.detalhe",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l4-sessao-de-skate-detalhe.jpg",
+  "descricao": "Retrato próximo com camiseta e boné pretos na pista.",
+  "alt": "Retrato próximo com camiseta e boné pretos na pista.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l4",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l4.movimento",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l4-sessao-de-skate-movimento.jpg",
+  "descricao": "Modelo caminhando com camiseta preta, bermuda cáqui, boné e tênis escuros.",
+  "alt": "Modelo caminhando com camiseta preta, bermuda cáqui, boné e tênis escuros.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l4",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l5.principal",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l5-praia-de-domingo-principal.jpg",
+  "descricao": "Retrato frontal de corpo inteiro com regata branca, short cáqui, slides pretos e óculos de armação escura.",
+  "alt": "Retrato frontal de corpo inteiro com regata branca, short cáqui, slides pretos e óculos de armação escura.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Cards de look / Home / Shop the Look / Detalhe do look (hotspots) / Looks salvos / Recomendações / Sacola (grupo do look) / Mega menu"
+  ],
+  "relacionado": "l5",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l5.detalhe",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l5-praia-de-domingo-detalhe.jpg",
+  "descricao": "Retrato próximo com regata branca e óculos de armação escura.",
+  "alt": "Retrato próximo com regata branca e óculos de armação escura.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l5",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l5.movimento",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l5-praia-de-domingo-movimento.jpg",
+  "descricao": "Modelo caminhando com regata branca, short cáqui, slides pretos e óculos de armação escura.",
+  "alt": "Modelo caminhando com regata branca, short cáqui, slides pretos e óculos de armação escura.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l5",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l6.principal",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l6-college-verde-principal.jpg",
+  "descricao": "Retrato frontal de corpo inteiro com camiseta verde de lettering amarelo, jeans reto e tênis de lona escura.",
+  "alt": "Retrato frontal de corpo inteiro com camiseta verde de lettering amarelo, jeans reto e tênis de lona escura.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Cards de look / Home / Shop the Look / Detalhe do look (hotspots) / Looks salvos / Recomendações / Sacola (grupo do look) / Mega menu"
+  ],
+  "relacionado": "l6",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l6.detalhe",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l6-college-verde-detalhe.jpg",
+  "descricao": "Retrato próximo com camiseta verde com lettering universitário amarelo.",
+  "alt": "Retrato próximo com camiseta verde com lettering universitário amarelo.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l6",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l6.movimento",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l6-college-verde-movimento.jpg",
+  "descricao": "Modelo caminhando com camiseta verde de lettering amarelo, jeans reto e tênis de lona escura.",
+  "alt": "Modelo caminhando com camiseta verde de lettering amarelo, jeans reto e tênis de lona escura.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l6",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l7.principal",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l7-everyday-marinho-principal.jpg",
+  "descricao": "Retrato frontal de corpo inteiro com camiseta marinho, bermuda cáqui, meias brancas e tênis brancos.",
+  "alt": "Retrato frontal de corpo inteiro com camiseta marinho, bermuda cáqui, meias brancas e tênis brancos.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Cards de look / Home / Shop the Look / Detalhe do look (hotspots) / Looks salvos / Recomendações / Sacola (grupo do look) / Mega menu"
+  ],
+  "relacionado": "l7",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l7.detalhe",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l7-everyday-marinho-detalhe.jpg",
+  "descricao": "Retrato próximo com camiseta marinho lisa e cós da bermuda cáqui.",
+  "alt": "Retrato próximo com camiseta marinho lisa e cós da bermuda cáqui.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l7",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l7.movimento",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l7-everyday-marinho-movimento.jpg",
+  "descricao": "Modelo caminhando com camiseta marinho, bermuda cáqui, meias brancas e tênis brancos.",
+  "alt": "Modelo caminhando com camiseta marinho, bermuda cáqui, meias brancas e tênis brancos.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l7",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l8.principal",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l8-leve-e-solto-principal.jpg",
+  "descricao": "Retrato frontal de corpo inteiro com cropped marfim, short de moletinho cinza, tênis brancos e bolsa transversal preta.",
+  "alt": "Retrato frontal de corpo inteiro com cropped marfim, short de moletinho cinza, tênis brancos e bolsa transversal preta.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Cards de look / Home / Shop the Look / Detalhe do look (hotspots) / Looks salvos / Recomendações / Sacola (grupo do look) / Mega menu"
+  ],
+  "relacionado": "l8",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l8.detalhe",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l8-leve-e-solto-detalhe.jpg",
+  "descricao": "Retrato próximo com cropped marfim canelado, bolsa transversal e cintura do short cinza.",
+  "alt": "Retrato próximo com cropped marfim canelado, bolsa transversal e cintura do short cinza.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l8",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l8.movimento",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l8-leve-e-solto-movimento.jpg",
+  "descricao": "Modelo caminhando com cropped marfim, short de moletinho cinza, tênis brancos e bolsa transversal preta.",
+  "alt": "Modelo caminhando com cropped marfim, short de moletinho cinza, tênis brancos e bolsa transversal preta.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l8",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l9.principal",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l9-urbana-wide-principal.jpg",
+  "descricao": "Retrato frontal de corpo inteiro com camiseta e calça wide leg pretas, tênis escuros e bolsa transversal preta.",
+  "alt": "Retrato frontal de corpo inteiro com camiseta e calça wide leg pretas, tênis escuros e bolsa transversal preta.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Cards de look / Home / Shop the Look / Detalhe do look (hotspots) / Looks salvos / Recomendações / Sacola (grupo do look) / Mega menu"
+  ],
+  "relacionado": "l9",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l9.detalhe",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l9-urbana-wide-detalhe.jpg",
+  "descricao": "Retrato próximo com camiseta preta, tranças compridas e alça da bolsa preta.",
+  "alt": "Retrato próximo com camiseta preta, tranças compridas e alça da bolsa preta.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l9",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l9.movimento",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l9-urbana-wide-movimento.jpg",
+  "descricao": "Modelo caminhando com camiseta e calça wide leg pretas, tênis escuros e bolsa transversal preta.",
+  "alt": "Modelo caminhando com camiseta e calça wide leg pretas, tênis escuros e bolsa transversal preta.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l9",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l10.principal",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l10-surf-session-principal.jpg",
+  "descricao": "Retrato frontal de corpo inteiro com camiseta branca, bermuda preta com lateral cáqui, boné preto e chinelos de dedo.",
+  "alt": "Retrato frontal de corpo inteiro com camiseta branca, bermuda preta com lateral cáqui, boné preto e chinelos de dedo.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Cards de look / Home / Shop the Look / Detalhe do look (hotspots) / Looks salvos / Recomendações / Sacola (grupo do look) / Mega menu"
+  ],
+  "relacionado": "l10",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l10.detalhe",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l10-surf-session-detalhe.jpg",
+  "descricao": "Retrato próximo com camiseta branca de surf e boné preto junto à orla.",
+  "alt": "Retrato próximo com camiseta branca de surf e boné preto junto à orla.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l10",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "look.l10.movimento",
+  "categoria": "looks",
+  "caminho": "fotos-c18/looks/l10-surf-session-movimento.jpg",
+  "descricao": "Modelo caminhando com camiseta branca, bermuda preta com lateral cáqui, boné preto e chinelos de dedo.",
+  "alt": "Modelo caminhando com camiseta branca, bermuda preta com lateral cáqui, boné preto e chinelos de dedo.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status": "Instalado (HD)",
+  "aplicacoes": [
+   "Galeria do detalhe do look"
+  ],
+  "relacionado": "l10",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600
+ },
+ {
+  "id": "produto.p1.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-c18-ondalha.jpg",
+  "descricao": "C18 / Camiseta C18 Ondalha",
+  "alt": "Camiseta C18 Ondalha",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p2.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-thugnine-camiseta.jpg",
+  "descricao": "Thug Nine / Camiseta Thug Nine Logo",
+  "alt": "Camiseta Thug Nine Logo",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p3.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-nike-camiseta.jpg",
+  "descricao": "Nike / Camiseta Nike College",
+  "alt": "Camiseta Nike College",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p4.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-c18-waffle.jpg",
+  "descricao": "C18 / Bermuda C18 Waffle",
+  "alt": "Bermuda C18 Waffle",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p5.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-c18-pes-ponto.jpg",
+  "descricao": "C18 / Short C18 PES Ponto",
+  "alt": "Short C18 PES Ponto",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p6.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-hurley-bermuda.jpg",
+  "descricao": "Hurley / Bermuda Hurley Beachside",
+  "alt": "Bermuda Hurley Beachside",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p7.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-vans-wayvee.jpg",
+  "descricao": "Vans / Tênis Vans Wayvee 2",
+  "alt": "Tênis Vans Wayvee 2",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p8.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-vans-crosspath.jpg",
+  "descricao": "Vans / Tênis Vans MTE Crosspath",
+  "alt": "Tênis Vans MTE Crosspath",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p9.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-redley-originals.jpg",
+  "descricao": "Redley / Tênis Redley Originals",
+  "alt": "Tênis Redley Originals",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p10.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-c18-jeans.jpg",
+  "descricao": "C18 / Calça Jeans C18 Reta",
+  "alt": "Calça Jeans C18 Reta",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p11.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-c18-minimal.jpg",
+  "descricao": "C18 / Camiseta C18 Minimal",
+  "alt": "Camiseta C18 Minimal",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p12.frente",
+  "categoria": "produto",
+  "caminho": "ds/assets/Produto/produto-c18-polo-tricot.jpg",
+  "descricao": "C18 / Polo Tricot Canelada C18",
+  "alt": "Polo Tricot Canelada C18",
+  "proporcao": "3:4",
+  "origem": "Design System (recorte da campanha oficial)",
+  "status": "Implementado (DS)",
+  "aplicacoes": [
+   "ProductCard",
+   "Página do produto",
+   "Sacola",
+   "Checkout",
+   "Pedido",
+   "Looks"
+  ]
+ },
+ {
+  "id": "produto.p13.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p13-frente.jpg",
+  "descricao": "Vista frontal conceitual de Camiseta C18 Básica Preta, cor preto",
+  "alt": "Camiseta C18 Básica Preta na cor preto",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status": "Instalado (conceitual · vista frontal)",
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "relacionado": "p13",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Preto"
+ },
+ {
+  "id": "produto.p14.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p14-frente.jpg",
+  "descricao": "Vista frontal conceitual de Camiseta C18 Oversized Concreto, cor cinza",
+  "alt": "Camiseta C18 Oversized Concreto na cor cinza",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status": "Instalado (conceitual · vista frontal)",
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "relacionado": "p14",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Cinza"
+ },
+ {
+  "id": "produto.p15.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p15-frente.jpg",
+  "descricao": "Still frontal de Regata C18 Praia, cor branco",
+  "alt": "Still frontal de Regata C18 Praia, cor branco",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "cava aberta visível Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p15",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p16.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p16-frente.jpg",
+  "descricao": "Still frontal de Camiseta Hurley Everyday, cor branco",
+  "alt": "Still frontal de Camiseta Hurley Everyday, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p16",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p17.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p17-frente.jpg",
+  "descricao": "Still frontal de Camiseta Vans Classic, cor preto",
+  "alt": "Still frontal de Camiseta Vans Classic, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p17",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p18.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p18-frente.jpg",
+  "descricao": "Still frontal de Camiseta Nike Essential, cor preto",
+  "alt": "Still frontal de Camiseta Nike Essential, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p18",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p19.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p19-frente.jpg",
+  "descricao": "Vista frontal conceitual de Camiseta Thug Nine King, cor preto",
+  "alt": "Camiseta Thug Nine King na cor preto",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status": "Instalado (conceitual · vista frontal)",
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "relacionado": "p19",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Preto"
+ },
+ {
+  "id": "produto.p20.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p20-frente.jpg",
+  "descricao": "Still frontal de Polo C18 Piquet, cor branco",
+  "alt": "Still frontal de Polo C18 Piquet, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p20",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p21.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p21-frente.jpg",
+  "descricao": "Still frontal de Bermuda C18 Moletom, cor cinza",
+  "alt": "Still frontal de Bermuda C18 Moletom, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p21",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p22.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p22-frente.jpg",
+  "descricao": "Still frontal de Bermuda C18 Sarja, cor cáqui",
+  "alt": "Still frontal de Bermuda C18 Sarja, cor cáqui",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "bolsos e passantes no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p22",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p23.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p23-frente.jpg",
+  "descricao": "Still frontal de Boardshort Hurley Phantom, cor marinho",
+  "alt": "Still frontal de Boardshort Hurley Phantom, cor marinho",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "estampa completa visível na frente Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p23",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p24.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p24-frente.jpg",
+  "descricao": "Still frontal de Bermuda Vans Range, cor preto",
+  "alt": "Still frontal de Bermuda Vans Range, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p24",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p25.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p25-frente.jpg",
+  "descricao": "Vista frontal conceitual de Calça C18 Cargo, cor preto",
+  "alt": "Calça C18 Cargo na cor preto",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status": "Instalado (conceitual · vista frontal)",
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "relacionado": "p25",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Preto"
+ },
+ {
+  "id": "produto.p26.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p26-frente.jpg",
+  "descricao": "Still frontal de Calça C18 Jogger Moletom, cor cinza",
+  "alt": "Still frontal de Calça C18 Jogger Moletom, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p26",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p27.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p27-frente.jpg",
+  "descricao": "Still frontal de Calça Vans Authentic Chino, cor preto",
+  "alt": "Still frontal de Calça Vans Authentic Chino, cor preto",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "cós e bolso no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p27",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p28.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p28-frente.jpg",
+  "descricao": "Still frontal de Tênis Nike Court Vision, cor branco",
+  "alt": "Still frontal de Tênis Nike Court Vision, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p28",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p29.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p29-frente.jpg",
+  "descricao": "Vista frontal conceitual de Tênis Vans Old Skool, cor preto",
+  "alt": "Tênis Vans Old Skool na cor preto",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status": "Instalado (conceitual · vista frontal)",
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "relacionado": "p29",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Preto"
+ },
+ {
+  "id": "produto.p30.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p30-frente.jpg",
+  "descricao": "Still frontal de Tênis Redley Originals Branco, cor branco",
+  "alt": "Still frontal de Tênis Redley Originals Branco, cor branco",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "friso vermelho visível Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p30",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p31.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p31-frente.jpg",
+  "descricao": "Still frontal de Tênis Redley Cano Alto, cor preto",
+  "alt": "Still frontal de Tênis Redley Cano Alto, cor preto",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "ilhoses e lingueta no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p31",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p32.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p32-frente.jpg",
+  "descricao": "Vista frontal conceitual de Chinelo C18 Slide, cor preto",
+  "alt": "Chinelo C18 Slide na cor preto",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status": "Instalado (conceitual · vista frontal)",
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "relacionado": "p32",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Preto"
+ },
+ {
+  "id": "produto.p33.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p33-frente.jpg",
+  "descricao": "Still frontal de Chinelo Hurley One & Only, cor preto",
+  "alt": "Still frontal de Chinelo Hurley One & Only, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p33",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p34.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p34-frente.jpg",
+  "descricao": "Still frontal de Chinelo Nike Victori One, cor preto",
+  "alt": "Still frontal de Chinelo Nike Victori One, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p34",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p35.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p35-frente.jpg",
+  "descricao": "Still frontal de Boné C18 Dad Hat, cor preto",
+  "alt": "Still frontal de Boné C18 Dad Hat, cor preto",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "fecho traseiro na foto de costas Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p35",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p36.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p36-frente.jpg",
+  "descricao": "Still frontal de Boné Vans Drop V, cor preto",
+  "alt": "Still frontal de Boné Vans Drop V, cor preto",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "aba curva Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p36",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p37.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p37-frente.jpg",
+  "descricao": "Still frontal de Boné Hurley Icon Trucker, cor preto",
+  "alt": "Still frontal de Boné Hurley Icon Trucker, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p37",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p38.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p38-frente.jpg",
+  "descricao": "Still frontal de Boné Nike Club, cor preto",
+  "alt": "Still frontal de Boné Nike Club, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p38",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p39.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p39-frente.jpg",
+  "descricao": "Vista frontal conceitual de Meia C18 Cano Médio (kit 3), cor branco",
+  "alt": "Meia C18 Cano Médio (kit 3) na cor branco",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status": "Instalado (conceitual · vista frontal)",
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "relacionado": "p39",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Branco"
+ },
+ {
+  "id": "produto.p40.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p40-frente.jpg",
+  "descricao": "Still frontal de Mochila Vans Old Skool, cor preto",
+  "alt": "Still frontal de Mochila Vans Old Skool, cor preto",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "alças e compartimentos nas costas/detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p40",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p41.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p41-frente.jpg",
+  "descricao": "Vista frontal conceitual de Shoulder Bag C18, cor preto",
+  "alt": "Shoulder Bag C18 na cor preto",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status": "Instalado (conceitual · vista frontal)",
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "relacionado": "p41",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Preto"
+ },
+ {
+  "id": "produto.p42.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p42-frente.jpg",
+  "descricao": "Still frontal de Óculos C18 Retrô, cor preto",
+  "alt": "Still frontal de Óculos C18 Retrô, cor preto",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "lente e haste no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p42",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p43.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p43-frente.jpg",
+  "descricao": "Still frontal de Camiseta C18 Baby Look Essencial, cor branco",
+  "alt": "Still frontal de Camiseta C18 Baby Look Essencial, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p43",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p44.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p44-frente.jpg",
+  "descricao": "Vista frontal conceitual de Cropped C18 Canelado, cor off-white",
+  "alt": "Cropped C18 Canelado na cor off-white",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status": "Instalado (conceitual · vista frontal)",
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "relacionado": "p44",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Off-white"
+ },
+ {
+  "id": "produto.p45.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p45-frente.jpg",
+  "descricao": "Still frontal de Short C18 Moletinho Feminino, cor cinza",
+  "alt": "Still frontal de Short C18 Moletinho Feminino, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "cordão da cintura no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p45",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p46.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p46-frente.jpg",
+  "descricao": "Still frontal de Camiseta Vans Feminina Flying V, cor preto",
+  "alt": "Still frontal de Camiseta Vans Feminina Flying V, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "relacionado": "p46",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p47.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p47-frente.jpg",
+  "descricao": "Still frontal de Top Hurley Surf Feminino, cor preto",
+  "alt": "Still frontal de Top Hurley Surf Feminino, cor preto",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "costas e alças importantes Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p47",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p48.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p48-frente.jpg",
+  "descricao": "Still frontal de Calça C18 Wide Leg Feminina, cor preto",
+  "alt": "Still frontal de Calça C18 Wide Leg Feminina, cor preto",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "perna inteira até o pé na foto do modelo Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p48",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p49.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p49-frente.jpg",
+  "descricao": "Still frontal de Tênis Nike Court Feminino, cor branco",
+  "alt": "Still frontal de Tênis Nike Court Feminino, cor branco",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "versão rosa com o mesmo ângulo Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p49",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produto.p50.frente",
+  "categoria": "produtos",
+  "caminho": "fotos-c18/produtos/p50-frente.jpg",
+  "descricao": "Still frontal de Moletom C18 Cropped Feminino, cor cinza",
+  "alt": "Still frontal de Moletom C18 Cropped Feminino, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Card, PDP, sacola, checkout, pedido e lista de peças",
+  "status": "Aguardando arquivo aprovado",
+  "aplicacoes": [
+   "barra curta e capuz/gola no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "relacionado": "p50",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null
+ },
+ {
+  "id": "produtos/p1-costas.jpg",
+  "caminho": "fotos-c18/produtos/p1-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p1",
+  "descricao": "Still posterior de Camiseta C18 Ondalha, cor off-white",
+  "alt": "Still posterior de Camiseta C18 Ondalha, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p1-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p1-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p1",
+  "descricao": "Detalhe de acabamento de Camiseta C18 Ondalha, cor off-white",
+  "alt": "Detalhe de acabamento de Camiseta C18 Ondalha, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p1-frente-areia.jpg",
+  "caminho": "fotos-c18/produtos/p1-frente-areia.jpg",
+  "categoria": "produtos",
+  "relacionado": "p1",
+  "descricao": "Still frontal da variante de Camiseta C18 Ondalha, cor areia",
+  "alt": "Still frontal da variante de Camiseta C18 Ondalha, cor areia",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p1-frente-off-white.jpg",
+  "caminho": "fotos-c18/produtos/p1-frente-off-white.jpg",
+  "categoria": "produtos",
+  "relacionado": "p1",
+  "descricao": "Still frontal da variante de Camiseta C18 Ondalha, cor off-white",
+  "alt": "Still frontal da variante de Camiseta C18 Ondalha, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p1-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p1-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p1",
+  "descricao": "Still frontal da variante de Camiseta C18 Ondalha, cor preto",
+  "alt": "Still frontal da variante de Camiseta C18 Ondalha, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p1-frente.jpg",
+  "caminho": "fotos-c18/produtos/p1-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p1",
+  "descricao": "Vista frontal conceitual de Camiseta C18 Ondalha, cor off-white",
+  "alt": "Camiseta C18 Ondalha na cor off-white",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "status": "Instalado (conceitual · vista frontal)",
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Off-white"
+ },
+ {
+  "id": "produtos/p2-costas.jpg",
+  "caminho": "fotos-c18/produtos/p2-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p2",
+  "descricao": "Still posterior de Camiseta Thug Nine Logo, cor off-white",
+  "alt": "Still posterior de Camiseta Thug Nine Logo, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p2-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p2-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p2",
+  "descricao": "Detalhe de acabamento de Camiseta Thug Nine Logo, cor off-white",
+  "alt": "Detalhe de acabamento de Camiseta Thug Nine Logo, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p2-frente.jpg",
+  "caminho": "fotos-c18/produtos/p2-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p2",
+  "descricao": "Vista frontal conceitual de Camiseta Thug Nine Logo, cor off-white",
+  "alt": "Camiseta Thug Nine Logo na cor off-white",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "status": "Instalado (conceitual · vista frontal)",
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Off-white"
+ },
+ {
+  "id": "produtos/p3-costas.jpg",
+  "caminho": "fotos-c18/produtos/p3-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p3",
+  "descricao": "Still posterior de Camiseta Nike College, cor verde",
+  "alt": "Still posterior de Camiseta Nike College, cor verde",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p3-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p3-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p3",
+  "descricao": "Detalhe de acabamento de Camiseta Nike College, cor verde",
+  "alt": "Detalhe de acabamento de Camiseta Nike College, cor verde",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p3-frente.jpg",
+  "caminho": "fotos-c18/produtos/p3-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p3",
+  "descricao": "Vista frontal conceitual de Camiseta Nike College, cor verde",
+  "alt": "Camiseta Nike College na cor verde",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "status": "Instalado (conceitual · vista frontal)",
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Verde"
+ },
+ {
+  "id": "produtos/p4-costas.jpg",
+  "caminho": "fotos-c18/produtos/p4-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p4",
+  "descricao": "Still posterior de Bermuda C18 Waffle, cor off-white",
+  "alt": "Still posterior de Bermuda C18 Waffle, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p4-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p4-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p4",
+  "descricao": "Detalhe de acabamento de Bermuda C18 Waffle, cor off-white",
+  "alt": "Detalhe de acabamento de Bermuda C18 Waffle, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p4-frente-off-white.jpg",
+  "caminho": "fotos-c18/produtos/p4-frente-off-white.jpg",
+  "categoria": "produtos",
+  "relacionado": "p4",
+  "descricao": "Still frontal da variante de Bermuda C18 Waffle, cor off-white",
+  "alt": "Still frontal da variante de Bermuda C18 Waffle, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p4-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p4-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p4",
+  "descricao": "Still frontal da variante de Bermuda C18 Waffle, cor preto",
+  "alt": "Still frontal da variante de Bermuda C18 Waffle, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p4-frente.jpg",
+  "caminho": "fotos-c18/produtos/p4-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p4",
+  "descricao": "Vista frontal conceitual de Bermuda C18 Waffle, cor off-white",
+  "alt": "Bermuda C18 Waffle na cor off-white",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "status": "Instalado (conceitual · vista frontal)",
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Off-white"
+ },
+ {
+  "id": "produtos/p5-costas.jpg",
+  "caminho": "fotos-c18/produtos/p5-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p5",
+  "descricao": "Still posterior de Short C18 PES Ponto, cor cáqui",
+  "alt": "Still posterior de Short C18 PES Ponto, cor cáqui",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p5-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p5-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p5",
+  "descricao": "Detalhe de acabamento de Short C18 PES Ponto, cor cáqui",
+  "alt": "Detalhe de acabamento de Short C18 PES Ponto, cor cáqui",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p5-frente-caqui.jpg",
+  "caminho": "fotos-c18/produtos/p5-frente-caqui.jpg",
+  "categoria": "produtos",
+  "relacionado": "p5",
+  "descricao": "Still frontal da variante de Short C18 PES Ponto, cor caqui",
+  "alt": "Still frontal da variante de Short C18 PES Ponto, cor caqui",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p5-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p5-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p5",
+  "descricao": "Still frontal da variante de Short C18 PES Ponto, cor preto",
+  "alt": "Still frontal da variante de Short C18 PES Ponto, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p5-frente.jpg",
+  "caminho": "fotos-c18/produtos/p5-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p5",
+  "descricao": "Vista frontal conceitual de Short C18 PES Ponto, cor cáqui",
+  "alt": "Short C18 PES Ponto na cor cáqui",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "status": "Instalado (conceitual · vista frontal)",
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Cáqui"
+ },
+ {
+  "id": "produtos/p6-costas.jpg",
+  "caminho": "fotos-c18/produtos/p6-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p6",
+  "descricao": "Still posterior de Bermuda Hurley Beachside, cor preto",
+  "alt": "Still posterior de Bermuda Hurley Beachside, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p6-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p6-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p6",
+  "descricao": "Detalhe de acabamento de Bermuda Hurley Beachside, cor preto",
+  "alt": "Detalhe de acabamento de Bermuda Hurley Beachside, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p6-frente.jpg",
+  "caminho": "fotos-c18/produtos/p6-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p6",
+  "descricao": "Still frontal de Bermuda Hurley Beachside, cor preto",
+  "alt": "Still frontal de Bermuda Hurley Beachside, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p7-costas.jpg",
+  "caminho": "fotos-c18/produtos/p7-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p7",
+  "descricao": "Still posterior de Tênis Vans Wayvee 2, cor preto",
+  "alt": "Still posterior de Tênis Vans Wayvee 2, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p7-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p7-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p7",
+  "descricao": "Detalhe de acabamento de Tênis Vans Wayvee 2, cor preto",
+  "alt": "Detalhe de acabamento de Tênis Vans Wayvee 2, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p7-frente.jpg",
+  "caminho": "fotos-c18/produtos/p7-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p7",
+  "descricao": "Vista frontal conceitual de Tênis Vans Wayvee 2, cor preto",
+  "alt": "Tênis Vans Wayvee 2 na cor preto",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "status": "Instalado (conceitual · vista frontal)",
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Preto"
+ },
+ {
+  "id": "produtos/p8-costas.jpg",
+  "caminho": "fotos-c18/produtos/p8-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p8",
+  "descricao": "Still posterior de Tênis Vans MTE Crosspath, cor cinza",
+  "alt": "Still posterior de Tênis Vans MTE Crosspath, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p8-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p8-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p8",
+  "descricao": "Detalhe de acabamento de Tênis Vans MTE Crosspath, cor cinza",
+  "alt": "Detalhe de acabamento de Tênis Vans MTE Crosspath, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p8-frente.jpg",
+  "caminho": "fotos-c18/produtos/p8-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p8",
+  "descricao": "Still frontal de Tênis Vans MTE Crosspath, cor cinza",
+  "alt": "Still frontal de Tênis Vans MTE Crosspath, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p9-costas.jpg",
+  "caminho": "fotos-c18/produtos/p9-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p9",
+  "descricao": "Still posterior de Tênis Redley Originals, cor preto",
+  "alt": "Still posterior de Tênis Redley Originals, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p9-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p9-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p9",
+  "descricao": "Detalhe de acabamento de Tênis Redley Originals, cor preto",
+  "alt": "Detalhe de acabamento de Tênis Redley Originals, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p9-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p9-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p9",
+  "descricao": "Still frontal da variante de Tênis Redley Originals, cor branco",
+  "alt": "Still frontal da variante de Tênis Redley Originals, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p9-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p9-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p9",
+  "descricao": "Still frontal da variante de Tênis Redley Originals, cor preto",
+  "alt": "Still frontal da variante de Tênis Redley Originals, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p9-frente.jpg",
+  "caminho": "fotos-c18/produtos/p9-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p9",
+  "descricao": "Vista frontal conceitual de Tênis Redley Originals, cor preto",
+  "alt": "Tênis Redley Originals na cor preto",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "status": "Instalado (conceitual · vista frontal)",
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Preto"
+ },
+ {
+  "id": "produtos/p10-costas.jpg",
+  "caminho": "fotos-c18/produtos/p10-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p10",
+  "descricao": "Still posterior de Calça Jeans C18 Reta, cor azul jeans",
+  "alt": "Still posterior de Calça Jeans C18 Reta, cor azul jeans",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p10-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p10-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p10",
+  "descricao": "Detalhe de acabamento de Calça Jeans C18 Reta, cor azul jeans",
+  "alt": "Detalhe de acabamento de Calça Jeans C18 Reta, cor azul jeans",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p10-frente.jpg",
+  "caminho": "fotos-c18/produtos/p10-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p10",
+  "descricao": "Still frontal de Calça Jeans C18 Reta, cor azul jeans",
+  "alt": "Still frontal de Calça Jeans C18 Reta, cor azul jeans",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Card, PDP, sacola, checkout, pedido e lista de peças"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p11-costas.jpg",
+  "caminho": "fotos-c18/produtos/p11-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p11",
+  "descricao": "Still posterior de Camiseta C18 Minimal, cor marinho",
+  "alt": "Still posterior de Camiseta C18 Minimal, cor marinho",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p11-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p11-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p11",
+  "descricao": "Detalhe de acabamento de Camiseta C18 Minimal, cor marinho",
+  "alt": "Detalhe de acabamento de Camiseta C18 Minimal, cor marinho",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p11-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p11-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p11",
+  "descricao": "Still frontal da variante de Camiseta C18 Minimal, cor branco",
+  "alt": "Still frontal da variante de Camiseta C18 Minimal, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p11-frente-marinho.jpg",
+  "caminho": "fotos-c18/produtos/p11-frente-marinho.jpg",
+  "categoria": "produtos",
+  "relacionado": "p11",
+  "descricao": "Still frontal da variante de Camiseta C18 Minimal, cor marinho",
+  "alt": "Still frontal da variante de Camiseta C18 Minimal, cor marinho",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p11-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p11-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p11",
+  "descricao": "Still frontal da variante de Camiseta C18 Minimal, cor preto",
+  "alt": "Still frontal da variante de Camiseta C18 Minimal, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p11-frente.jpg",
+  "caminho": "fotos-c18/produtos/p11-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p11",
+  "descricao": "Vista frontal conceitual de Camiseta C18 Minimal, cor marinho",
+  "alt": "Camiseta C18 Minimal na cor marinho",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "status": "Instalado (conceitual · vista frontal)",
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Marinho"
+ },
+ {
+  "id": "produtos/p12-costas.jpg",
+  "caminho": "fotos-c18/produtos/p12-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p12",
+  "descricao": "Still posterior de Polo Tricot Canelada C18, cor preto",
+  "alt": "Still posterior de Polo Tricot Canelada C18, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p12-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p12-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p12",
+  "descricao": "Detalhe de acabamento de Polo Tricot Canelada C18, cor preto",
+  "alt": "Detalhe de acabamento de Polo Tricot Canelada C18, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p12-frente.jpg",
+  "caminho": "fotos-c18/produtos/p12-frente.jpg",
+  "categoria": "produtos",
+  "relacionado": "p12",
+  "descricao": "Vista frontal conceitual de Polo Tricot Canelada C18, cor preto",
+  "alt": "Polo Tricot Canelada C18 na cor preto",
+  "proporcao": "3:4",
+  "origem": "Imagem conceitual gerada por IA (lote vitrines-18)",
+  "status_comercial": "Uso conceitual autorizado no protótipo. Foto oficial de catálogo ainda pendente.",
+  "largura_px": 1200,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Card (Home, listagem, busca), PDP (1ª foto), sacola, checkout, pedido"
+  ],
+  "status": "Instalado (conceitual · vista frontal)",
+  "tipo_uso": "conceitual-frente-autorizada",
+  "cor_fotografada": "Preto"
+ },
+ {
+  "id": "produtos/p13-costas.jpg",
+  "caminho": "fotos-c18/produtos/p13-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p13",
+  "descricao": "Still posterior de Camiseta C18 Básica Preta, cor preto",
+  "alt": "Still posterior de Camiseta C18 Básica Preta, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p13-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p13-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p13",
+  "descricao": "Detalhe de acabamento de Camiseta C18 Básica Preta, cor preto",
+  "alt": "Detalhe de acabamento de Camiseta C18 Básica Preta, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p14-costas.jpg",
+  "caminho": "fotos-c18/produtos/p14-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p14",
+  "descricao": "Still posterior de Camiseta C18 Oversized Concreto, cor cinza",
+  "alt": "Still posterior de Camiseta C18 Oversized Concreto, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "caimento solto deve aparecer Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p14-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p14-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p14",
+  "descricao": "Detalhe de acabamento de Camiseta C18 Oversized Concreto, cor cinza",
+  "alt": "Detalhe de acabamento de Camiseta C18 Oversized Concreto, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "caimento solto deve aparecer Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p14-frente-cinza.jpg",
+  "caminho": "fotos-c18/produtos/p14-frente-cinza.jpg",
+  "categoria": "produtos",
+  "relacionado": "p14",
+  "descricao": "Still frontal da variante de Camiseta C18 Oversized Concreto, cor cinza",
+  "alt": "Still frontal da variante de Camiseta C18 Oversized Concreto, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "caimento solto deve aparecer Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p14-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p14-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p14",
+  "descricao": "Still frontal da variante de Camiseta C18 Oversized Concreto, cor preto",
+  "alt": "Still frontal da variante de Camiseta C18 Oversized Concreto, cor preto",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "caimento solto deve aparecer Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p15-costas.jpg",
+  "caminho": "fotos-c18/produtos/p15-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p15",
+  "descricao": "Still posterior de Regata C18 Praia, cor branco",
+  "alt": "Still posterior de Regata C18 Praia, cor branco",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cava aberta visível Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p15-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p15-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p15",
+  "descricao": "Detalhe de acabamento de Regata C18 Praia, cor branco",
+  "alt": "Detalhe de acabamento de Regata C18 Praia, cor branco",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cava aberta visível Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p15-frente-areia.jpg",
+  "caminho": "fotos-c18/produtos/p15-frente-areia.jpg",
+  "categoria": "produtos",
+  "relacionado": "p15",
+  "descricao": "Still frontal da variante de Regata C18 Praia, cor areia",
+  "alt": "Still frontal da variante de Regata C18 Praia, cor areia",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cava aberta visível Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p15-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p15-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p15",
+  "descricao": "Still frontal da variante de Regata C18 Praia, cor branco",
+  "alt": "Still frontal da variante de Regata C18 Praia, cor branco",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cava aberta visível Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p16-costas.jpg",
+  "caminho": "fotos-c18/produtos/p16-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p16",
+  "descricao": "Still posterior de Camiseta Hurley Everyday, cor branco",
+  "alt": "Still posterior de Camiseta Hurley Everyday, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p16-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p16-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p16",
+  "descricao": "Detalhe de acabamento de Camiseta Hurley Everyday, cor branco",
+  "alt": "Detalhe de acabamento de Camiseta Hurley Everyday, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p16-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p16-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p16",
+  "descricao": "Still frontal da variante de Camiseta Hurley Everyday, cor branco",
+  "alt": "Still frontal da variante de Camiseta Hurley Everyday, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p16-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p16-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p16",
+  "descricao": "Still frontal da variante de Camiseta Hurley Everyday, cor preto",
+  "alt": "Still frontal da variante de Camiseta Hurley Everyday, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p17-costas.jpg",
+  "caminho": "fotos-c18/produtos/p17-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p17",
+  "descricao": "Still posterior de Camiseta Vans Classic, cor preto",
+  "alt": "Still posterior de Camiseta Vans Classic, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p17-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p17-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p17",
+  "descricao": "Detalhe de acabamento de Camiseta Vans Classic, cor preto",
+  "alt": "Detalhe de acabamento de Camiseta Vans Classic, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p17-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p17-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p17",
+  "descricao": "Still frontal da variante de Camiseta Vans Classic, cor branco",
+  "alt": "Still frontal da variante de Camiseta Vans Classic, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p17-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p17-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p17",
+  "descricao": "Still frontal da variante de Camiseta Vans Classic, cor preto",
+  "alt": "Still frontal da variante de Camiseta Vans Classic, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p18-costas.jpg",
+  "caminho": "fotos-c18/produtos/p18-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p18",
+  "descricao": "Still posterior de Camiseta Nike Essential, cor preto",
+  "alt": "Still posterior de Camiseta Nike Essential, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p18-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p18-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p18",
+  "descricao": "Detalhe de acabamento de Camiseta Nike Essential, cor preto",
+  "alt": "Detalhe de acabamento de Camiseta Nike Essential, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p18-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p18-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p18",
+  "descricao": "Still frontal da variante de Camiseta Nike Essential, cor branco",
+  "alt": "Still frontal da variante de Camiseta Nike Essential, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p18-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p18-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p18",
+  "descricao": "Still frontal da variante de Camiseta Nike Essential, cor preto",
+  "alt": "Still frontal da variante de Camiseta Nike Essential, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p19-costas.jpg",
+  "caminho": "fotos-c18/produtos/p19-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p19",
+  "descricao": "Still posterior de Camiseta Thug Nine King, cor preto",
+  "alt": "Still posterior de Camiseta Thug Nine King, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "costas se houver estampa Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p19-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p19-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p19",
+  "descricao": "Detalhe de acabamento de Camiseta Thug Nine King, cor preto",
+  "alt": "Detalhe de acabamento de Camiseta Thug Nine King, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "costas se houver estampa Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p20-costas.jpg",
+  "caminho": "fotos-c18/produtos/p20-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p20",
+  "descricao": "Still posterior de Polo C18 Piquet, cor branco",
+  "alt": "Still posterior de Polo C18 Piquet, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p20-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p20-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p20",
+  "descricao": "Detalhe de acabamento de Polo C18 Piquet, cor branco",
+  "alt": "Detalhe de acabamento de Polo C18 Piquet, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p20-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p20-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p20",
+  "descricao": "Still frontal da variante de Polo C18 Piquet, cor branco",
+  "alt": "Still frontal da variante de Polo C18 Piquet, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p20-frente-marinho.jpg",
+  "caminho": "fotos-c18/produtos/p20-frente-marinho.jpg",
+  "categoria": "produtos",
+  "relacionado": "p20",
+  "descricao": "Still frontal da variante de Polo C18 Piquet, cor marinho",
+  "alt": "Still frontal da variante de Polo C18 Piquet, cor marinho",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p21-costas.jpg",
+  "caminho": "fotos-c18/produtos/p21-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p21",
+  "descricao": "Still posterior de Bermuda C18 Moletom, cor cinza",
+  "alt": "Still posterior de Bermuda C18 Moletom, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p21-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p21-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p21",
+  "descricao": "Detalhe de acabamento de Bermuda C18 Moletom, cor cinza",
+  "alt": "Detalhe de acabamento de Bermuda C18 Moletom, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p21-frente-cinza.jpg",
+  "caminho": "fotos-c18/produtos/p21-frente-cinza.jpg",
+  "categoria": "produtos",
+  "relacionado": "p21",
+  "descricao": "Still frontal da variante de Bermuda C18 Moletom, cor cinza",
+  "alt": "Still frontal da variante de Bermuda C18 Moletom, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p21-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p21-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p21",
+  "descricao": "Still frontal da variante de Bermuda C18 Moletom, cor preto",
+  "alt": "Still frontal da variante de Bermuda C18 Moletom, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p22-costas.jpg",
+  "caminho": "fotos-c18/produtos/p22-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p22",
+  "descricao": "Still posterior de Bermuda C18 Sarja, cor cáqui",
+  "alt": "Still posterior de Bermuda C18 Sarja, cor cáqui",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "bolsos e passantes no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p22-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p22-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p22",
+  "descricao": "Detalhe de acabamento de Bermuda C18 Sarja, cor cáqui",
+  "alt": "Detalhe de acabamento de Bermuda C18 Sarja, cor cáqui",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "bolsos e passantes no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p22-frente-caqui.jpg",
+  "caminho": "fotos-c18/produtos/p22-frente-caqui.jpg",
+  "categoria": "produtos",
+  "relacionado": "p22",
+  "descricao": "Still frontal da variante de Bermuda C18 Sarja, cor caqui",
+  "alt": "Still frontal da variante de Bermuda C18 Sarja, cor caqui",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "bolsos e passantes no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p22-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p22-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p22",
+  "descricao": "Still frontal da variante de Bermuda C18 Sarja, cor preto",
+  "alt": "Still frontal da variante de Bermuda C18 Sarja, cor preto",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "bolsos e passantes no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p23-costas.jpg",
+  "caminho": "fotos-c18/produtos/p23-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p23",
+  "descricao": "Still posterior de Boardshort Hurley Phantom, cor marinho",
+  "alt": "Still posterior de Boardshort Hurley Phantom, cor marinho",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "estampa completa visível na frente Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p23-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p23-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p23",
+  "descricao": "Detalhe de acabamento de Boardshort Hurley Phantom, cor marinho",
+  "alt": "Detalhe de acabamento de Boardshort Hurley Phantom, cor marinho",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "estampa completa visível na frente Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p24-costas.jpg",
+  "caminho": "fotos-c18/produtos/p24-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p24",
+  "descricao": "Still posterior de Bermuda Vans Range, cor preto",
+  "alt": "Still posterior de Bermuda Vans Range, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p24-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p24-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p24",
+  "descricao": "Detalhe de acabamento de Bermuda Vans Range, cor preto",
+  "alt": "Detalhe de acabamento de Bermuda Vans Range, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p24-frente-caqui.jpg",
+  "caminho": "fotos-c18/produtos/p24-frente-caqui.jpg",
+  "categoria": "produtos",
+  "relacionado": "p24",
+  "descricao": "Still frontal da variante de Bermuda Vans Range, cor caqui",
+  "alt": "Still frontal da variante de Bermuda Vans Range, cor caqui",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p24-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p24-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p24",
+  "descricao": "Still frontal da variante de Bermuda Vans Range, cor preto",
+  "alt": "Still frontal da variante de Bermuda Vans Range, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p25-costas.jpg",
+  "caminho": "fotos-c18/produtos/p25-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p25",
+  "descricao": "Still posterior de Calça C18 Cargo, cor preto",
+  "alt": "Still posterior de Calça C18 Cargo, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p25-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p25-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p25",
+  "descricao": "Detalhe de acabamento de Calça C18 Cargo, cor preto",
+  "alt": "Detalhe de acabamento de Calça C18 Cargo, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p25-frente-caqui.jpg",
+  "caminho": "fotos-c18/produtos/p25-frente-caqui.jpg",
+  "categoria": "produtos",
+  "relacionado": "p25",
+  "descricao": "Still frontal da variante de Calça C18 Cargo, cor caqui",
+  "alt": "Still frontal da variante de Calça C18 Cargo, cor caqui",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p25-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p25-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p25",
+  "descricao": "Still frontal da variante de Calça C18 Cargo, cor preto",
+  "alt": "Still frontal da variante de Calça C18 Cargo, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p26-costas.jpg",
+  "caminho": "fotos-c18/produtos/p26-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p26",
+  "descricao": "Still posterior de Calça C18 Jogger Moletom, cor cinza",
+  "alt": "Still posterior de Calça C18 Jogger Moletom, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p26-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p26-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p26",
+  "descricao": "Detalhe de acabamento de Calça C18 Jogger Moletom, cor cinza",
+  "alt": "Detalhe de acabamento de Calça C18 Jogger Moletom, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p26-frente-cinza.jpg",
+  "caminho": "fotos-c18/produtos/p26-frente-cinza.jpg",
+  "categoria": "produtos",
+  "relacionado": "p26",
+  "descricao": "Still frontal da variante de Calça C18 Jogger Moletom, cor cinza",
+  "alt": "Still frontal da variante de Calça C18 Jogger Moletom, cor cinza",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p26-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p26-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p26",
+  "descricao": "Still frontal da variante de Calça C18 Jogger Moletom, cor preto",
+  "alt": "Still frontal da variante de Calça C18 Jogger Moletom, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p27-costas.jpg",
+  "caminho": "fotos-c18/produtos/p27-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p27",
+  "descricao": "Still posterior de Calça Vans Authentic Chino, cor preto",
+  "alt": "Still posterior de Calça Vans Authentic Chino, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cós e bolso no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p27-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p27-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p27",
+  "descricao": "Detalhe de acabamento de Calça Vans Authentic Chino, cor preto",
+  "alt": "Detalhe de acabamento de Calça Vans Authentic Chino, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cós e bolso no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p28-costas.jpg",
+  "caminho": "fotos-c18/produtos/p28-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p28",
+  "descricao": "Still posterior de Tênis Nike Court Vision, cor branco",
+  "alt": "Still posterior de Tênis Nike Court Vision, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p28-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p28-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p28",
+  "descricao": "Detalhe de acabamento de Tênis Nike Court Vision, cor branco",
+  "alt": "Detalhe de acabamento de Tênis Nike Court Vision, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p29-costas.jpg",
+  "caminho": "fotos-c18/produtos/p29-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p29",
+  "descricao": "Still posterior de Tênis Vans Old Skool, cor preto",
+  "alt": "Still posterior de Tênis Vans Old Skool, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p29-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p29-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p29",
+  "descricao": "Detalhe de acabamento de Tênis Vans Old Skool, cor preto",
+  "alt": "Detalhe de acabamento de Tênis Vans Old Skool, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p30-costas.jpg",
+  "caminho": "fotos-c18/produtos/p30-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p30",
+  "descricao": "Still posterior de Tênis Redley Originals Branco, cor branco",
+  "alt": "Still posterior de Tênis Redley Originals Branco, cor branco",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "friso vermelho visível Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p30-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p30-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p30",
+  "descricao": "Detalhe de acabamento de Tênis Redley Originals Branco, cor branco",
+  "alt": "Detalhe de acabamento de Tênis Redley Originals Branco, cor branco",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "friso vermelho visível Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p31-costas.jpg",
+  "caminho": "fotos-c18/produtos/p31-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p31",
+  "descricao": "Still posterior de Tênis Redley Cano Alto, cor preto",
+  "alt": "Still posterior de Tênis Redley Cano Alto, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "ilhoses e lingueta no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p31-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p31-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p31",
+  "descricao": "Detalhe de acabamento de Tênis Redley Cano Alto, cor preto",
+  "alt": "Detalhe de acabamento de Tênis Redley Cano Alto, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "ilhoses e lingueta no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p32-costas.jpg",
+  "caminho": "fotos-c18/produtos/p32-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p32",
+  "descricao": "Still posterior de Chinelo C18 Slide, cor preto",
+  "alt": "Still posterior de Chinelo C18 Slide, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p32-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p32-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p32",
+  "descricao": "Detalhe de acabamento de Chinelo C18 Slide, cor preto",
+  "alt": "Detalhe de acabamento de Chinelo C18 Slide, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p32-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p32-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p32",
+  "descricao": "Still frontal da variante de Chinelo C18 Slide, cor branco",
+  "alt": "Still frontal da variante de Chinelo C18 Slide, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p32-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p32-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p32",
+  "descricao": "Still frontal da variante de Chinelo C18 Slide, cor preto",
+  "alt": "Still frontal da variante de Chinelo C18 Slide, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p33-costas.jpg",
+  "caminho": "fotos-c18/produtos/p33-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p33",
+  "descricao": "Still posterior de Chinelo Hurley One & Only, cor preto",
+  "alt": "Still posterior de Chinelo Hurley One & Only, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p33-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p33-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p33",
+  "descricao": "Detalhe de acabamento de Chinelo Hurley One & Only, cor preto",
+  "alt": "Detalhe de acabamento de Chinelo Hurley One & Only, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p34-costas.jpg",
+  "caminho": "fotos-c18/produtos/p34-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p34",
+  "descricao": "Still posterior de Chinelo Nike Victori One, cor preto",
+  "alt": "Still posterior de Chinelo Nike Victori One, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p34-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p34-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p34",
+  "descricao": "Detalhe de acabamento de Chinelo Nike Victori One, cor preto",
+  "alt": "Detalhe de acabamento de Chinelo Nike Victori One, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p35-costas.jpg",
+  "caminho": "fotos-c18/produtos/p35-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p35",
+  "descricao": "Still posterior de Boné C18 Dad Hat, cor preto",
+  "alt": "Still posterior de Boné C18 Dad Hat, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "fecho traseiro na foto de costas Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p35-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p35-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p35",
+  "descricao": "Detalhe de acabamento de Boné C18 Dad Hat, cor preto",
+  "alt": "Detalhe de acabamento de Boné C18 Dad Hat, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "fecho traseiro na foto de costas Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p35-frente-off-white.jpg",
+  "caminho": "fotos-c18/produtos/p35-frente-off-white.jpg",
+  "categoria": "produtos",
+  "relacionado": "p35",
+  "descricao": "Still frontal da variante de Boné C18 Dad Hat, cor off-white",
+  "alt": "Still frontal da variante de Boné C18 Dad Hat, cor off-white",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "fecho traseiro na foto de costas Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p35-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p35-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p35",
+  "descricao": "Still frontal da variante de Boné C18 Dad Hat, cor preto",
+  "alt": "Still frontal da variante de Boné C18 Dad Hat, cor preto",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "fecho traseiro na foto de costas Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p36-costas.jpg",
+  "caminho": "fotos-c18/produtos/p36-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p36",
+  "descricao": "Still posterior de Boné Vans Drop V, cor preto",
+  "alt": "Still posterior de Boné Vans Drop V, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "aba curva Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p36-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p36-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p36",
+  "descricao": "Detalhe de acabamento de Boné Vans Drop V, cor preto",
+  "alt": "Detalhe de acabamento de Boné Vans Drop V, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "aba curva Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p37-costas.jpg",
+  "caminho": "fotos-c18/produtos/p37-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p37",
+  "descricao": "Still posterior de Boné Hurley Icon Trucker, cor preto",
+  "alt": "Still posterior de Boné Hurley Icon Trucker, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p37-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p37-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p37",
+  "descricao": "Detalhe de acabamento de Boné Hurley Icon Trucker, cor preto",
+  "alt": "Detalhe de acabamento de Boné Hurley Icon Trucker, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p37-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p37-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p37",
+  "descricao": "Still frontal da variante de Boné Hurley Icon Trucker, cor branco",
+  "alt": "Still frontal da variante de Boné Hurley Icon Trucker, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p37-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p37-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p37",
+  "descricao": "Still frontal da variante de Boné Hurley Icon Trucker, cor preto",
+  "alt": "Still frontal da variante de Boné Hurley Icon Trucker, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p38-costas.jpg",
+  "caminho": "fotos-c18/produtos/p38-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p38",
+  "descricao": "Still posterior de Boné Nike Club, cor preto",
+  "alt": "Still posterior de Boné Nike Club, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p38-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p38-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p38",
+  "descricao": "Detalhe de acabamento de Boné Nike Club, cor preto",
+  "alt": "Detalhe de acabamento de Boné Nike Club, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p39-costas.jpg",
+  "caminho": "fotos-c18/produtos/p39-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p39",
+  "descricao": "Still posterior de Meia C18 Cano Médio (kit 3), cor branco",
+  "alt": "Still posterior de Meia C18 Cano Médio (kit 3), cor branco",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cano médio Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p39-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p39-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p39",
+  "descricao": "Detalhe de acabamento de Meia C18 Cano Médio (kit 3), cor branco",
+  "alt": "Detalhe de acabamento de Meia C18 Cano Médio (kit 3), cor branco",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cano médio Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p39-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p39-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p39",
+  "descricao": "Still frontal da variante de Meia C18 Cano Médio (kit 3), cor branco",
+  "alt": "Still frontal da variante de Meia C18 Cano Médio (kit 3), cor branco",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cano médio Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p39-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p39-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p39",
+  "descricao": "Still frontal da variante de Meia C18 Cano Médio (kit 3), cor preto",
+  "alt": "Still frontal da variante de Meia C18 Cano Médio (kit 3), cor preto",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cano médio Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p40-costas.jpg",
+  "caminho": "fotos-c18/produtos/p40-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p40",
+  "descricao": "Still posterior de Mochila Vans Old Skool, cor preto",
+  "alt": "Still posterior de Mochila Vans Old Skool, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "alças e compartimentos nas costas/detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p40-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p40-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p40",
+  "descricao": "Detalhe de acabamento de Mochila Vans Old Skool, cor preto",
+  "alt": "Detalhe de acabamento de Mochila Vans Old Skool, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "alças e compartimentos nas costas/detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p41-costas.jpg",
+  "caminho": "fotos-c18/produtos/p41-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p41",
+  "descricao": "Still posterior de Shoulder Bag C18, cor preto",
+  "alt": "Still posterior de Shoulder Bag C18, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p41-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p41-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p41",
+  "descricao": "Detalhe de acabamento de Shoulder Bag C18, cor preto",
+  "alt": "Detalhe de acabamento de Shoulder Bag C18, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p42-costas.jpg",
+  "caminho": "fotos-c18/produtos/p42-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p42",
+  "descricao": "Still posterior de Óculos C18 Retrô, cor preto",
+  "alt": "Still posterior de Óculos C18 Retrô, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "lente e haste no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p42-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p42-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p42",
+  "descricao": "Detalhe de acabamento de Óculos C18 Retrô, cor preto",
+  "alt": "Detalhe de acabamento de Óculos C18 Retrô, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "lente e haste no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p43-costas.jpg",
+  "caminho": "fotos-c18/produtos/p43-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p43",
+  "descricao": "Still posterior de Camiseta C18 Baby Look Essencial, cor branco",
+  "alt": "Still posterior de Camiseta C18 Baby Look Essencial, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p43-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p43-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p43",
+  "descricao": "Detalhe de acabamento de Camiseta C18 Baby Look Essencial, cor branco",
+  "alt": "Detalhe de acabamento de Camiseta C18 Baby Look Essencial, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p43-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p43-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p43",
+  "descricao": "Still frontal da variante de Camiseta C18 Baby Look Essencial, cor branco",
+  "alt": "Still frontal da variante de Camiseta C18 Baby Look Essencial, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p43-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p43-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p43",
+  "descricao": "Still frontal da variante de Camiseta C18 Baby Look Essencial, cor preto",
+  "alt": "Still frontal da variante de Camiseta C18 Baby Look Essencial, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p43-frente-rosa.jpg",
+  "caminho": "fotos-c18/produtos/p43-frente-rosa.jpg",
+  "categoria": "produtos",
+  "relacionado": "p43",
+  "descricao": "Still frontal da variante de Camiseta C18 Baby Look Essencial, cor rosa",
+  "alt": "Still frontal da variante de Camiseta C18 Baby Look Essencial, cor rosa",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p44-costas.jpg",
+  "caminho": "fotos-c18/produtos/p44-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p44",
+  "descricao": "Still posterior de Cropped C18 Canelado, cor off-white",
+  "alt": "Still posterior de Cropped C18 Canelado, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p44-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p44-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p44",
+  "descricao": "Detalhe de acabamento de Cropped C18 Canelado, cor off-white",
+  "alt": "Detalhe de acabamento de Cropped C18 Canelado, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p44-frente-off-white.jpg",
+  "caminho": "fotos-c18/produtos/p44-frente-off-white.jpg",
+  "categoria": "produtos",
+  "relacionado": "p44",
+  "descricao": "Still frontal da variante de Cropped C18 Canelado, cor off-white",
+  "alt": "Still frontal da variante de Cropped C18 Canelado, cor off-white",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p44-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p44-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p44",
+  "descricao": "Still frontal da variante de Cropped C18 Canelado, cor preto",
+  "alt": "Still frontal da variante de Cropped C18 Canelado, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p45-costas.jpg",
+  "caminho": "fotos-c18/produtos/p45-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p45",
+  "descricao": "Still posterior de Short C18 Moletinho Feminino, cor cinza",
+  "alt": "Still posterior de Short C18 Moletinho Feminino, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cordão da cintura no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p45-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p45-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p45",
+  "descricao": "Detalhe de acabamento de Short C18 Moletinho Feminino, cor cinza",
+  "alt": "Detalhe de acabamento de Short C18 Moletinho Feminino, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cordão da cintura no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p45-frente-cinza.jpg",
+  "caminho": "fotos-c18/produtos/p45-frente-cinza.jpg",
+  "categoria": "produtos",
+  "relacionado": "p45",
+  "descricao": "Still frontal da variante de Short C18 Moletinho Feminino, cor cinza",
+  "alt": "Still frontal da variante de Short C18 Moletinho Feminino, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cordão da cintura no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p45-frente-rosa.jpg",
+  "caminho": "fotos-c18/produtos/p45-frente-rosa.jpg",
+  "categoria": "produtos",
+  "relacionado": "p45",
+  "descricao": "Still frontal da variante de Short C18 Moletinho Feminino, cor rosa",
+  "alt": "Still frontal da variante de Short C18 Moletinho Feminino, cor rosa",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "cordão da cintura no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p46-costas.jpg",
+  "caminho": "fotos-c18/produtos/p46-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p46",
+  "descricao": "Still posterior de Camiseta Vans Feminina Flying V, cor preto",
+  "alt": "Still posterior de Camiseta Vans Feminina Flying V, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p46-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p46-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p46",
+  "descricao": "Detalhe de acabamento de Camiseta Vans Feminina Flying V, cor preto",
+  "alt": "Detalhe de acabamento de Camiseta Vans Feminina Flying V, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Galeria da PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p46-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p46-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p46",
+  "descricao": "Still frontal da variante de Camiseta Vans Feminina Flying V, cor branco",
+  "alt": "Still frontal da variante de Camiseta Vans Feminina Flying V, cor branco",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p46-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p46-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p46",
+  "descricao": "Still frontal da variante de Camiseta Vans Feminina Flying V, cor preto",
+  "alt": "Still frontal da variante de Camiseta Vans Feminina Flying V, cor preto",
+  "proporcao": "3:4",
+  "origem": "Fotografia real de produto",
+  "status_comercial": "Pendente de original oficial, correspondência e licença",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Troca de cor em card e PDP"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p47-costas.jpg",
+  "caminho": "fotos-c18/produtos/p47-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p47",
+  "descricao": "Still posterior de Top Hurley Surf Feminino, cor preto",
+  "alt": "Still posterior de Top Hurley Surf Feminino, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "costas e alças importantes Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p47-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p47-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p47",
+  "descricao": "Detalhe de acabamento de Top Hurley Surf Feminino, cor preto",
+  "alt": "Detalhe de acabamento de Top Hurley Surf Feminino, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "costas e alças importantes Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p48-costas.jpg",
+  "caminho": "fotos-c18/produtos/p48-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p48",
+  "descricao": "Still posterior de Calça C18 Wide Leg Feminina, cor preto",
+  "alt": "Still posterior de Calça C18 Wide Leg Feminina, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "perna inteira até o pé na foto do modelo Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p48-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p48-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p48",
+  "descricao": "Detalhe de acabamento de Calça C18 Wide Leg Feminina, cor preto",
+  "alt": "Detalhe de acabamento de Calça C18 Wide Leg Feminina, cor preto",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "perna inteira até o pé na foto do modelo Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p48-frente-azul-jeans.jpg",
+  "caminho": "fotos-c18/produtos/p48-frente-azul-jeans.jpg",
+  "categoria": "produtos",
+  "relacionado": "p48",
+  "descricao": "Still frontal da variante de Calça C18 Wide Leg Feminina, cor azul jeans",
+  "alt": "Still frontal da variante de Calça C18 Wide Leg Feminina, cor azul jeans",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "perna inteira até o pé na foto do modelo Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p48-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p48-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p48",
+  "descricao": "Still frontal da variante de Calça C18 Wide Leg Feminina, cor preto",
+  "alt": "Still frontal da variante de Calça C18 Wide Leg Feminina, cor preto",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "perna inteira até o pé na foto do modelo Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p49-costas.jpg",
+  "caminho": "fotos-c18/produtos/p49-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p49",
+  "descricao": "Still posterior de Tênis Nike Court Feminino, cor branco",
+  "alt": "Still posterior de Tênis Nike Court Feminino, cor branco",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "versão rosa com o mesmo ângulo Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p49-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p49-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p49",
+  "descricao": "Detalhe de acabamento de Tênis Nike Court Feminino, cor branco",
+  "alt": "Detalhe de acabamento de Tênis Nike Court Feminino, cor branco",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "versão rosa com o mesmo ângulo Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p49-frente-branco.jpg",
+  "caminho": "fotos-c18/produtos/p49-frente-branco.jpg",
+  "categoria": "produtos",
+  "relacionado": "p49",
+  "descricao": "Still frontal da variante de Tênis Nike Court Feminino, cor branco",
+  "alt": "Still frontal da variante de Tênis Nike Court Feminino, cor branco",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "versão rosa com o mesmo ângulo Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p49-frente-rosa.jpg",
+  "caminho": "fotos-c18/produtos/p49-frente-rosa.jpg",
+  "categoria": "produtos",
+  "relacionado": "p49",
+  "descricao": "Still frontal da variante de Tênis Nike Court Feminino, cor rosa",
+  "alt": "Still frontal da variante de Tênis Nike Court Feminino, cor rosa",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "versão rosa com o mesmo ângulo Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p50-costas.jpg",
+  "caminho": "fotos-c18/produtos/p50-costas.jpg",
+  "categoria": "produtos",
+  "relacionado": "p50",
+  "descricao": "Still posterior de Moletom C18 Cropped Feminino, cor cinza",
+  "alt": "Still posterior de Moletom C18 Cropped Feminino, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "barra curta e capuz/gola no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p50-detalhe.jpg",
+  "caminho": "fotos-c18/produtos/p50-detalhe.jpg",
+  "categoria": "produtos",
+  "relacionado": "p50",
+  "descricao": "Detalhe de acabamento de Moletom C18 Cropped Feminino, cor cinza",
+  "alt": "Detalhe de acabamento de Moletom C18 Cropped Feminino, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Galeria da PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "barra curta e capuz/gola no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p50-frente-cinza.jpg",
+  "caminho": "fotos-c18/produtos/p50-frente-cinza.jpg",
+  "categoria": "produtos",
+  "relacionado": "p50",
+  "descricao": "Still frontal da variante de Moletom C18 Cropped Feminino, cor cinza",
+  "alt": "Still frontal da variante de Moletom C18 Cropped Feminino, cor cinza",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "barra curta e capuz/gola no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "produtos/p50-frente-preto.jpg",
+  "caminho": "fotos-c18/produtos/p50-frente-preto.jpg",
+  "categoria": "produtos",
+  "relacionado": "p50",
+  "descricao": "Still frontal da variante de Moletom C18 Cropped Feminino, cor preto",
+  "alt": "Still frontal da variante de Moletom C18 Cropped Feminino, cor preto",
+  "proporcao": "pendente",
+  "origem": "Troca de cor em card e PDP",
+  "status_comercial": "Licença das fotografias para este e-commerce não documentada.",
+  "largura_px": 2133,
+  "altura_px": null,
+  "aplicacoes": [
+   "barra curta e capuz/gola no detalhe Still em fundo cinza-claro neutro, luz suave e cor fiel. Para peça inteira, escala consistente entre itens da mesma categoria.\""
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "community/c1.jpg",
+  "caminho": "fotos-c18/community/c1.jpg",
+  "categoria": "community",
+  "relacionado": "c1 / l2",
+  "descricao": "Personagem do look Street Essentials cumprimenta outro homem em uma calçada, de cargo preta e tênis cinza.",
+  "alt": "Personagem do look Street Essentials cumprimenta outro homem em uma calçada, de cargo preta e tênis cinza.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Community, card e artigo"
+  ],
+  "status": "Instalado (HD)"
+ },
+ {
+  "id": "community/c2.jpg",
+  "caminho": "fotos-c18/community/c2.jpg",
+  "categoria": "community",
+  "relacionado": "c2 / l4",
+  "descricao": "Personagem do look Sessão de Skate sentado na borda da pista com a mão sobre o skate.",
+  "alt": "Personagem do look Sessão de Skate sentado na borda da pista com a mão sobre o skate.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Community, card e artigo"
+  ],
+  "status": "Instalado (HD)"
+ },
+ {
+  "id": "community/c3.jpg",
+  "caminho": "fotos-c18/community/c3.jpg",
+  "categoria": "community",
+  "relacionado": "c3 / l1",
+  "descricao": "Modelo veste conjunto off-white e boné preto em uma calçada ensolarada.",
+  "alt": "Modelo veste conjunto off-white e boné preto em uma calçada ensolarada.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Community, card e artigo"
+  ],
+  "status": "Instalado (HD)"
+ },
+ {
+  "id": "community/c4.jpg",
+  "caminho": "fotos-c18/community/c4.jpg",
+  "categoria": "community",
+  "relacionado": "c4 / l8",
+  "descricao": "Mulher atravessa uma praça de cropped marfim, short cinza e bolsa transversal preta.",
+  "alt": "Mulher atravessa uma praça de cropped marfim, short cinza e bolsa transversal preta.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Community, card e artigo"
+  ],
+  "status": "Instalado (HD)"
+ },
+ {
+  "id": "community/c5.jpg",
+  "caminho": "fotos-c18/community/c5.jpg",
+  "categoria": "community",
+  "relacionado": "c5 / l4",
+  "descricao": "Três adultos conversam com um skate no chão de uma praça de concreto.",
+  "alt": "Três adultos conversam com um skate no chão de uma praça de concreto.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Community, card e artigo"
+  ],
+  "status": "Instalado (HD)"
+ },
+ {
+  "id": "community/c6.jpg",
+  "caminho": "fotos-c18/community/c6.jpg",
+  "categoria": "community",
+  "relacionado": "c6 / l5",
+  "descricao": "Homem de regata branca, short cáqui e slides passa diante de um quiosque.",
+  "alt": "Homem de regata branca, short cáqui e slides passa diante de um quiosque.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Community, card e artigo"
+  ],
+  "status": "Instalado (HD)"
+ },
+ {
+  "id": "lojas/s1-fachada.jpg",
+  "caminho": "fotos-c18/lojas/s1-fachada.jpg",
+  "categoria": "lojas",
+  "relacionado": "s1",
+  "descricao": "Fachada com placa da unidade a identificar",
+  "alt": "Fachada com placa da unidade a identificar",
+  "proporcao": "16:9",
+  "origem": "Fotografia documental de unidade",
+  "status_comercial": "Aguardando unidade real e autorização",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Lojas e detalhe de unidade"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "lojas/s1-interior.jpg",
+  "caminho": "fotos-c18/lojas/s1-interior.jpg",
+  "categoria": "lojas",
+  "relacionado": "s1",
+  "descricao": "Interior com vitrine ou araras da unidade a identificar",
+  "alt": "Interior com vitrine ou araras da unidade a identificar",
+  "proporcao": "16:9",
+  "origem": "Fotografia documental de unidade",
+  "status_comercial": "Aguardando unidade real e autorização",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Lojas e detalhe de unidade"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "lojas/s2-fachada.jpg",
+  "caminho": "fotos-c18/lojas/s2-fachada.jpg",
+  "categoria": "lojas",
+  "relacionado": "s2",
+  "descricao": "Fachada com placa da unidade a identificar",
+  "alt": "Fachada com placa da unidade a identificar",
+  "proporcao": "16:9",
+  "origem": "Fotografia documental de unidade",
+  "status_comercial": "Aguardando unidade real e autorização",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Lojas e detalhe de unidade"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "lojas/s2-interior.jpg",
+  "caminho": "fotos-c18/lojas/s2-interior.jpg",
+  "categoria": "lojas",
+  "relacionado": "s2",
+  "descricao": "Interior com vitrine ou araras da unidade a identificar",
+  "alt": "Interior com vitrine ou araras da unidade a identificar",
+  "proporcao": "16:9",
+  "origem": "Fotografia documental de unidade",
+  "status_comercial": "Aguardando unidade real e autorização",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Lojas e detalhe de unidade"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "lojas/s3-fachada.jpg",
+  "caminho": "fotos-c18/lojas/s3-fachada.jpg",
+  "categoria": "lojas",
+  "relacionado": "s3",
+  "descricao": "Fachada com placa da unidade a identificar",
+  "alt": "Fachada com placa da unidade a identificar",
+  "proporcao": "16:9",
+  "origem": "Fotografia documental de unidade",
+  "status_comercial": "Aguardando unidade real e autorização",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Lojas e detalhe de unidade"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "lojas/s3-interior.jpg",
+  "caminho": "fotos-c18/lojas/s3-interior.jpg",
+  "categoria": "lojas",
+  "relacionado": "s3",
+  "descricao": "Interior com vitrine ou araras da unidade a identificar",
+  "alt": "Interior com vitrine ou araras da unidade a identificar",
+  "proporcao": "16:9",
+  "origem": "Fotografia documental de unidade",
+  "status_comercial": "Aguardando unidade real e autorização",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Lojas e detalhe de unidade"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "lojas/s4-fachada.jpg",
+  "caminho": "fotos-c18/lojas/s4-fachada.jpg",
+  "categoria": "lojas",
+  "relacionado": "s4",
+  "descricao": "Fachada com placa da unidade a identificar",
+  "alt": "Fachada com placa da unidade a identificar",
+  "proporcao": "16:9",
+  "origem": "Fotografia documental de unidade",
+  "status_comercial": "Aguardando unidade real e autorização",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Lojas e detalhe de unidade"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "lojas/s4-interior.jpg",
+  "caminho": "fotos-c18/lojas/s4-interior.jpg",
+  "categoria": "lojas",
+  "relacionado": "s4",
+  "descricao": "Interior com vitrine ou araras da unidade a identificar",
+  "alt": "Interior com vitrine ou araras da unidade a identificar",
+  "proporcao": "16:9",
+  "origem": "Fotografia documental de unidade",
+  "status_comercial": "Aguardando unidade real e autorização",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Lojas e detalhe de unidade"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "lojas/s5-fachada.jpg",
+  "caminho": "fotos-c18/lojas/s5-fachada.jpg",
+  "categoria": "lojas",
+  "relacionado": "s5",
+  "descricao": "Fachada com placa da unidade a identificar",
+  "alt": "Fachada com placa da unidade a identificar",
+  "proporcao": "16:9",
+  "origem": "Fotografia documental de unidade",
+  "status_comercial": "Aguardando unidade real e autorização",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Lojas e detalhe de unidade"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "lojas/s5-interior.jpg",
+  "caminho": "fotos-c18/lojas/s5-interior.jpg",
+  "categoria": "lojas",
+  "relacionado": "s5",
+  "descricao": "Interior com vitrine ou araras da unidade a identificar",
+  "alt": "Interior com vitrine ou araras da unidade a identificar",
+  "proporcao": "16:9",
+  "origem": "Fotografia documental de unidade",
+  "status_comercial": "Aguardando unidade real e autorização",
+  "largura_px": null,
+  "altura_px": null,
+  "aplicacoes": [
+   "Lojas e detalhe de unidade"
+  ],
+  "status": "Aguardando arquivo aprovado"
+ },
+ {
+  "id": "clube/acesso-antecipado.jpg",
+  "caminho": "fotos-c18/clube/acesso-antecipado.jpg",
+  "categoria": "clube",
+  "relacionado": "p7",
+  "descricao": "Par conceitual de tênis de skate preto iluminado de lado sobre concreto escuro.",
+  "alt": "Par conceitual de tênis de skate preto iluminado de lado sobre concreto escuro.",
+  "proporcao": "16:9",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1664,
+  "altura_px": 936,
+  "aplicacoes": [
+   "Clube C18, banner de acesso antecipado"
+  ],
+  "status": "Instalado (HD)"
+ },
+ {
+  "id": "clube/beneficios.jpg",
+  "caminho": "fotos-c18/clube/beneficios.jpg",
+  "categoria": "clube",
+  "relacionado": "beneficios",
+  "descricao": "Mulher de camiseta marinho recebe um pacote de papel kraft no balcão.",
+  "alt": "Mulher de camiseta marinho recebe um pacote de papel kraft no balcão.",
+  "proporcao": "4:5",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1280,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Clube C18, benefícios ou retirada"
+  ],
+  "status": "Instalado (HD)"
+ },
+ {
+  "id": "avaliacoes/r1.jpg",
+  "caminho": "fotos-c18/avaliacoes/r1.jpg",
+  "categoria": "avaliacoes",
+  "relacionado": "r1",
+  "descricao": "Personagem fictícia fotografa o próprio look de camiseta branca e jeans diante de um espelho.",
+  "alt": "Personagem fictícia fotografa o próprio look de camiseta branca e jeans diante de um espelho.",
+  "proporcao": "1:1",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1600,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Amostra ilustrativa no modo demonstrativo de avaliações"
+  ],
+  "status": "Instalado (HD)"
+ },
+ {
+  "id": "avaliacoes/r2.jpg",
+  "caminho": "fotos-c18/avaliacoes/r2.jpg",
+  "categoria": "avaliacoes",
+  "relacionado": "r2",
+  "descricao": "Fotografia ilustrativa em primeira pessoa de jeans e tênis de lona preta num degrau ao sol.",
+  "alt": "Fotografia ilustrativa em primeira pessoa de jeans e tênis de lona preta num degrau ao sol.",
+  "proporcao": "1:1",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1600,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Amostra ilustrativa no modo demonstrativo de avaliações"
+  ],
+  "status": "Instalado (HD)"
+ },
+ {
+  "id": "avaliacoes/r3.jpg",
+  "caminho": "fotos-c18/avaliacoes/r3.jpg",
+  "categoria": "avaliacoes",
+  "relacionado": "r3",
+  "descricao": "Personagem fictício fotografa a camiseta marinho que veste diante de um espelho.",
+  "alt": "Personagem fictício fotografa a camiseta marinho que veste diante de um espelho.",
+  "proporcao": "1:1",
+  "origem": "Editorial conceitual gerado por IA",
+  "status_comercial": "Conceito para protótipo",
+  "largura_px": 1600,
+  "altura_px": 1600,
+  "aplicacoes": [
+   "Amostra ilustrativa no modo demonstrativo de avaliações"
+  ],
+  "status": "Instalado (HD)"
+ }
+]

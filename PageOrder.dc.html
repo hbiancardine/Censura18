@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="Pedido" style="width:100%;max-width:1100px;margin:0 auto;padding:32px clamp(16px,4vw,48px) 64px;display:flex;flex-direction:column;gap:24px">
+  <sc-if value="{{ notFound }}"><x-import component-from-global-scope="C18.ErrorState" title="Pedido não encontrado" on-retry="{{ goOrders }}" hint-size="100%,240px">Ele pode ter sido apagado ao reiniciar a demonstração.</x-import></sc-if>
+  <sc-if value="{{ found }}">
+  <sc-if value="{{ confirm }}"><section class="c18-confirm" aria-labelledby="cf-t" style="text-align:left;align-items:flex-start">
+    <span class="c18-confirm__icon" style="background:{{ iconBg }}"><x-import component-from-global-scope="C18.Icon" name="{{ icon }}" size="32" hint-size="32px,32px"></x-import></span>
+    <p class="c18-pcard__brand">Pedido {{ o.id }} · número fictício</p>
+    <h1 id="cf-t" class="c18-confirm__title">{{ headline }}</h1>
+    <p class="c18-confirm__text">{{ subline }}</p>
+    <div class="c18-confirm__actions"><x-import component-from-global-scope="C18.Button" on-click="{{ scrollTrack }}" hint-size="180px,44px">Acompanhar pedido</x-import><x-import component-from-global-scope="C18.Button" variant="secondary" on-click="{{ goHome }}" hint-size="180px,44px">Continuar comprando</x-import></div>
+  </section></sc-if>
+  <sc-if value="{{ notConfirm }}"><div><button type="button" class="c18-link c18-link--subtle" onClick="{{ goOrders }}">← Meus pedidos</button><h1 style="margin:12px 0 4px;font:var(--text-h3)">Pedido {{ o.id }}</h1><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Feito em {{ o.date }} · {{ o.payment }} · {{ methodLabel }}</p></div></sc-if>
+
+  <sc-if value="{{ pixPending }}"><section style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:24px;display:flex;flex-direction:column;gap:16px">
+    <x-import component-from-global-scope="C18.Alert" tone="warning" title="Aguardando pagamento via Pix" hint-size="100%,72px">QR Code ilustrativo e NÃO pagável — apenas para demonstração. Nenhuma cobrança é gerada.</x-import>
+    <x-import component-from-global-scope="C18.PixPanel" total="{{ o.total }}" hint-size="100%,220px"></x-import>
+    <div><x-import component-from-global-scope="C18.Button" variant="secondary" icon-start="check" on-click="{{ confirmPix }}" hint-size="260px,44px">Simular pagamento confirmado</x-import></div>
+  </section></sc-if>
+  <sc-if value="{{ cardPending }}"><x-import component-from-global-scope="C18.Alert" tone="warning" title="Pagamento em análise (simulação)" action="{{ approveAction }}" hint-size="100%,72px">A operadora ainda não respondeu. Avisaremos por e-mail{{ whatsSuffix }}.</x-import></sc-if>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start">
+    <section id="track" style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:24px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h2 style="margin:0;font:var(--text-h4)">Acompanhamento</h2><x-import component-from-global-scope="C18.Badge" tone="{{ statusTone }}" hint-size="120px,24px">{{ statusLabel }}</x-import></div>
+      <x-import component-from-global-scope="C18.OrderTimeline" events="{{ events }}" current="{{ current }}" hint-size="100%,300px"></x-import>
+      <sc-if value="{{ canAdvance }}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--border-subtle);padding-top:12px"><x-import component-from-global-scope="C18.Button" size="sm" variant="secondary" icon-start="refresh" on-click="{{ advance }}" hint-size="200px,36px">Avançar status (demo)</x-import><span style="font:var(--text-caption);color:var(--text-tertiary)">Simula a atualização do pedido para a apresentação.</span></div></sc-if>
+      <sc-if value="{{ hasWhats }}"><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">Atualizações pelo WhatsApp ativadas (simulação · nenhuma mensagem é enviada).</p></sc-if>
+    </section>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <sc-if value="{{ isPickup }}">
+        <x-import component-from-global-scope="C18.PickupStatus" status="{{ pickupStatus }}" code="{{ o.pickupCode }}" store="{{ store.name }}" deadline="{{ deadline }}" hint-size="100%,220px"></x-import>
+        <div style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:6px"><strong style="font:var(--text-label)">{{ store.name }}</strong><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">{{ store.address }}</p><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">{{ store.hours }} · {{ store.phone }}</p><p style="margin:8px 0 0;font:var(--text-body-sm)">Orientações: apresente o código de retirada e um documento com foto. Terceiros podem retirar com autorização (regra demonstrativa).</p></div>
+      </sc-if>
+      <sc-if value="{{ isDelivery }}"><div style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:8px"><x-import component-from-global-scope="C18.DeliveryEstimate" kind="{{ etaKind }}" eta="{{ o.eta }}" detail="{{ o.shipLabel }}" hint-size="100%,32px"></x-import><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">{{ o.address }}</p><p style="margin:0;font:var(--text-caption);color:var(--text-tertiary)">Prazo simulado. O código de rastreio aparece quando o pedido for enviado.</p></div></sc-if>
+      <div style="border:1px solid var(--border-default);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:12px">
+        <strong style="font:var(--text-label)">Produtos ({{ itemCount }})</strong>
+        <sc-for list="{{ items }}" as="it" hint-placeholder-count="0"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px;aspect-ratio:3/4;background:var(--bg-muted);overflow:hidden;flex:none"><sc-if value="{{ it.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ it.image }}" alt="{{ it.alt }}" style="width:100%;height:100%;object-fit:cover"></sc-if></div><div style="flex:1;min-width:0"><p style="margin:0;font:var(--text-body-sm)">{{ it.name }}</p><sc-if value="{{ it.concept }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font:var(--text-caption);color:var(--text-secondary)">Imagem conceitual</p></sc-if><p style="margin:0;font:var(--text-caption);color:var(--text-secondary)">{{ it.var }}</p></div><span style="font:var(--text-label)">{{ it.total }}</span></div></sc-for>
+        <div style="border-top:1px solid var(--border-subtle);padding-top:10px;display:flex;flex-direction:column;gap:4px;font:var(--text-body-sm)">
+          <sc-for list="{{ sums }}" as="s"><div style="display:flex;justify-content:space-between"><span>{{ s.l }}</span><span>{{ s.v }}</span></div></sc-for>
+          <div style="display:flex;justify-content:space-between;font:var(--text-label)"><span>Total</span><span>{{ totalText }}</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><x-import component-from-global-scope="C18.Button" variant="secondary" size="sm" icon-start="refresh" on-click="{{ exchange }}" hint-size="200px,36px">Solicitar troca ou devolução</x-import><x-import component-from-global-scope="C18.Button" variant="tertiary" size="sm" icon-start="phone" on-click="{{ help }}" hint-size="160px,36px">Falar com atendimento</x-import></div>
+    </div>
+  </div>
+
+  <sc-if value="{{ confirm }}"><section style="background:var(--bg-inverse);color:var(--text-inverse);padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:10px"><p style="margin:0;font:var(--text-overline);letter-spacing:.08em;color:var(--promo-on-inverse);text-transform:uppercase">Clube C18 · demonstrativo</p><h2 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(28px,4vw,40px);line-height:.95;text-transform:uppercase">Esta compra rende {{ o.points }} pontos</h2><p style="margin:0;font:var(--text-body);color:var(--text-inverse-secondary)">Pontos liberados após a entrega ou retirada. Veja benefícios e lançamentos com acesso antecipado.</p></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><x-import component-from-global-scope="C18.Button" variant="inverse" icon-start="gift" on-click="{{ goClub }}" hint-size="200px,44px">Ver meus benefícios</x-import></div>
+  </section></sc-if>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, p = S.route.params; const o = S.orders.find(x => x.id === p.id);
+    if (!o) return { notFound: true, found: false, goOrders: () => X.go('account', { tab: 'orders' }) };
+    const pickup = o.method === 'pickup'; const steps = X.STEPS[o.method]; const store = pickup ? X.storeById(o.store) : {};
+    const cardPending = !o.pixPending && o.status === 0;
+    const dates = steps.map((s, i) => i <= o.status ? (i === 0 ? o.date : o.date + ' (simulado)') : undefined);
+    const details = pickup ? ['Recebemos seu pedido', 'Pagamento aprovado', 'A loja está separando suas peças', 'Retire com o código ' + o.pickupCode, 'Pedido retirado na loja'] : ['Recebemos seu pedido', 'Pagamento aprovado', 'Separando e embalando', 'Código de rastreio DEMO' + o.id.slice(-5), 'Entregue no endereço'];
+    const statusLabel = o.pixPending ? 'Aguardando Pix' : cardPending ? 'Pagamento em análise' : steps[o.status];
+    return {
+      notFound: false, found: true, o, confirm: !!p.confirm, notConfirm: !p.confirm,
+      icon: o.pixPending || cardPending ? 'clock' : 'check', iconBg: o.pixPending || cardPending ? 'var(--warning)' : 'var(--success)',
+      headline: o.pixPending ? 'Pedido criado. Falta só o Pix.' : cardPending ? 'Pedido recebido. Pagamento em análise.' : 'Pedido confirmado. Valeu pela compra!',
+      subline: 'Enviamos os detalhes para ' + o.email + '. ' + (pickup ? 'Avisamos quando estiver pronto para retirada na ' + store.name + '.' : 'Previsão: ' + o.eta + '.') + ' Pagamento: ' + o.payment + '.',
+      pixPending: !!o.pixPending, confirmPix: () => { X.confirmPix(o.id); X.toast('Pagamento Pix confirmado (simulação)', 'success'); },
+      cardPending, approveAction: { label: 'Simular aprovação', onClick: () => X.advanceOrder(o.id) }, whatsSuffix: o.whatsapp ? ' e WhatsApp' : '',
+      methodLabel: pickup ? 'Retirada em ' + store.name : o.shipLabel,
+      statusLabel, statusTone: o.status >= 4 ? 'success' : o.pixPending || cardPending ? 'warning' : 'info',
+      events: steps.map((s, i) => ({ label: s, date: dates[i], detail: details[i] })), current: o.status >= 4 ? 5 : o.status,
+      canAdvance: o.status < 4 && !o.pixPending, advance: () => X.advanceOrder(o.id), hasWhats: !!o.whatsapp,
+      isPickup: pickup, isDelivery: !pickup, store, pickupStatus: o.status >= 4 ? 'picked' : o.status === 3 ? 'ready' : o.status === 2 ? 'preparing' : 'confirmed', deadline: 'em até 7 dias (demo)',
+      etaKind: /expressa/i.test(o.shipLabel) ? 'express' : 'standard',
+      itemCount: o.items.reduce((a, i) => a + i.qty, 0),
+      items: o.items.map(i => { const pr = X.P(i.pid); const im = D.imgFor(pr, i.color); return { hasImg: !!im, image: im, alt: D.altFor(pr, i.color), concept: !!im && pr.imageOrigin === 'conceptual', name: (i.look ? 'Look ' + i.look + ' · ' : '') + pr.name, var: 'Tam. ' + i.size + ' · ' + i.color + ' · ' + i.qty + 'x · SKU ' + pr.sku, total: X.brl(i.price * i.qty) }; }),
+      sums: [{ l: 'Produtos', v: X.brl(o.items.reduce((a, i) => a + i.price * i.qty, 0)) }, ...(o.lookDisc ? [{ l: 'Desconto de look', v: '- ' + X.brl(o.lookDisc) }] : []), ...(o.couponDisc ? [{ l: 'Cupom ' + o.coupon, v: '- ' + X.brl(o.couponDisc) }] : []), ...(o.pixDisc ? [{ l: 'Desconto Pix', v: '- ' + X.brl(o.pixDisc) }] : []), ...(!o.lookDisc && !o.couponDisc && !o.pixDisc && o.discount ? [{ l: 'Descontos', v: '- ' + X.brl(o.discount) }] : []), { l: pickup ? 'Retirada' : 'Frete', v: o.shipping ? X.brl(o.shipping) : 'Grátis' }],
+      totalText: X.brl(o.total),
+      scrollTrack: () => { const el = document.getElementById('track'); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' }); },
+      goHome: () => X.go('home'), goOrders: () => X.go('account', { tab: 'orders' }), goClub: () => X.go('club'),
+      exchange: () => X.go('account', { tab: 'exchanges', order: o.id }), help: () => X.go('account', { tab: 'help' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

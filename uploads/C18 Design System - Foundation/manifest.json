@@ -1,0 +1,850 @@
+{
+  "manifestVersion": 3,
+  "name": "C18 Design System — Foundation",
+  "namespace": "C18",
+  "files": [
+    "01-comece-aqui.md",
+    "02-marca.md",
+    "03-cores.md",
+    "04-tipografia.md",
+    "05-espaco-grid-forma.md",
+    "06-iconografia.md",
+    "07-fotografia.md",
+    "08-motion.md",
+    "09-design-tokens.md",
+    "10-componentes.md",
+    "11-commerce-patterns.md",
+    "12-conteudo.md",
+    "13-acessibilidade.md",
+    "14-decisoes-e-pendencias.md",
+    "assets/Campanha/README.md",
+    "assets/Detalhe/README.md",
+    "assets/Editorial/README.md",
+    "assets/Produto/README.md",
+    "code/c18-tailwind-preset.js",
+    "components/Accordion/README.md",
+    "components/AccountMenu/README.md",
+    "components/AddressCard/README.md",
+    "components/Alert/README.md",
+    "components/AuthPanel/README.md",
+    "components/Availability/README.md",
+    "components/Badge/README.md",
+    "components/BenefitsBar/README.md",
+    "components/BottomNav/README.md",
+    "components/BottomSheet/README.md",
+    "components/BrandCard/README.md",
+    "components/Breadcrumb/README.md",
+    "components/Button/README.md",
+    "components/CartItem/README.md",
+    "components/CartLookGroup/README.md",
+    "components/CategoryCard/README.md",
+    "components/CategoryNav/README.md",
+    "components/Checkbox/README.md",
+    "components/CheckoutStepper/README.md",
+    "components/Chip/README.md",
+    "components/CollectionCard/README.md",
+    "components/ColorSelector/README.md",
+    "components/CommunityCard/README.md",
+    "components/Countdown/README.md",
+    "components/Coupon/README.md",
+    "components/CouponInput/README.md",
+    "components/DeliveryEstimate/README.md",
+    "components/DeliveryMethod/README.md",
+    "components/DiscountSummary/README.md",
+    "components/Drawer/README.md",
+    "components/EarlyAccess/README.md",
+    "components/EditorialCard/README.md",
+    "components/EmptyState/README.md",
+    "components/ErrorState/README.md",
+    "components/ExchangeCard/README.md",
+    "components/FavoriteButton/README.md",
+    "components/Filters/README.md",
+    "components/Footer/README.md",
+    "components/FulfillmentOptions/README.md",
+    "components/Header/README.md",
+    "components/Icon/README.md",
+    "components/IconButton/README.md",
+    "components/Link/README.md",
+    "components/Loading/README.md",
+    "components/LookCard/README.md",
+    "components/LookGallery/README.md",
+    "components/LookHotspots/README.md",
+    "components/LoyaltyBenefits/README.md",
+    "components/LoyaltyCard/README.md",
+    "components/MegaMenu/README.md",
+    "components/Modal/README.md",
+    "components/OrderConfirmation/README.md",
+    "components/OrderSummary/README.md",
+    "components/OrderTimeline/README.md",
+    "components/Overview/README.md",
+    "components/Pagination/README.md",
+    "components/PaymentMethod/README.md",
+    "components/PickupStatus/README.md",
+    "components/PointsHistory/README.md",
+    "components/Price/README.md",
+    "components/ProductCard/README.md",
+    "components/ProductGallery/README.md",
+    "components/ProductShelf/README.md",
+    "components/QuantityStepper/README.md",
+    "components/RadioGroup/README.md",
+    "components/Rating/README.md",
+    "components/ReservationCard/README.md",
+    "components/ReviewCard/README.md",
+    "components/SavedLooks/README.md",
+    "components/SearchField/README.md",
+    "components/SearchOverlay/README.md",
+    "components/Select/README.md",
+    "components/ShippingCalculator/README.md",
+    "components/ShopTheLook/README.md",
+    "components/Signature/README.md",
+    "components/SizeGuide/README.md",
+    "components/SizeSelector/README.md",
+    "components/Skeleton/README.md",
+    "components/SortSelect/README.md",
+    "components/StockCheck/README.md",
+    "components/StoreCard/README.md",
+    "components/StoreSelector/README.md",
+    "components/Switch/README.md",
+    "components/Tabs/README.md",
+    "components/TextField/README.md",
+    "components/Textarea/README.md",
+    "components/Toast/README.md",
+    "components/Tooltip/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "components/lib/react-dom.production.min.js",
+    "components/lib/react.production.min.js",
+    "fonts/OFL-BarlowCondensed.txt",
+    "fonts/OFL-Inter.txt",
+    "fonts/barlow-condensed-latin-600-normal.woff2",
+    "fonts/barlow-condensed-latin-700-normal.woff2",
+    "fonts/barlow-condensed-latin-800-normal.woff2",
+    "fonts/inter-latin-wght-normal.woff2",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "global": "React",
+      "file": "components/lib/react.production.min.js"
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "global": "ReactDOM",
+      "file": "components/lib/react-dom.production.min.js"
+    }
+  ],
+  "components": [
+    {
+      "name": "Signature",
+      "group": "Marca e iconografia",
+      "summary": "Assinatura textual provisória “CENSURA 18” em tarja, usada no lugar da logomarca enquanto o arquivo mestre não é fornecido."
+    },
+    {
+      "name": "Icon",
+      "group": "Marca e iconografia",
+      "summary": "Conjunto provisório de ícones lineares 24×24, traço 1.75 e terminações retas, desenhados para o sistema."
+    },
+    {
+      "name": "Button",
+      "group": "Ações",
+      "summary": "Botão de ação: um primário por área de decisão, verbo no infinitivo e em sentence case."
+    },
+    {
+      "name": "IconButton",
+      "group": "Ações",
+      "summary": "Botão somente com ícone, com nome acessível obrigatório e alvo de 44px."
+    },
+    {
+      "name": "Link",
+      "group": "Ações",
+      "summary": "Link textual para navegação; sublinhado é o indicador principal (não só a cor)."
+    },
+    {
+      "name": "TextField",
+      "group": "Formulário",
+      "summary": "Campo de texto com label visível, ajuda, validação e máscaras brasileiras (CEP, CPF, celular, cartão, validade)."
+    },
+    {
+      "name": "Textarea",
+      "group": "Formulário",
+      "summary": "Campo de texto longo com contador de caracteres."
+    },
+    {
+      "name": "Select",
+      "group": "Formulário",
+      "summary": "Lista de opções nativa estilizada — preferida no mobile pelo seletor do sistema."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Formulário",
+      "summary": "Caixa de seleção para escolhas independentes."
+    },
+    {
+      "name": "RadioGroup",
+      "group": "Formulário",
+      "summary": "Grupo de escolha única com fieldset/legend; versão em cards para entrega e pagamento."
+    },
+    {
+      "name": "Switch",
+      "group": "Formulário",
+      "summary": "Interruptor para preferências aplicadas na hora."
+    },
+    {
+      "name": "SearchField",
+      "group": "Formulário",
+      "summary": "Busca com autocomplete (combobox ARIA): termos, categorias e produtos com destaque do trecho digitado."
+    },
+    {
+      "name": "QuantityStepper",
+      "group": "Formulário",
+      "summary": "Seletor de quantidade com limites e anúncio do valor."
+    },
+    {
+      "name": "Chip",
+      "group": "Seleção e conteúdo",
+      "summary": "Chip de seleção e de filtro aplicado (removível)."
+    },
+    {
+      "name": "Badge",
+      "group": "Seleção e conteúdo",
+      "summary": "Selo curto de status comercial ou de pedido — sempre texto, nunca só cor."
+    },
+    {
+      "name": "Tabs",
+      "group": "Seleção e conteúdo",
+      "summary": "Abas para alternar conteúdos relacionados no mesmo contexto."
+    },
+    {
+      "name": "Accordion",
+      "group": "Seleção e conteúdo",
+      "summary": "Seções expansíveis para informação secundária."
+    },
+    {
+      "name": "Breadcrumb",
+      "group": "Seleção e conteúdo",
+      "summary": "Trilha de navegação hierárquica."
+    },
+    {
+      "name": "Pagination",
+      "group": "Seleção e conteúdo",
+      "summary": "Paginação numérica (desktop) e “Carregar mais” com progresso (mobile)."
+    },
+    {
+      "name": "Tooltip",
+      "group": "Seleção e conteúdo",
+      "summary": "Dica breve em hover/foco, fechável com Esc."
+    },
+    {
+      "name": "Modal",
+      "group": "Sobreposições",
+      "summary": "Diálogo centralizado para confirmações e conteúdos curtos (guia de medidas)."
+    },
+    {
+      "name": "Drawer",
+      "group": "Sobreposições",
+      "summary": "Painel lateral para mini sacola, filtros e menu."
+    },
+    {
+      "name": "BottomSheet",
+      "group": "Sobreposições",
+      "summary": "Painel inferior mobile para escolhas rápidas (tamanho, ordenação, loja)."
+    },
+    {
+      "name": "Alert",
+      "group": "Feedback",
+      "summary": "Mensagem contextual persistente com ícone + título + texto + ação."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "Confirmação breve e não bloqueante, com ação opcional (Ver sacola, Desfazer)."
+    },
+    {
+      "name": "Skeleton",
+      "group": "Feedback",
+      "summary": "Placeholder de carregamento que reproduz a forma do conteúdo."
+    },
+    {
+      "name": "Loading",
+      "group": "Feedback",
+      "summary": "Indicadores de carregamento: Spinner e Loading com texto anunciado."
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "summary": "Estado vazio com orientação e próxima ação."
+    },
+    {
+      "name": "ErrorState",
+      "group": "Feedback",
+      "summary": "Estado de erro de carregamento com tentativa novamente."
+    },
+    {
+      "name": "BenefitsBar",
+      "group": "Navegação",
+      "summary": "Barra preta de benefícios no topo: todos visíveis no desktop, rotação pausável no mobile."
+    },
+    {
+      "name": "Header",
+      "group": "Navegação",
+      "summary": "Cabeçalho comercial mobile-first: assinatura, busca, conta, favoritos, sacola e categorias com mega menu."
+    },
+    {
+      "name": "MegaMenu",
+      "group": "Navegação",
+      "summary": "Painel de categorias do header desktop com colunas e destaque editorial."
+    },
+    {
+      "name": "CategoryNav",
+      "group": "Navegação",
+      "summary": "Navegação horizontal por categorias: chips (PLP) ou círculos com foto (home)."
+    },
+    {
+      "name": "SearchOverlay",
+      "group": "Navegação",
+      "summary": "Busca expandida (tela cheia no mobile) com recentes e termos em alta."
+    },
+    {
+      "name": "BottomNav",
+      "group": "Navegação",
+      "summary": "Navegação inferior fixa do mobile com 5 destinos."
+    },
+    {
+      "name": "AccountMenu",
+      "group": "Navegação",
+      "summary": "Menu da conta (logado e visitante)."
+    },
+    {
+      "name": "Footer",
+      "group": "Navegação",
+      "summary": "Rodapé preto com assinatura, newsletter, colunas institucionais e lojas físicas."
+    },
+    {
+      "name": "ProductCard",
+      "group": "Comercial · produto",
+      "summary": "Card de produto com marca, nome, imagem 3:4, preço normal/promocional, Pix, parcelamento, favorito, selos e disponibilidade — em três densidades."
+    },
+    {
+      "name": "Price",
+      "group": "Comercial · produto",
+      "summary": "Bloco de preço com regras de promoção, Pix e parcelamento — números tabulares sempre."
+    },
+    {
+      "name": "ProductGallery",
+      "group": "Comercial · produto",
+      "summary": "Galeria da PDP com miniaturas, contador, setas e tipo de foto."
+    },
+    {
+      "name": "ColorSelector",
+      "group": "Comercial · produto",
+      "summary": "Seleção de cor por swatches com nome visível."
+    },
+    {
+      "name": "SizeSelector",
+      "group": "Comercial · produto",
+      "summary": "Seleção de tamanho com indisponibilidade, últimas unidades, guia de medidas e erro."
+    },
+    {
+      "name": "SizeGuide",
+      "group": "Comercial · produto",
+      "summary": "Guia de medidas com tabela e instruções de medição."
+    },
+    {
+      "name": "Availability",
+      "group": "Comercial · produto",
+      "summary": "Linha de disponibilidade com ícone + texto."
+    },
+    {
+      "name": "FavoriteButton",
+      "group": "Comercial · produto",
+      "summary": "Botão de favoritar com estado pressionado e microanimação."
+    },
+    {
+      "name": "Rating",
+      "group": "Comercial · produto",
+      "summary": "Estrelas monocromáticas com nota e contagem + resumo de avaliações."
+    },
+    {
+      "name": "ReviewCard",
+      "group": "Comercial · produto",
+      "summary": "Avaliação de cliente com foto, tamanho comprado, caimento e compra verificada (prova social)."
+    },
+    {
+      "name": "CategoryCard",
+      "group": "Comercial · catálogo e campanha",
+      "summary": "Atalho para categoria com foto."
+    },
+    {
+      "name": "CollectionCard",
+      "group": "Comercial · catálogo e campanha",
+      "summary": "Card editorial de coleção com título em Barlow Condensed sobre foto."
+    },
+    {
+      "name": "BrandCard",
+      "group": "Comercial · catálogo e campanha",
+      "summary": "Card de marca: marca própria em preto, parceiras em contorno — nome tipográfico."
+    },
+    {
+      "name": "EditorialCard",
+      "group": "Comercial · catálogo e campanha",
+      "summary": "Card de conteúdo editorial (guias, campanhas, bastidores)."
+    },
+    {
+      "name": "Filters",
+      "group": "Comercial · catálogo e campanha",
+      "summary": "Filtros de listagem com chips, checkboxes com contagem, swatches e faixas de preço; filtros aplicados removíveis."
+    },
+    {
+      "name": "SortSelect",
+      "group": "Comercial · catálogo e campanha",
+      "summary": "Ordenação de listagem."
+    },
+    {
+      "name": "ProductShelf",
+      "group": "Comercial · catálogo e campanha",
+      "summary": "Vitrine horizontal de produtos: padrão, lançamentos (kicker + selo) e mais vendidos (ranking)."
+    },
+    {
+      "name": "Countdown",
+      "group": "Comercial · catálogo e campanha",
+      "summary": "Contagem regressiva de campanha com dias/horas/min/seg."
+    },
+    {
+      "name": "Coupon",
+      "group": "Comercial · catálogo e campanha",
+      "summary": "Cupom com código copiável e estados."
+    },
+    {
+      "name": "DiscountSummary",
+      "group": "Comercial · catálogo e campanha",
+      "summary": "Resumo de descontos com economia total."
+    },
+    {
+      "name": "LookCard",
+      "group": "Shop the Look",
+      "summary": "Card de look com foto, número de peças, miniaturas, preço total e economia."
+    },
+    {
+      "name": "LookHotspots",
+      "group": "Shop the Look",
+      "summary": "Foto do look com hotspots numerados e acessíveis + lista de peças sincronizada."
+    },
+    {
+      "name": "LookGallery",
+      "group": "Shop the Look",
+      "summary": "Galeria de looks filtrável por universo (streetwear, surf, skate, casual)."
+    },
+    {
+      "name": "ShopTheLook",
+      "group": "Shop the Look",
+      "summary": "Bancada interativa do Shop the Look: selecionar tamanho e cor por peça, remover, substituir, ver disponibilidade e recalcular subtotal, desconto do look, total…"
+    },
+    {
+      "name": "StoreCard",
+      "group": "Omnichannel",
+      "summary": "Card de loja física com distância, horário e estoque."
+    },
+    {
+      "name": "StoreSelector",
+      "group": "Omnichannel",
+      "summary": "Seletor de loja com filtro “só lojas com estoque”."
+    },
+    {
+      "name": "StockCheck",
+      "group": "Omnichannel",
+      "summary": "Consulta de disponibilidade por loja a partir do CEP."
+    },
+    {
+      "name": "ShippingCalculator",
+      "group": "Omnichannel",
+      "summary": "Simulação de frete e prazo por CEP com entrega convencional, expressa e retirada."
+    },
+    {
+      "name": "FulfillmentOptions",
+      "group": "Omnichannel",
+      "summary": "Escolha entre receber em casa, comprar e retirar na loja, ou reservar para experimentar — com a diferença explícita entre reserva e compra."
+    },
+    {
+      "name": "DeliveryEstimate",
+      "group": "Omnichannel",
+      "summary": "Linha de prazo estimado por modalidade."
+    },
+    {
+      "name": "PickupStatus",
+      "group": "Omnichannel",
+      "summary": "Status da retirada na loja com etapas e código de retirada."
+    },
+    {
+      "name": "ReservationCard",
+      "group": "Omnichannel",
+      "summary": "Card de reserva para experimentação (sem pagamento)."
+    },
+    {
+      "name": "CartItem",
+      "group": "Sacola e checkout",
+      "summary": "Item da sacola com variação, quantidade, preço e alertas."
+    },
+    {
+      "name": "CartLookGroup",
+      "group": "Sacola e checkout",
+      "summary": "Agrupamento de peças compradas como look na sacola, com desconto do look e remoção conjunta."
+    },
+    {
+      "name": "CouponInput",
+      "group": "Sacola e checkout",
+      "summary": "Campo de cupom recolhível com validação."
+    },
+    {
+      "name": "OrderSummary",
+      "group": "Sacola e checkout",
+      "summary": "Resumo do pedido com subtotal, descontos, frete, total, Pix e parcelamento."
+    },
+    {
+      "name": "CheckoutStepper",
+      "group": "Sacola e checkout",
+      "summary": "Etapas do checkout com concluída/atual/próxima."
+    },
+    {
+      "name": "AuthPanel",
+      "group": "Sacola e checkout",
+      "summary": "Identificação: entrar, criar conta ou comprar como visitante."
+    },
+    {
+      "name": "AddressCard",
+      "group": "Sacola e checkout",
+      "summary": "Endereço selecionável com rótulo e edição."
+    },
+    {
+      "name": "DeliveryMethod",
+      "group": "Sacola e checkout",
+      "summary": "Escolha da forma de entrega no checkout."
+    },
+    {
+      "name": "PaymentMethod",
+      "group": "Sacola e checkout",
+      "summary": "Pagamento simulado: cartão de crédito (com parcelamento) ou Pix (QR, código copia-e-cola e expiração)."
+    },
+    {
+      "name": "OrderConfirmation",
+      "group": "Sacola e checkout",
+      "summary": "Confirmação do pedido com próximos passos e pontos do Clube."
+    },
+    {
+      "name": "OrderTimeline",
+      "group": "Sacola e checkout",
+      "summary": "Linha do tempo do pedido (entrega ou retirada)."
+    },
+    {
+      "name": "LoyaltyCard",
+      "group": "Fidelização, comunidade e pós-venda",
+      "summary": "Cartão do Clube C18 (proposta) com status, pontos e progresso."
+    },
+    {
+      "name": "LoyaltyBenefits",
+      "group": "Fidelização, comunidade e pós-venda",
+      "summary": "Lista de benefícios por nível com bloqueados."
+    },
+    {
+      "name": "PointsHistory",
+      "group": "Fidelização, comunidade e pós-venda",
+      "summary": "Histórico de pontos em tabela."
+    },
+    {
+      "name": "EarlyAccess",
+      "group": "Fidelização, comunidade e pós-venda",
+      "summary": "Card de acesso antecipado a drops e coleções."
+    },
+    {
+      "name": "SavedLooks",
+      "group": "Fidelização, comunidade e pós-venda",
+      "summary": "Looks salvos pela pessoa."
+    },
+    {
+      "name": "CommunityCard",
+      "group": "Fidelização, comunidade e pós-venda",
+      "summary": "Conteúdo de C18 Community/influenciador com look comprável."
+    },
+    {
+      "name": "ExchangeCard",
+      "group": "Fidelização, comunidade e pós-venda",
+      "summary": "Pós-venda: status de troca/devolução."
+    },
+    {
+      "name": "Overview",
+      "group": "Visão geral",
+      "summary": "Página de visão geral: a identidade digital proposta em uma tela — hero editorial, barra de benefícios, cores, tipografia, cards de produto, look, frete e Club…",
+      "page": true
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Produto",
+      "order": [
+        "produto-thugnine-camiseta.jpg",
+        "produto-nike-camiseta.jpg",
+        "produto-c18-ondalha.jpg",
+        "produto-c18-polo-tricot.jpg",
+        "produto-c18-minimal.jpg",
+        "produto-hurley-bermuda.jpg",
+        "produto-c18-waffle.jpg",
+        "produto-c18-pes-ponto.jpg",
+        "produto-c18-jeans.jpg",
+        "produto-redley-originals.jpg",
+        "produto-vans-wayvee.jpg",
+        "produto-vans-crosspath.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Produto/produto-thugnine-camiseta.jpg",
+          "id": "b5535a0f6464e0c3466012013d1365f3"
+        },
+        {
+          "path": "assets/Produto/produto-nike-camiseta.jpg",
+          "id": "8d24a2bc9da3d4f70c8be669e4ceeca2"
+        },
+        {
+          "path": "assets/Produto/produto-c18-ondalha.jpg",
+          "id": "5dab45502fe4ac8a5d11be7861933f0d"
+        },
+        {
+          "path": "assets/Produto/produto-c18-polo-tricot.jpg",
+          "id": "34b592b8c410690dc3803f01811ae803"
+        },
+        {
+          "path": "assets/Produto/produto-c18-minimal.jpg",
+          "id": "1277ed4712d9db0c65e4a7f65508528f"
+        },
+        {
+          "path": "assets/Produto/produto-hurley-bermuda.jpg",
+          "id": "5b821670267df5954aab9b931b5d6250"
+        },
+        {
+          "path": "assets/Produto/produto-c18-waffle.jpg",
+          "id": "298e479114c42f4c5312b3ef6fafeb81"
+        },
+        {
+          "path": "assets/Produto/produto-c18-pes-ponto.jpg",
+          "id": "7582e41baa0fa2197bcf3615163d750a"
+        },
+        {
+          "path": "assets/Produto/produto-c18-jeans.jpg",
+          "id": "f8a482e2214a1da1db30220a6ae28e26"
+        },
+        {
+          "path": "assets/Produto/produto-redley-originals.jpg",
+          "id": "b810f1c5a314b2d4d9856c8df66c4db9"
+        },
+        {
+          "path": "assets/Produto/produto-vans-wayvee.jpg",
+          "id": "8597c17acb405b8d18846ba0cb04e9d0"
+        },
+        {
+          "path": "assets/Produto/produto-vans-crosspath.jpg",
+          "id": "503b8fedd96e4795d5a5f6382056c30e"
+        }
+      ]
+    },
+    {
+      "name": "Detalhe",
+      "order": [
+        "detalhe-simbolo-c18.jpg",
+        "detalhe-malha-tricot.jpg",
+        "detalhe-waffle-textura.jpg",
+        "detalhe-waffle-cordao.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Detalhe/detalhe-simbolo-c18.jpg",
+          "id": "2eb675fb156264eead004572d782454c"
+        },
+        {
+          "path": "assets/Detalhe/detalhe-malha-tricot.jpg",
+          "id": "97bb9b26c9e8e4fa2540ca1797bed685"
+        },
+        {
+          "path": "assets/Detalhe/detalhe-waffle-textura.jpg",
+          "id": "9fff2e3d0885e318d8eff781e34c6ca3"
+        },
+        {
+          "path": "assets/Detalhe/detalhe-waffle-cordao.jpg",
+          "id": "55e7e2f0514c3ac8fc4f10233c2012c3"
+        }
+      ]
+    },
+    {
+      "name": "Editorial",
+      "order": [
+        "look-camiseta-bermuda.jpg",
+        "editorial-concreto-16x9.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Editorial/look-camiseta-bermuda.jpg",
+          "id": "32df8428786137837dc918fcdaf70d5c"
+        },
+        {
+          "path": "assets/Editorial/editorial-concreto-16x9.jpg",
+          "id": "3273854fdd150991cd0dca8223070dd3"
+        }
+      ]
+    },
+    {
+      "name": "Campanha",
+      "tile": "l",
+      "order": [
+        "campanha-capa-black-friday.jpg",
+        "campanha-peca-com-preco.jpg",
+        "campanha-entregas-cta.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Campanha/campanha-capa-black-friday.jpg",
+          "id": "c7599ab8d3f8baf00bdd303d89d7d2ec"
+        },
+        {
+          "path": "assets/Campanha/campanha-peca-com-preco.jpg",
+          "id": "b50781b17d84d78529be8610ac3318ec"
+        },
+        {
+          "path": "assets/Campanha/campanha-entregas-cta.jpg",
+          "id": "6f2025775beeb0c20382d3e2480c6e04"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Campanha/campanha-capa-black-friday.jpg": {
+        "store": "blob",
+        "id": "c7599ab8d3f8baf00bdd303d89d7d2ec",
+        "bytes": 199894,
+        "type": "image/jpeg"
+      },
+      "assets/Campanha/campanha-entregas-cta.jpg": {
+        "store": "blob",
+        "id": "6f2025775beeb0c20382d3e2480c6e04",
+        "bytes": 91622,
+        "type": "image/jpeg"
+      },
+      "assets/Campanha/campanha-peca-com-preco.jpg": {
+        "store": "blob",
+        "id": "b50781b17d84d78529be8610ac3318ec",
+        "bytes": 146823,
+        "type": "image/jpeg"
+      },
+      "assets/Detalhe/detalhe-malha-tricot.jpg": {
+        "store": "blob",
+        "id": "97bb9b26c9e8e4fa2540ca1797bed685",
+        "bytes": 56642,
+        "type": "image/jpeg"
+      },
+      "assets/Detalhe/detalhe-simbolo-c18.jpg": {
+        "store": "blob",
+        "id": "2eb675fb156264eead004572d782454c",
+        "bytes": 45095,
+        "type": "image/jpeg"
+      },
+      "assets/Detalhe/detalhe-waffle-cordao.jpg": {
+        "store": "blob",
+        "id": "55e7e2f0514c3ac8fc4f10233c2012c3",
+        "bytes": 133257,
+        "type": "image/jpeg"
+      },
+      "assets/Detalhe/detalhe-waffle-textura.jpg": {
+        "store": "blob",
+        "id": "9fff2e3d0885e318d8eff781e34c6ca3",
+        "bytes": 146660,
+        "type": "image/jpeg"
+      },
+      "assets/Editorial/editorial-concreto-16x9.jpg": {
+        "store": "blob",
+        "id": "3273854fdd150991cd0dca8223070dd3",
+        "bytes": 45884,
+        "type": "image/jpeg"
+      },
+      "assets/Editorial/look-camiseta-bermuda.jpg": {
+        "store": "blob",
+        "id": "32df8428786137837dc918fcdaf70d5c",
+        "bytes": 181431,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-c18-jeans.jpg": {
+        "store": "blob",
+        "id": "f8a482e2214a1da1db30220a6ae28e26",
+        "bytes": 217753,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-c18-minimal.jpg": {
+        "store": "blob",
+        "id": "1277ed4712d9db0c65e4a7f65508528f",
+        "bytes": 128335,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-c18-ondalha.jpg": {
+        "store": "blob",
+        "id": "5dab45502fe4ac8a5d11be7861933f0d",
+        "bytes": 118939,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-c18-pes-ponto.jpg": {
+        "store": "blob",
+        "id": "7582e41baa0fa2197bcf3615163d750a",
+        "bytes": 167773,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-c18-polo-tricot.jpg": {
+        "store": "blob",
+        "id": "34b592b8c410690dc3803f01811ae803",
+        "bytes": 135451,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-c18-waffle.jpg": {
+        "store": "blob",
+        "id": "298e479114c42f4c5312b3ef6fafeb81",
+        "bytes": 180599,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-hurley-bermuda.jpg": {
+        "store": "blob",
+        "id": "5b821670267df5954aab9b931b5d6250",
+        "bytes": 151936,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-nike-camiseta.jpg": {
+        "store": "blob",
+        "id": "8d24a2bc9da3d4f70c8be669e4ceeca2",
+        "bytes": 153270,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-redley-originals.jpg": {
+        "store": "blob",
+        "id": "b810f1c5a314b2d4d9856c8df66c4db9",
+        "bytes": 124762,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-thugnine-camiseta.jpg": {
+        "store": "blob",
+        "id": "b5535a0f6464e0c3466012013d1365f3",
+        "bytes": 135122,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-vans-crosspath.jpg": {
+        "store": "blob",
+        "id": "503b8fedd96e4795d5a5f6382056c30e",
+        "bytes": 172597,
+        "type": "image/jpeg"
+      },
+      "assets/Produto/produto-vans-wayvee.jpg": {
+        "store": "blob",
+        "id": "8597c17acb405b8d18846ba0cb04e9d0",
+        "bytes": 140512,
+        "type": "image/jpeg"
+      }
+    },
+    "blobBytesUsed": 2874357
+  }
+}

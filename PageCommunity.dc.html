@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-screen-label="C18 Community" style="display:flex;flex-direction:column">
+  <sc-if value="{{ isList }}">
+    <section style="background:var(--bg-inverse);color:var(--text-inverse)"><div style="max-width:var(--content-max);margin:0 auto;padding:clamp(40px,6vw,80px) clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:12px">
+      <p style="margin:0;font:var(--text-overline);letter-spacing:.08em;color:var(--promo-on-inverse);text-transform:uppercase">C18 Community</p>
+      <h1 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(44px,7vw,88px);line-height:.92;text-transform:uppercase">Da rua para o seu look.</h1>
+      <p style="margin:0;font:var(--text-body-lg);color:var(--text-inverse-secondary);max-width:58ch">Cultura urbana, surf, skate e lifestyle carioca. Cada conteúdo leva a peças e looks que você pode montar e comprar. Criadores são personagens demonstrativos.</p>
+    </div></section>
+    <div style="width:100%;max-width:var(--content-max);margin:0 auto;padding:24px clamp(16px,4vw,48px) 64px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px"><sc-for list="{{ kinds }}" as="k"><button type="button" class="{{ k.cls }}" aria-pressed="{{ k.on }}" onClick="{{ k.click }}">{{ k.label }}</button></sc-for></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2vw,24px)">
+        <sc-for list="{{ posts }}" as="c" hint-placeholder-count="6"><article style="display:flex;flex-direction:column;gap:12px;cursor:pointer" onClick="{{ c.click }}">
+          <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-muted)"><sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ c.img }}" alt="{{ c.imgAlt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:8px;bottom:8px;background:var(--bg-canvas);color:var(--text-primary);font:var(--text-caption);padding:4px 8px;border-radius:var(--radius-sm)">Imagem conceitual gerada por IA</span></sc-if><sc-if value="{{ c.noImg }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,var(--gray-100) 0 12px,var(--gray-50) 12px 24px);font:500 12px/16px ui-monospace,Menlo,monospace;color:var(--text-secondary)">foto do criador · a produzir</div></sc-if><span class="c18-community__tag" style="white-space:nowrap;height:auto;width:auto;position:absolute;top:12px;left:12px">{{ c.kind }}</span></div>
+          <div><p class="c18-pcard__brand">{{ c.creator }}{{ c.handleText }} · {{ c.date }}</p><h2 style="margin:4px 0 6px;font:var(--text-h4)">{{ c.title }}</h2><p style="margin:0;font:var(--text-body-sm);color:var(--text-secondary)">{{ c.excerpt }}</p></div>
+          <span class="c18-link c18-link--cta">Ver conteúdo e look · {{ c.lookTotal }}</span>
+        </article></sc-for>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ isPost }}"><article style="width:100%;max-width:1100px;margin:0 auto;padding:32px clamp(16px,4vw,48px) 64px;display:flex;flex-direction:column;gap:32px">
+    <button type="button" class="c18-link c18-link--subtle" onClick="{{ back }}" style="align-self:flex-start;background:none;border:0;cursor:pointer;white-space:nowrap;width:auto;min-width:max-content">← C18 Community</button>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,48px);align-items:start">
+      <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-muted)"><sc-if value="{{ post.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ post.img }}" alt="{{ post.imgAlt }}" style="width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:12px;bottom:12px;background:var(--bg-canvas);color:var(--text-primary);font:var(--text-caption);padding:4px 8px;border-radius:var(--radius-sm)">Imagem conceitual gerada por IA · personagem e cena demonstrativos</span></sc-if><sc-if value="{{ post.noImg }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,var(--gray-100) 0 12px,var(--gray-50) 12px 24px);font:500 12px/16px ui-monospace,Menlo,monospace;color:var(--text-secondary)">foto do criador · a produzir</div></sc-if><span class="c18-community__tag" style="white-space:nowrap;height:auto;width:auto;position:absolute;top:12px;left:12px">{{ post.kind }}</span></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p class="c18-pcard__brand" style="margin:0">{{ post.creator }}{{ post.handleText }} · {{ post.role }} · {{ post.date }}</p>
+        <h1 style="margin:0;font-family:var(--font-editorial);font-weight:800;font-size:clamp(36px,5vw,56px);line-height:.95">{{ post.title }}</h1>
+        <sc-for list="{{ post.body }}" as="b"><p style="margin:0;font:var(--text-body-lg);text-wrap:pretty">{{ b }}</p></sc-for>
+        <p style="margin:0;font:var(--text-caption);color:var(--text-tertiary)">Conteúdo demonstrativo. Em parcerias reais, sinalizar #publi quando houver relação comercial.</p>
+        <div style="background:var(--bg-inverse);color:var(--text-inverse);padding:20px;display:flex;flex-direction:column;gap:12px">
+          <p style="margin:0;font:var(--text-overline);letter-spacing:.08em;color:var(--promo-on-inverse);text-transform:uppercase">Look usado no conteúdo</p>
+          <strong style="font-family:var(--font-editorial);font-size:32px;line-height:1;text-transform:uppercase">{{ look.title }}</strong>
+          <p style="margin:0;font:var(--text-body-sm);color:var(--text-inverse-secondary)">{{ look.nPieces }} · a partir de {{ look.totalText }}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap"><x-import component-from-global-scope="C18.Button" variant="inverse" icon-start="layers" on-click="{{ look.open }}" hint-size="220px,44px">Personalizar e comprar</x-import></div>
+        </div>
+      </div>
+    </div>
+    <section><h2 style="margin:0 0 16px;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px)">Peças que aparecem aqui</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:16px"><sc-for list="{{ products }}" as="p" hint-placeholder-count="0"><dc-import name="ProductTile" p="{{ p }}" hint-size="100%,460px"></dc-import></sc-for></div></section>
+    <section><h2 style="margin:0 0 16px;font-family:var(--font-editorial);font-weight:700;font-size:clamp(28px,4vw,40px)">Mais da Community</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px"><sc-for list="{{ more }}" as="c"><button type="button" onClick="{{ c.click }}" style="text-align:left;background:var(--bg-subtle);border:0;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px"><span class="c18-pcard__brand">{{ c.kind }}</span><strong style="font:var(--text-h4)">{{ c.title }}</strong><span style="font:var(--text-body-sm);color:var(--text-secondary)">{{ c.excerpt }}</span></button></sc-for></div></section>
+  </article></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { kind: null };
+  componentDidMount() { if (!window.C18S) return; this.unsub = C18S.subscribe(() => this.forceUpdate()); }
+  componentWillUnmount() { this.unsub && this.unsub(); }
+  renderVals() {
+    if (!window.C18S || !window.C18) return this._rv();
+    let k; try { k = JSON.stringify(this.state) + '|' + C18S.ver + '|' + C18S.ui.mobile + '|' + C18S.ui.toasts.length; } catch (e) { k = Math.random(); }
+    if (k === this._k && this._v) return this._v;
+    this._k = k; this._v = this._rv(); return this._v;
+  }
+  _rv() {
+    if (!window.C18S || !window.C18) return {};
+    const X = C18S, D = X.D, S = X.S, pid = S.route.params.post;
+    const vm = p => ({ ...p, hasImg: !!p.img, noImg: !p.img, handleText: p.handle ? ' ' + p.handle : '', lookTotal: X.lookCard(X.lookById(p.look)).totalText, click: () => X.go('community', { post: p.id }) });
+    const kinds = [...new Set(D.posts.map(p => p.kind))];
+    const post = pid && D.posts.find(p => p.id === pid);
+    return {
+      isList: !post, isPost: !!post,
+      kinds: [{ label: 'Tudo', on: !this.state.kind, cls: 'c18-chip' + (!this.state.kind ? ' is-selected' : ''), click: () => this.setState({ kind: null }) }, ...kinds.map(k => ({ label: k, on: this.state.kind === k, cls: 'c18-chip' + (this.state.kind === k ? ' is-selected' : ''), click: () => this.setState({ kind: k }) }))],
+      posts: D.posts.filter(p => !this.state.kind || p.kind === this.state.kind).map(vm),
+      post: post ? vm(post) : {}, look: post ? X.lookCard(X.lookById(post.look)) : {}, products: post ? post.products.map(id => X.card(X.P(id))) : [],
+      more: post ? D.posts.filter(p => p.id !== post.id).slice(0, 3).map(vm) : [], back: () => X.go('community'),
+    };
+  }
+}
+</script>
+</body>
+</html>
